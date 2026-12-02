@@ -30,6 +30,9 @@ class PagesController < ApplicationController
     @emergency_unit = Unit.find_by(slug: "urgences-psy-polaris")
   end
 
+  def mentions_legales
+  end
+
   def mes_droits
     @users_house = Unit.find_by(unit_type: "users_house")
   end

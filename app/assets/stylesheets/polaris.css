@@ -1692,6 +1692,13 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .news-article-lead { font-size: 1.15rem; color: var(--ink); line-height: 1.7; margin-bottom: 24px; }
 .news-article-content { font-size: 1rem; line-height: 1.8; color: var(--body); }
 
+/* ── MENTIONS LÉGALES ── */
+.legal-page h2 { font-size: 1.3rem; margin: 32px 0 12px; }
+.legal-page h2:first-child { margin-top: 0; }
+.legal-page p, .legal-page li { line-height: 1.7; color: var(--body); }
+.footer-bottom a { color: #9ca3af; text-decoration: none; }
+.footer-bottom a:hover { color: white; }
+
 /* ═══════════════════════════════════════
    PRÉPARER MON SÉJOUR  (/patients/preparer-mon-sejour)
    ═══════════════════════════════════════ */

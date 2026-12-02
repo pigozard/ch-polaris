@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   get "patients/trouver-mon-cmp", to: "pages#trouver_mon_cmp", as: :trouver_mon_cmp
   get "patients/preparer-mon-sejour", to: "pages#preparer_mon_sejour", as: :preparer_mon_sejour
   get "patients/mes-droits",          to: "pages#mes_droits",          as: :mes_droits
+  get "mentions-legales",             to: "pages#mentions_legales",    as: :mentions_legales
 
   # Outils bien-être (un outil = une action de ToolsController)
   get "patients/outils",                     to: "tools#index",             as: :tools
