@@ -1,3 +1,5 @@
-# Site fictif de démonstration : aucune page ne doit être indexée
+# Site fictif de démonstration : il ne doit pas apparaître dans les moteurs de recherche.
+# On laisse les robots lire les pages, sinon ils ne verraient pas la consigne « noindex »
+# (balise meta et en-tête X-Robots-Tag) et pourraient quand même indexer leur adresse.
 User-agent: *
-Disallow: /
+Disallow:

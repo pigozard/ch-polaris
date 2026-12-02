@@ -46,6 +46,9 @@ module ChPolaris
     # mais sans ses routes d'envoi de fichiers (direct_uploads, disk), accessibles à tout visiteur
     config.active_storage.draw_routes = false
 
+    # Site fictif : chaque page demande aux moteurs de recherche de ne pas l'indexer (en plus de la balise meta)
+    config.action_dispatch.default_headers["X-Robots-Tag"] = "noindex, nofollow"
+
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

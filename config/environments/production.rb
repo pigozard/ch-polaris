@@ -23,6 +23,9 @@ Rails.application.configure do
   # Disable serving static files from `public/`, relying on NGINX/Apache to do so instead.
   # config.public_file_server.enabled = false
 
+  # Même consigne pour les fichiers de public/ (pages d'erreur, robots.txt, assets), servis sans passer par Rails
+  config.public_file_server.headers = { "X-Robots-Tag" => "noindex, nofollow" }
+
   # Compress CSS using a preprocessor.
   # config.assets.css_compressor = :sass
 
