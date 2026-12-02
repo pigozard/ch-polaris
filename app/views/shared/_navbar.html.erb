@@ -22,9 +22,6 @@
   </ul>
 
   <div style="display: flex; align-items: center; gap: 16px;">
-    <% if user_signed_in? %>
-      <%= link_to "Déconnexion", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link" %>
-    <% end %>
     <a href="tel:0536490000" class="nav-phone">05 36 49 00 00</a>
   </div>
 </nav>

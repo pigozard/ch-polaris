@@ -1,5 +1,5 @@
 # Traductions françaises minimales : dates et messages de validation propres à l'app.
-# Les autres textes (Devise, Simple Form…) retombent sur l'anglais (config.i18n.fallbacks).
+# Les autres textes retombent sur l'anglais (config.i18n.fallbacks).
 fr:
   date:
     formats:

@@ -26,8 +26,7 @@ class PageTitlesTest < ActionDispatch::IntegrationTest
       etp_programs_path => "Programmes d'éducation thérapeutique — CH Polaris",
       etp_program_path(@program) => "Vivre avec un trouble bipolaire — CH Polaris",
       news_index_path => "Actualités — CH Polaris",
-      news_path(@news) => "Journée portes ouvertes — CH Polaris",
-      new_user_session_path => "Connexion — CH Polaris"
+      news_path(@news) => "Journée portes ouvertes — CH Polaris"
     }
     expected.each do |path, title|
       get path

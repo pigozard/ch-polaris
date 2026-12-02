@@ -13,11 +13,9 @@ Site web du Centre Hospitalier Polaris — établissement public de psychiatrie 
 - **Hotwire (Turbo + Stimulus)** — interactions frontend sans SPA
 - **Importmap** — gestion des modules JS sans bundler
 - **Bootstrap 5 + SCSS (Sprockets)** — styles, avec Font Awesome pour les icônes
-- **Simple Form** — formulaires (pages Devise)
 - **Action Text** — contenu riche des actualités
 - **Active Storage** — fichiers attachés (image de couverture des actualités)
-- **Devise** — authentification
-- **I18n** — français par défaut (`config/locales/fr.yml`), repli sur l'anglais pour Devise et Simple Form
+- **I18n** — français par défaut (`config/locales/fr.yml`), repli sur l'anglais pour les textes non traduits
 
 ## Fonctionnalités
 
@@ -128,9 +126,17 @@ Ajouter un outil : une route sous `patients/outils/…`, une action dans `ToolsC
 |-------------------|------|
 | `Orientation` | Lit `config/orientation.yml` et fournit à chaque unité ses besoins (`Orientation.needs_for(unit)`), embarqués dans le JSON de l'annuaire |
 
-Toutes les pages publiques sont accessibles sans connexion (`skip_before_action :authenticate_user!`).
+**Accès libre, sans compte** : le site est une démo, il n'a ni connexion, ni back-office, ni formulaire qui enregistre des données. Comme il ne collecte aucune donnée personnelle, il n'a pas d'obligations RGPD à gérer. Il n'utilise donc aucune gem d'authentification. Le contenu se met à jour via les seeds (`db/seeds.rb`).
 
-Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 3114) visibles sur les pages patients.
+Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 3114) visibles sur les pages patients, un titre d'onglet propre à chaque page (`content_for :title`, suivi de « — CH Polaris »).
+
+### Conventions du site
+
+- **Données fictives** : numéros de téléphone dans la plage réservée à la fiction (05 36 49 xx xx), emails en `.fictif`, aucun nom de région ou de groupement hospitalier réel. Un test le vérifie dans les vues, les seeds, les pages d'erreur et ce README (`test/integration/fictional_contacts_test.rb`).
+- **Polices hébergées sur le site** (DM Sans, Cormorant Garamond) dans `app/assets/fonts/` : aucun appel à Google Fonts, donc l'adresse IP des visiteurs n'est pas transmise.
+- **Icônes** : Font Awesome, jamais d'emoji (sauf ✕ des boutons « Fermer » et ☕ du plan).
+- **Pages d'erreur** (`public/404.html`, `422.html`, `500.html`) : statiques, en français, avec un retour à l'accueil, les numéros d'urgence et le bandeau « site fictif ».
+- **Favicon et icône iPhone** dans `public/`.
 
 ## Modèles
 
@@ -140,7 +146,6 @@ Pole ─┬─ Unit ─┬─ Schedule
       │        ├─ UnitRegulation
       │        └─ EtpProgram ── EtpSession
       └─ News (Action Text, Active Storage)
-User (Devise)
 
 Orientation (config/orientation.yml, sans table) ── besoins → Unit (par slug)
 ```

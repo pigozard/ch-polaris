@@ -1,6 +1,4 @@
 class NewsController < ApplicationController
-  skip_before_action :authenticate_user!
-
   def index
     @news = News.published.includes(:pole)
   end
