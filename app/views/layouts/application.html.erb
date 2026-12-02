@@ -3,6 +3,8 @@
   <head>
     <%# Titre d'onglet propre à chaque page (WCAG 2.4.2) : chaque vue déclare content_for :title %>
     <title><%= content_for?(:title) ? safe_join([yield(:title), " — CH Polaris"]) : "CH Polaris — Centre Hospitalier Psychiatrique" %></title>
+    <%# Site fictif : ne pas apparaître dans les moteurs de recherche %>
+    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Centre Hospitalier Psychiatrique Polaris — Établissement Public de Santé dédié à la psychiatrie adulte, pédopsychiatrie et addictologie à Novapolis.">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
