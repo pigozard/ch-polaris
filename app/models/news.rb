@@ -1,7 +1,6 @@
 class News < ApplicationRecord
   belongs_to :pole, optional: true
   has_rich_text :content
-  has_one_attached :cover_image
 
   CATEGORIES = %w[event announcement health_day institutional].freeze
 

@@ -1,6 +1,16 @@
 require_relative "boot"
 
-require "rails/all"
+# Modules de Rails chargés un par un plutôt que "rails/all" :
+# pas d'Action Mailbox (réception d'emails), qui ajoutait des routes POST inutiles
+require "active_record/railtie"
+require "active_storage/engine"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
+require "action_text/engine"
+require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -31,6 +41,11 @@ module ChPolaris
     config.i18n.available_locales = [:fr, :en]
     # Textes sans traduction française (messages par défaut de Rails) : on retombe sur l'anglais
     config.i18n.fallbacks = [:en]
+
+    # Site en lecture seule : Active Storage reste chargé pour Action Text (contenu des actualités),
+    # mais sans ses routes d'envoi de fichiers (direct_uploads, disk), accessibles à tout visiteur
+    config.active_storage.draw_routes = false
+
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
