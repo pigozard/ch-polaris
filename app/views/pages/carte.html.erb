@@ -587,7 +587,8 @@
 </style>
 
 <%# ═══════════ JS ═══════════ %>
-<script>
+<%# nonce : autorise ce script par la Content Security Policy %>
+<script nonce="<%= content_security_policy_nonce %>">
 (function() {
   const TYPE_FR = {
     ward_open: "Unité ouverte", ward_closed: "Unité fermée", cmp: "CMP",
