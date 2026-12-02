@@ -90,11 +90,11 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
-  # Enable DNS rebinding protection and other `Host` header attacks.
-  # config.hosts = [
-  #   "example.com",     # Allow requests from example.com
-  #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
-  # ]
-  # Skip DNS rebinding protection for the default health check endpoint.
-  # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  # Protection contre les attaques par en-tête Host : le site ne répond qu'à ses propres adresses.
+  # Toute adresse en .herokuapp.com (le nom exact de l'app n'est pas encore connu),
+  # plus un éventuel nom de domaine personnalisé déclaré dans la variable APP_HOST.
+  config.hosts = [/[a-z0-9-]+\.herokuapp\.com/]
+  config.hosts << ENV["APP_HOST"] if ENV["APP_HOST"].present?
+  # La route de vérification /up reste accessible quelle que soit l'adresse
+  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end
