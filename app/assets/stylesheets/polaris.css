@@ -635,22 +635,6 @@ button:focus-visible {
 
 .urgences-banner strong { font-weight: 600; }
 
-.urgences-btn {
-  color: white;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.4);
-  padding: 9px 20px;
-  border-radius: 3px;
-  white-space: nowrap;
-  transition: background 0.2s;
-  flex-shrink: 0;
-}
-.urgences-btn:hover { background: rgba(255,255,255,0.12); color: white; }
-
 /* ── FOOTER ── */
 .site-footer {
   background: var(--ink);
@@ -662,7 +646,7 @@ button:focus-visible {
   margin: 0 auto;
   padding: 0 48px 56px;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 56px;
 }
 
@@ -850,12 +834,6 @@ button:focus-visible {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-}
-
-/* 2. Bouton urgences ≥44px */
-.urgences-btn {
-  padding: 14px 24px;
-  min-height: 44px;
 }
 
 /* 3. Responsive poles-grid */
