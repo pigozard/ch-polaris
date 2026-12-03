@@ -706,23 +706,11 @@ button:focus-visible {
 }
 .news-more a:hover { opacity: 0.7; }
 
-/* ── URGENCES ── */
-.urgences-banner {
-  background: var(--teal);
-  padding: 24px 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.urgences-banner p {
-  color: white;
-  font-size: 0.88rem;
-  margin: 0;
-}
-
-.urgences-banner strong { font-weight: 600; }
+/* ── URGENCES ──
+   Le bandeau d'urgence (shared/_urgence) utilise .hub-urgence, défini avec les cartes des espaces.
+   Sur l'accueil, il est posé dans un container sous les chiffres clés. */
+.home-urgence { padding-top: 40px; }
+.home-urgence .hub-urgence { margin-bottom: 0; }
 
 /* ── MISE EN PAGE MOBILE (≤ 640px) : marges réduites pour que rien ne déborde ── */
 @media (max-width: 640px) {
@@ -731,7 +719,6 @@ button:focus-visible {
   .section-header { flex-wrap: wrap; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
   .hub-hero { padding: 40px 0; }
   .hero-content { padding: 48px 20px; }
-  .urgences-banner { padding: 20px; }
 }
 
 /* ── FOOTER ──
@@ -986,11 +973,23 @@ a.hub-card--live:hover::after {
   gap: 16px;
   flex-wrap: wrap;
 }
-.hub-urgence strong { color: #b91c1c; }
+.hub-urgence strong { color: #b91c1c; } /* sur #fef2f2 → 5.9:1 AA ✅ */
+.hub-urgence-icon { font-size: 1.4rem; color: #b91c1c; }
 .hub-urgence-num {
   font-size: 0.85rem;
   color: var(--body);
+  margin: 0;
 }
+/* Numéros cliquables : rouge, gras et soulignés pour qu'on voie qu'on peut appeler */
+.hub-urgence-num a,
+.hopital-contact-card--urgence .hopital-contact-value a {
+  color: #b91c1c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hub-urgence-num a:hover,
+.hopital-contact-card--urgence .hopital-contact-value a:hover { color: #7f1d1d; }
 
 @media (max-width: 720px) {
   .hub-grid { grid-template-columns: 1fr; }
