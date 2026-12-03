@@ -1,6 +1,6 @@
 # Outils ETP des professionnels : tout se remplit dans le navigateur (Stimulus), rien n'est enregistré
 class EtpToolsController < ApplicationController
-  before_action :set_programs, only: [:index, :bep]
+  before_action :set_programs, only: %i[index bep]
 
   def index
   end
