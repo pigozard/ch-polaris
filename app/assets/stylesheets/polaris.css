@@ -167,6 +167,7 @@ button:focus-visible {
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
   padding: 4px 2px;
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
@@ -190,6 +191,64 @@ button:focus-visible {
   transition: background 0.2s;
 }
 .nav-phone:hover { background: var(--teal-dark); color: white; }
+.nav-phone { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+/* Bouton « Menu » : visible seulement sur petit écran, quand le JavaScript l'a activé */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ── NAVBAR MOBILE (≤ 1100px : en dessous, les 6 liens et le téléphone ne tiennent plus sur une ligne) ── */
+@media (max-width: 1100px) {
+  .site-nav { padding: 0 20px; height: 72px; gap: 12px; }
+  .nav-logo img { height: 48px; width: 48px; }
+  .nav-phone { margin-left: auto; }
+  .nav-toggle { order: 3; }
+
+  /* Avec JavaScript : liens repliés dans un panneau sous la barre */
+  .site-nav--js .nav-toggle { display: inline-flex; }
+  .site-nav--js .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(17, 24, 39, 0.08);
+  }
+  .site-nav--js.site-nav--open .nav-links { display: flex; }
+  .site-nav--js .nav-links li + li { border-top: 1px solid var(--border); }
+  .site-nav--js .nav-link { width: 100%; padding: 12px 0; border-bottom: none; }
+  .site-nav--js .nav-link-label--mobile { display: inline; }
+
+  /* Sans JavaScript : les liens passent sur une deuxième ligne */
+  .site-nav:not(.site-nav--js) { height: auto; flex-wrap: wrap; padding-block: 8px; }
+  .site-nav:not(.site-nav--js) .nav-links { order: 4; width: 100%; flex-wrap: wrap; gap: 0 16px; }
+}
+
+/* Très petit écran : le bouton téléphone garde seulement l'icône (le numéro reste lu par aria-label) */
+@media (max-width: 420px) {
+  .nav-phone { padding: 0; width: 44px; height: 44px; justify-content: center; }
+  .nav-phone-number { display: none; }
+}
 
 /* ── HERO ── */
 .hero {
@@ -658,6 +717,16 @@ button:focus-visible {
 }
 
 .urgences-banner strong { font-weight: 600; }
+
+/* ── MISE EN PAGE MOBILE (≤ 640px) : marges réduites pour que rien ne déborde ── */
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .section { padding: 56px 0; }
+  .section-header { flex-wrap: wrap; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+  .hub-hero { padding: 40px 0; }
+  .hero-content { padding: 48px 20px; }
+  .urgences-banner { padding: 20px; }
+}
 
 /* ── FOOTER ──
    Compact : établissement et coordonnées à gauche, accès rapide en ligne à droite */
@@ -1137,6 +1206,9 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* Libellé « Accueil » : affiché seulement dans le menu mobile (sur grand écran, l'icône suffit) */
+.nav-link-label--mobile { display: none; }
 
 /* ── PAGE CARTE ── */
 .carte-placeholder {

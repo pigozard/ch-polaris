@@ -1,12 +1,21 @@
-<nav class="site-nav" aria-label="Navigation principale">
+<nav class="site-nav" aria-label="Navigation principale" data-controller="nav">
   <%= link_to root_path, class: "nav-logo", "aria-label": "CH Polaris — Accueil" do %>
     <%= image_tag "logo-polaris.png", alt: "Logo Centre Hospitalier Polaris" %>
   <% end %>
 
-  <ul class="nav-links" role="list">
+  <%# Sur mobile, la liste se replie derrière ce bouton. Caché sans JavaScript : le contrôleur nav l'affiche %>
+  <button type="button" class="nav-toggle" hidden
+          aria-expanded="false" aria-controls="nav-menu"
+          data-nav-target="toggle" data-action="nav#toggle">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    <span>Menu</span>
+  </button>
+
+  <ul class="nav-links" id="nav-menu" role="list" data-nav-target="menu">
     <li>
       <%= link_to root_path, class: "nav-link nav-link--icon", "aria-label": "Accueil" do %>
         <i class="fa fa-home" aria-hidden="true"></i>
+        <span class="nav-link-label nav-link-label--mobile">Accueil</span>
       <% end %>
     </li>
     <li><%= link_to "Notre établissement", hopital_path, class: "nav-link" %></li>
@@ -21,7 +30,8 @@
     </li>
   </ul>
 
-  <div style="display: flex; align-items: center; gap: 16px;">
-    <a href="tel:0536490000" class="nav-phone">05 36 49 00 00</a>
-  </div>
+  <a href="tel:0536490000" class="nav-phone" aria-label="Appeler le standard : 05 36 49 00 00">
+    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+    <span class="nav-phone-number">05 36 49 00 00</span>
+  </a>
 </nav>

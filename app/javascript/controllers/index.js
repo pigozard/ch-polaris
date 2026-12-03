@@ -9,3 +9,5 @@ import BepController from "controllers/bep_controller"
 application.register("bep", BepController)
 import ScaleController from "controllers/scale_controller"
 application.register("scale", ScaleController)
+import NavController from "controllers/nav_controller"
+application.register("nav", NavController)
