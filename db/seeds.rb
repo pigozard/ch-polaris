@@ -1106,10 +1106,10 @@ News.create!(
 
 News.create!(
   pole: cassiopee,
-  title: "Bienvenue au Dr. Lemaire, nouveau psychiatre à l'Unité Andromède",
-  slug: "bienvenue-dr-lemaire-andromede",
-  summary: "Le CH Polaris accueille le Dr. Sophie Lemaire, psychiatre spécialisée dans les troubles de l'humeur, qui rejoint l'équipe de l'Unité Andromède à compter du 1er novembre.",
-  content: "<p>Formée au CHU de Novapolis, le Dr. Lemaire a exercé pendant six ans dans un centre expert des troubles bipolaires avant de rejoindre le CH Polaris.</p><p>Au sein de l'Unité Andromède, elle participera à la prise en charge des patients hospitalisés et développera des consultations de suivi en lien avec l'UTEP.</p><p>Toute l'équipe lui souhaite la bienvenue.</p>",
+  title: "Bienvenue au Dr Iris Solvanelle, nouvelle psychiatre à l'Unité Andromède",
+  slug: "bienvenue-dr-solvanelle-andromede",
+  summary: "Le CH Polaris accueille le Dr Iris Solvanelle, psychiatre spécialisée dans les troubles de l'humeur, qui rejoint l'équipe de l'Unité Andromède à compter du 1er novembre.",
+  content: "<p>Formée au CHU de Novapolis, le Dr Solvanelle a exercé pendant six ans dans un centre expert des troubles bipolaires avant de rejoindre le CH Polaris.</p><p>Au sein de l'Unité Andromède, elle participera à la prise en charge des patients hospitalisés et développera des consultations de suivi en lien avec l'UTEP.</p><p>Toute l'équipe lui souhaite la bienvenue.</p>",
   category: "announcement",
   published_at: Date.today - 30,
   published: true
