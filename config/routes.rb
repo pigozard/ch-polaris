@@ -20,6 +20,10 @@ Rails.application.routes.draw do
   get "professionnels/outils-etp/bep",            to: "etp_tools#bep",     as: :bep_tool
   get "professionnels/outils-etp/programmes/:id", to: "etp_tools#program", as: :etp_program_tools
 
+  # Échelles cliniques pour les professionnels (une échelle = une action de ScalesController)
+  get "professionnels/echelles",         to: "scales#index",   as: :scales
+  get "professionnels/echelles/ciwa-ar", to: "scales#ciwa_ar", as: :ciwa_ar_scale
+
   resources :etp_programs, path: "etp", only: [:index, :show]
   resources :news, path: "actualites", only: [:index, :show]
 

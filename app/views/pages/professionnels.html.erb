@@ -34,14 +34,13 @@
         <span class="hub-card-cta">Ouvrir les outils →</span>
       <% end %>
 
-      <%# ── LIVE quand les échelles seront codées (semaine 7) ── %>
-      <div class="hub-card hub-card--soon">
-        <span class="hub-badge">À venir</span>
+      <%# ── LIVE : Échelles cliniques (CIWA-Ar ; HAD, Hamilton, EVA à venir) ── %>
+      <%= link_to scales_path, class: "hub-card hub-card--live" do %>
         <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
         <span class="hub-card-title">Échelles cliniques</span>
-        <span class="hub-card-desc">HAD, Hamilton, EVA : remplissage interactif, calcul automatique du score et interprétation.</span>
-        <span class="hub-card-cta">Bientôt disponible</span>
-      </div>
+        <span class="hub-card-desc">CIWA-Ar pour le sevrage alcoolique : remplissage interactif, calcul automatique du score et interprétation.</span>
+        <span class="hub-card-cta">Ouvrir les échelles →</span>
+      <% end %>
 
       <%# ── LIVE : Carte de l'établissement ── %>
       <%= link_to carte_path, class: "hub-card hub-card--live" do %>

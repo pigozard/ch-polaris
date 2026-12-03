@@ -26,6 +26,8 @@ class PageTitlesTest < ActionDispatch::IntegrationTest
       cardiac_coherence_tool_path => "Cohérence cardiaque — CH Polaris",
       etp_tools_path => "Outils ETP — CH Polaris",
       bep_tool_path => "Bilan éducatif partagé — CH Polaris",
+      scales_path => "Échelles cliniques — CH Polaris",
+      ciwa_ar_scale_path => "CIWA-Ar — Sevrage alcoolique — CH Polaris",
       etp_program_tools_path(@program) => "Outils — Vivre avec un trouble bipolaire — CH Polaris",
       etp_programs_path => "Programmes d'éducation thérapeutique — CH Polaris",
       etp_program_path(@program) => "Vivre avec un trouble bipolaire — CH Polaris",

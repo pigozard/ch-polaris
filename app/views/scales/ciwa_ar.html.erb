@@ -1,0 +1,142 @@
+<% content_for :title, "CIWA-Ar — Sevrage alcoolique" %>
+<% accent = "#7C3AED" %> <%# violet de l'espace professionnels : 5.70:1 sur blanc AA %>
+
+<%# ═══════════ HERO ═══════════ %>
+<section class="hub-hero scale-hero" style="--accent: <%= accent %>;" aria-labelledby="ciwa-title">
+  <div class="container">
+    <span class="label">Échelles cliniques</span>
+    <h1 id="ciwa-title">CIWA-Ar <span class="hub-hero-accent">sevrage alcoolique</span></h1>
+    <p>
+      Évaluer la sévérité d'un syndrome de sevrage alcoolique et suivre son évolution.
+      Cotation en 2 à 5 minutes, à répéter selon le protocole du service.
+    </p>
+    <%= link_to "← Toutes les échelles", scales_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading">
+  <div class="section section--no-border" style="--accent: <%= accent %>;">
+
+    <%# Données de santé : rien ne quitte le navigateur, rien n'y reste non plus %>
+    <p class="bep-notice">
+      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      <span>
+        <strong>Rien n'est enregistré</strong>, ni sur ce site ni dans le navigateur : en fermant la page, la cotation est effacée.
+        Enregistrez-la en PDF ou reportez le score dans le dossier du patient.
+      </span>
+    </p>
+
+    <%# Pas d'action : le formulaire ne peut rien envoyer au serveur.
+        Les boutons radio ont un name, indispensable pour les grouper par item. %>
+    <form class="scale" aria-labelledby="ciwa-title"
+          data-controller="scale" data-action="submit->scale#preventSubmit change->scale#update"
+          data-scale-max-value="<%= CiwaAr::MAX_SCORE %>"
+          data-scale-bands-value="<%= CiwaAr::BANDS.to_json %>">
+
+      <div class="bep-actions">
+        <button type="button" class="bep-btn bep-btn--primary" data-action="scale#print">
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+        </button>
+        <button type="button" class="bep-btn" data-action="scale#clear">
+          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+        </button>
+      </div>
+
+      <%# En-tête visible seulement à l'impression %>
+      <p class="scale-print-head">CIWA-Ar — CH Polaris (site de démonstration)</p>
+
+      <%# ── Le patient et la cotation ── %>
+      <fieldset class="scale-block">
+        <legend>La cotation</legend>
+        <div class="scale-id">
+          <div class="scale-id-patient">
+            <label for="ciwa-patient">Patient (étiquette)</label>
+            <input type="text" id="ciwa-patient" autocomplete="off" data-scale-target="input" placeholder="Nom, prénom, date de naissance">
+          </div>
+          <div>
+            <label for="ciwa-date">Date et heure</label>
+            <input type="datetime-local" id="ciwa-date" data-scale-target="input">
+          </div>
+          <div>
+            <label for="ciwa-pro">Évaluateur</label>
+            <input type="text" id="ciwa-pro" autocomplete="off" data-scale-target="input" placeholder="Nom et fonction">
+          </div>
+          <div>
+            <label for="ciwa-pulse">Pouls (/min)</label>
+            <input type="text" id="ciwa-pulse" inputmode="numeric" autocomplete="off" data-scale-target="input">
+          </div>
+          <div>
+            <label for="ciwa-bp">Tension artérielle</label>
+            <input type="text" id="ciwa-bp" autocomplete="off" data-scale-target="input" placeholder="ex. 130/80">
+          </div>
+        </div>
+        <p class="scale-hint">Pouls et tension sont relevés sur une minute ; ils ne comptent pas dans le score.</p>
+      </fieldset>
+
+      <%# ── Les 10 items ── %>
+      <% CiwaAr::ITEMS.each.with_index(1) do |item, number| %>
+        <fieldset class="scale-block scale-item" data-scale-item>
+          <legend>
+            <span class="bep-step"><%= number %></span> <%= item[:title] %>
+            <span class="scale-item-max">/ <%= item[:max] %></span>
+          </legend>
+          <% if item[:ask] || item[:note] %>
+            <p class="scale-hint">
+              <% if item[:ask] %><span class="scale-ask"><%= item[:ask] %></span><% end %>
+              <%= item[:note] %>
+            </p>
+          <% end %>
+          <div class="scale-options">
+            <% (0..item[:max]).each do |score| %>
+              <% label = item[:levels][score] %>
+              <label class="scale-option<%= ' scale-option--between' unless label %>">
+                <input type="radio" name="ciwa-<%= number %>" value="<%= score %>" data-scale-target="input">
+                <span class="scale-option-score"><%= score %></span>
+                <span class="scale-option-text"><%= label || content_tag(:span, "niveau intermédiaire", class: "visually-hidden") %></span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+      <% end %>
+
+      <%# ── Score : reste visible en bas de l'écran pendant le remplissage ── %>
+      <div class="scale-result" data-scale-target="result" data-level="none">
+        <p class="scale-result-score">
+          Score total
+          <strong><span data-scale-target="total">0</span> / <%= CiwaAr::MAX_SCORE %></strong>
+        </p>
+        <p class="scale-result-band" aria-live="polite">
+          <span data-scale-target="band">Aucun item coté</span>
+          <span class="scale-result-progress" data-scale-target="progress"></span>
+        </p>
+      </div>
+
+      <ul class="scale-bands">
+        <% CiwaAr::BANDS.each do |band| %>
+          <li data-level="<%= band[:level] %>">
+            <strong><%= band[:min] %>–<%= band[:max] %></strong> <%= band[:label] %>
+          </li>
+        <% end %>
+      </ul>
+      <p class="scale-hint">Seuils usuels. Les seuils et la conduite à tenir dépendent du protocole de votre service.</p>
+    </form>
+
+    <%# ── Source et droits ── %>
+    <footer class="scale-source">
+      <h2>Source et droits</h2>
+      <p>
+        Sullivan JT, Sykora K, Schneiderman J, Naranjo CA, Sellers EM.
+        <cite lang="en">Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar).</cite>
+        Br J Addict. 1989;84(11):1353-1357.
+      </p>
+      <p>
+        Selon ses auteurs, l'échelle n'est pas protégée par le droit d'auteur et peut être utilisée librement
+        (« <span lang="en">not copyrighted and may be used freely</span> »).
+      </p>
+      <p>
+        Traduction française réalisée pour ce site de démonstration à partir de la version anglaise d'origine.
+        Elle n'a pas été validée : pour un usage clinique, utilisez la version en vigueur dans votre établissement.
+      </p>
+    </footer>
+  </div>
+</div>

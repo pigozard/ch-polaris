@@ -2079,3 +2079,124 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   .bep-option:not(:has(input:checked)) { opacity: 0.55; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ═══════════════════════════════════════
+   ÉCHELLES CLINIQUES  (/professionnels/echelles)
+   Couleur : --accent de la page (violet de l'espace professionnels)
+   Boutons, avertissement et pastilles numérotées : classes du BEP (.bep-btn, .bep-notice, .bep-step)
+   ═══════════════════════════════════════ */
+.scale { display: grid; gap: 16px; }
+
+.scale-block {
+  margin: 0; padding: 20px 24px 22px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  min-width: 0;
+}
+.scale-block > legend {
+  float: none; width: auto; margin: 0; padding: 0 8px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; color: var(--ink);
+}
+.scale-item-max { font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); }
+.scale-hint { margin: 6px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.scale-ask { display: block; font-style: italic; color: var(--body); margin-bottom: 2px; }
+
+/* Identification et constantes */
+.scale input[type=text],
+.scale input[type=datetime-local] {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg);
+  font-family: var(--font-body); font-size: 0.92rem; color: var(--ink);
+}
+.scale input:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+.scale ::placeholder { color: #9ca3af; }
+.scale-id { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-top: 6px; }
+.scale-id-patient { grid-column: span 2; }
+.scale-id label {
+  display: block; margin-bottom: 4px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Réponses : une ligne par niveau, score à gauche */
+.scale-options { display: grid; gap: 4px; }
+.scale-option {
+  display: grid; grid-template-columns: auto 30px minmax(0, 1fr); align-items: center; gap: 10px;
+  padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 0.9rem; cursor: pointer;
+}
+.scale-option:hover { border-color: color-mix(in srgb, var(--accent) 50%, white); }
+.scale-option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, white); color: var(--ink); }
+.scale-option:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.scale-option input { accent-color: var(--accent); margin: 0; }
+.scale-option-score {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-alt); font-weight: 600; color: var(--ink);
+}
+.scale-option:has(input:checked) .scale-option-score { background: var(--accent); color: #fff; }
+/* Niveaux intermédiaires (sans libellé dans l'original) : lignes plus discrètes */
+.scale-option--between { padding-top: 3px; padding-bottom: 3px; border-style: dashed; }
+
+/* Score : collé en bas de l'écran pendant le remplissage */
+.scale-result {
+  position: sticky; bottom: 12px; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+  padding: 14px 22px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.12);
+}
+.scale-result p { margin: 0; }
+.scale-result-score { color: var(--muted); }
+.scale-result-score strong { margin-left: 8px; font-size: 1.5rem; color: var(--ink); }
+.scale-result-band { font-weight: 600; }
+.scale-result-progress { font-weight: 400; font-size: 0.85rem; }
+
+/* Niveaux : texte foncé sur fond clair, contraste ≥ 4.5:1 AA */
+[data-level=low]      { --level-bg: #f0fdf4; --level-fg: #166534; --level-border: #86efac; }
+[data-level=moderate] { --level-bg: #fffbeb; --level-fg: #92400e; --level-border: #fcd34d; }
+[data-level=severe]   { --level-bg: #fef2f2; --level-fg: #991b1b; --level-border: #fca5a5; }
+.scale-result:not([data-level=none]) { background: var(--level-bg); border-color: var(--level-border); }
+.scale-result:not([data-level=none]) .scale-result-band { color: var(--level-fg); }
+
+.scale-bands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.scale-bands li {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.85rem;
+  background: var(--level-bg); color: var(--level-fg); border: 1px solid var(--level-border);
+}
+
+/* Source et droits */
+.scale-source { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); }
+.scale-source h2 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 8px; color: var(--muted); }
+.scale-source p { margin: 0 0 6px; }
+
+.scale-print-head { display: none; }
+
+@media (max-width: 640px) {
+  .scale-block { padding: 16px 14px 18px; }
+  .scale-id { grid-template-columns: 1fr; }
+  .scale-id-patient { grid-column: auto; }
+  .scale-result { bottom: 8px; padding: 12px 16px; }
+}
+
+/* Impression / PDF : seulement l'échelle cotée, sur fond blanc, A4 */
+@media print {
+  body:has(.scale) .skip-nav,
+  body:has(.scale) .demo-banner,
+  body:has(.scale) .site-nav,
+  body:has(.scale) .site-footer,
+  .scale-hero { display: none !important; }
+  body:has(.scale) { font-size: 10pt; }
+  body:has(.scale) .container,
+  body:has(.scale) .section { max-width: none; width: 100%; margin: 0; padding: 0; }
+  .scale { gap: 6px; }
+  .scale-print-head { display: block; margin: 0 0 4px; font-family: var(--font-display); font-size: 16pt; color: var(--ink); }
+  .scale-block { padding: 6px 12px 8px; break-inside: avoid; }
+  .scale-block > legend { font-size: 12pt; }
+  .scale-hint { margin: 2px 0 4px; }
+  .scale-options { gap: 1px; }
+  .scale-option { padding: 1px 8px; border: 0; }
+  .scale-option-score { width: 20px; height: 20px; }
+  .scale-option:not(:has(input:checked)) { opacity: 0.5; }
+  .scale-result { position: static; box-shadow: none; break-inside: avoid; }
+  .scale-source { margin-top: 12px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

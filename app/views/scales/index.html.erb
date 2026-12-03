@@ -1,0 +1,45 @@
+<% content_for :title, "Échelles cliniques" %>
+<% accent = "#7C3AED" %> <%# violet de l'espace professionnels : 5.70:1 sur blanc AA %>
+
+<%# ═══════════ HERO ═══════════ %>
+<section class="hub-hero" style="--accent: <%= accent %>;" aria-labelledby="scales-title">
+  <div class="container">
+    <span class="label">Espace professionnels</span>
+    <h1 id="scales-title">Échelles <span class="hub-hero-accent">cliniques</span></h1>
+    <p>
+      Remplissage interactif, calcul automatique du score et interprétation.
+      Les échelles aident au jugement clinique, elles ne le remplacent pas.
+    </p>
+    <%= link_to "← Retour à l'espace professionnels", professionnels_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading">
+  <section class="section section--no-border" style="--accent: <%= accent %>;">
+    <h2 class="visually-hidden">Liste des échelles</h2>
+    <div class="hub-grid">
+
+      <%# ── LIVE : CIWA-Ar ── %>
+      <%= link_to ciwa_ar_scale_path, class: "hub-card hub-card--live" do %>
+        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-wine-bottle" aria-hidden="true"></i></span>
+        <span class="hub-card-title">CIWA-Ar</span>
+        <span class="hub-card-desc">Évaluer la sévérité d'un syndrome de sevrage alcoolique : 10 items, score sur <%= CiwaAr::MAX_SCORE %>.</span>
+        <span class="hub-card-cta">Remplir l'échelle →</span>
+      <% end %>
+
+      <%# ── À venir ── %>
+      <% [["HAD", "Anxiété et dépression à l'hôpital : 14 items, deux sous-scores.", "face-meh"],
+          ["Hamilton", "Sévérité d'un épisode dépressif, cotée par le clinicien.", "chart-line"],
+          ["EVA", "Échelle visuelle analogique de la douleur, de 0 à 10.", "ruler-horizontal"]].each do |title, desc, icon| %>
+        <div class="hub-card hub-card--soon">
+          <span class="hub-badge">À venir</span>
+          <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-<%= icon %>" aria-hidden="true"></i></span>
+          <span class="hub-card-title"><%= title %></span>
+          <span class="hub-card-desc"><%= desc %></span>
+          <span class="hub-card-cta">Bientôt disponible</span>
+        </div>
+      <% end %>
+
+    </div>
+  </section>
+</div>
