@@ -258,8 +258,7 @@ button:focus-visible {
 }
 
 /* ── PORTES PATIENT / PRO ──
-   Motif repris de la cohérence cardiaque : disque teinté, anneaux en pointillés, bouton pilule.
-   Au survol, le disque « inspire » doucement (désactivé si mouvement réduit). */
+   Cartes sobres : icône dans un carré teinté, titre, description, pied « Entrer » séparé par un filet */
 .hero-doors {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -270,65 +269,37 @@ button:focus-visible {
 
 .hero-door {
   --door-soft: color-mix(in srgb, var(--door-accent) 10%, white);
-  --door-ring: color-mix(in srgb, var(--door-accent) 28%, white);
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   text-align: left;
   text-decoration: none;
-  padding: 26px 26px 24px;
-  border-radius: 18px;
+  padding: 26px 26px 0;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 10px 36px rgba(15, 23, 42, 0.30);
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .hero-door:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.36);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.34);
 }
 .hero-door:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--door-accent), 0 10px 36px rgba(15, 23, 42, 0.30);
 }
 .hero-door--patient { --door-accent: var(--teal); }      /* 4.72:1 sur blanc AA */
 .hero-door--pro     { --door-accent: var(--teal-dark); } /* 7.46:1 sur blanc AA */
 
-/* Anneaux décoratifs dans le coin, derrière le contenu */
-.hero-door-rings {
-  position: absolute;
-  z-index: -1;
-  top: -70px; right: -70px;
-  width: 210px; height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--door-soft) 0 44%, transparent 45%);
-  border: 1px solid var(--door-ring);
-  transition: transform 0.6s ease;
-}
-.hero-door-rings::before,
-.hero-door-rings::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px dashed var(--door-ring);
-}
-.hero-door-rings::before { inset: 22px; }
-.hero-door-rings::after  { inset: -26px; border-style: solid; border-width: 1px; opacity: 0.6; }
-.hero-door:hover .hero-door-rings { transform: scale(1.12); }
-
-/* Icône posée sur un petit disque */
 .hero-door-icon {
   display: grid;
   place-items: center;
-  width: 48px; height: 48px;
+  width: 44px; height: 44px;
   margin-bottom: 18px;
-  border-radius: 50%;
+  border-radius: 10px;
   background: var(--door-soft);
-  box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--door-ring);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--door-accent);
 }
 
@@ -351,30 +322,39 @@ button:focus-visible {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   flex: 1;
 }
 
-/* Bouton pilule, comme « Commencer » de la cohérence cardiaque */
+/* Pied de carte : « Entrer » à gauche, flèche dans un rond à droite */
 .hero-door-cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 22px;
-  border-radius: 999px;
-  background: var(--door-accent);
-  color: #fff;
+  justify-content: space-between;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--border);
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: gap 0.2s, filter 0.2s;
+  color: var(--door-accent);
 }
-.hero-door:hover .hero-door-cta { gap: 13px; filter: brightness(1.08); }
+.hero-door-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--door-soft);
+  font-size: 0.8rem;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.hero-door:hover .hero-door-arrow {
+  background: var(--door-accent);
+  color: #fff;
+  transform: translateX(3px);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-door, .hero-door-rings, .hero-door-cta { transition: none; }
-  .hero-door:hover { transform: none; }
-  .hero-door:hover .hero-door-rings { transform: none; }
+  .hero-door, .hero-door-arrow { transition: none; }
+  .hero-door:hover, .hero-door:hover .hero-door-arrow { transform: none; }
 }
 
 /* ── BANDEAU CHIFFRES CLÉS ── */
