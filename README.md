@@ -13,8 +13,8 @@ Site web du Centre Hospitalier Polaris — établissement public de psychiatrie 
 - **Hotwire (Turbo + Stimulus)** — interactions frontend sans SPA
 - **Importmap** — gestion des modules JS sans bundler
 - **Bootstrap 5 + SCSS (Sprockets)** — styles, avec Font Awesome pour les icônes
-- **Action Text** — contenu riche des actualités
-- **Active Storage** — fichiers attachés (image de couverture des actualités)
+- **Action Text** — contenu riche des actualités (affichage seulement, sans l'éditeur Trix)
+- **Active Storage** — chargé pour Action Text, sans ses routes d'envoi de fichiers
 - **I18n** — français par défaut (`config/locales/fr.yml`), repli sur l'anglais pour les textes non traduits
 
 ## Fonctionnalités
@@ -35,6 +35,7 @@ Site web du Centre Hospitalier Polaris — établissement public de psychiatrie 
 | Mes droits | `/patients/mes-droits` | Droits des patients et soins sans consentement, sans jargon |
 | Outils | `/patients/outils` | Liste des exercices à faire chez soi |
 | Cohérence cardiaque | `/patients/outils/coherence-cardiaque` | Respiration guidée « Respirez avec Clara » |
+| Mentions légales | `/mentions-legales` | Éditeur, hébergeur, données personnelles, crédits (lien en bas de chaque page) |
 
 ### Annuaire des unités (`/annuaire`)
 
@@ -49,7 +50,7 @@ L'annuaire sert aussi d'**outil d'orientation**, pour les patients comme pour le
 - On peut taper un nom (« Persée »), un type (« cmp », « hôpital de jour ») ou un besoin avec ses propres mots (« bipolaire », « alcool », « maman », « ado »…)
 - Chaque fiche trouvée par besoin indique pourquoi elle est proposée : « Proposé pour : Troubles bipolaires »
 - Comparaison sans accents ni majuscules, en mots entiers (« père » ne trouve pas « espère ») ou par début de mot pendant la saisie (« accouch » trouve « accouchement »)
-- **Sécurité** : toute recherche, quel que soit le mot tapé, affiche un encadré « En cas d'urgence » (15, 3114, urgences psy) annoncé aux lecteurs d'écran
+- **Sécurité** : toute recherche, quel que soit le mot tapé, affiche un encadré « En cas d'urgence » (15, 112, 3114, urgences psy) annoncé aux lecteurs d'écran
 - Aucun diagnostic : c'est la personne qui nomme son besoin, l'annuaire indique seulement où s'adresser
 
 **Dictionnaire des besoins (`config/orientation.yml`)**
@@ -128,7 +129,7 @@ Ajouter un outil : une route sous `patients/outils/…`, une action dans `ToolsC
 
 **Accès libre, sans compte** : le site est une démo, il n'a ni connexion, ni back-office, ni formulaire qui enregistre des données. Comme il ne collecte aucune donnée personnelle, il n'a pas d'obligations RGPD à gérer. Il n'utilise donc aucune gem d'authentification. Le contenu se met à jour via les seeds (`db/seeds.rb`).
 
-Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 3114) visibles sur les pages patients, un titre d'onglet propre à chaque page (`content_for :title`, suivi de « — CH Polaris »).
+Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 112, 3114) visibles sur les pages patients, un titre d'onglet propre à chaque page (`content_for :title`, suivi de « — CH Polaris »).
 
 ### Conventions du site
 
@@ -137,6 +138,15 @@ Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables 
 - **Icônes** : Font Awesome, jamais d'emoji (sauf ✕ des boutons « Fermer » et ☕ du plan).
 - **Pages d'erreur** (`public/404.html`, `422.html`, `500.html`) : statiques, en français, avec un retour à l'accueil, les numéros d'urgence et le bandeau « site fictif ».
 - **Favicon et icône iPhone** dans `public/`.
+- **JavaScript** : les contrôleurs Stimulus s'importent par leur nom dans l'importmap (`controllers/annuaire_controller`), jamais en relatif (`./annuaire_controller`), qui répond 404 en production. Un test le vérifie.
+
+### Sécurité et confidentialité
+
+- **Lecture seule** : toutes les routes sont en GET (Action Mailbox et Action Cable ne sont pas chargés, Active Storage n'expose pas ses routes d'envoi). Un test le vérifie (`test/integration/read_only_routes_test.rb`).
+- **Content Security Policy** (`config/initializers/content_security_policy.rb`) : tout vient du site lui-même ; les scripts écrits dans une page portent un nonce gardé en session (`content_security_policy_nonce`).
+- **Pas d'indexation** : balise `<meta name="robots">` et en-tête `X-Robots-Tag: noindex, nofollow`. `robots.txt` laisse les robots lire les pages, sinon ils ne verraient pas cette consigne.
+- **Adresses autorisées en production** (`config.hosts`) : `*.herokuapp.com`, plus un nom de domaine éventuel dans la variable `APP_HOST`.
+- **Logs** : le code postal tapé dans « Trouver mon CMP » est masqué (`[FILTERED]`).
 
 ## Modèles
 
@@ -145,7 +155,7 @@ Pole ─┬─ Unit ─┬─ Schedule
       │        ├─ Sector
       │        ├─ UnitRegulation
       │        └─ EtpProgram ── EtpSession
-      └─ News (Action Text, Active Storage)
+      └─ News (Action Text)
 
 Orientation (config/orientation.yml, sans table) ── besoins → Unit (par slug)
 ```
@@ -162,6 +172,16 @@ bundle install
 bin/rails db:create db:migrate db:seed
 bin/rails server
 ```
+
+## Déploiement (Heroku)
+
+```bash
+heroku config:set RAILS_MASTER_KEY=$(cat config/master.key)   # une seule fois
+heroku run bin/rails db:migrate                                # après un déploiement qui contient des migrations
+heroku run bin/rails db:seed                                   # remplit (ou remet à zéro) le contenu de démonstration
+```
+
+Les dates des actualités et des sessions ETP sont calculées à partir du jour du seed : relancer `db:seed` de temps en temps pour qu'elles restent à jour.
 
 ## Qualité
 
