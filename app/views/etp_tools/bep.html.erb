@@ -29,15 +29,6 @@
     <%# Pas d'action ni d'attribut name : le formulaire ne peut rien envoyer au serveur %>
     <form class="bep" data-controller="bep" data-action="submit->bep#preventSubmit" aria-labelledby="bep-title">
 
-      <div class="bep-actions">
-        <button type="button" class="bep-btn bep-btn--primary" data-action="bep#print">
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
-        </button>
-        <button type="button" class="bep-btn" data-action="bep#clear">
-          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
-        </button>
-      </div>
-
       <%# En-tête visible seulement à l'impression %>
       <p class="bep-print-head">Bilan éducatif partagé — CH Polaris (site de démonstration)</p>
 
@@ -141,6 +132,16 @@
         <%= render "bep_field", id: "synthese", icon: "pen", label: "Synthèse du professionnel",
                    hint: "Ce qui ressort de l'entretien, les compétences à travailler, la suite proposée." %>
       </fieldset>
+
+      <%# Actions en fin de formulaire, une fois le remplissage terminé %>
+      <div class="bep-actions">
+        <button type="button" class="bep-btn bep-btn--primary" data-action="bep#print">
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+        </button>
+        <button type="button" class="bep-btn" data-action="bep#clear">
+          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+        </button>
+      </div>
     </form>
   </div>
 </div>

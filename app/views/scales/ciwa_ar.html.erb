@@ -33,15 +33,6 @@
           data-scale-max-value="<%= CiwaAr::MAX_SCORE %>"
           data-scale-bands-value="<%= CiwaAr::BANDS.to_json %>">
 
-      <div class="bep-actions">
-        <button type="button" class="bep-btn bep-btn--primary" data-action="scale#print">
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
-        </button>
-        <button type="button" class="bep-btn" data-action="scale#clear">
-          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
-        </button>
-      </div>
-
       <%# En-tête visible seulement à l'impression %>
       <p class="scale-print-head">CIWA-Ar — CH Polaris (site de démonstration)</p>
 
@@ -119,6 +110,16 @@
         <% end %>
       </ul>
       <p class="scale-hint">Seuils usuels. Les seuils et la conduite à tenir dépendent du protocole de votre service.</p>
+
+      <%# Actions en fin de formulaire, une fois le remplissage terminé %>
+      <div class="bep-actions">
+        <button type="button" class="bep-btn bep-btn--primary" data-action="scale#print">
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+        </button>
+        <button type="button" class="bep-btn" data-action="scale#clear">
+          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+        </button>
+      </div>
     </form>
 
     <%# ── Source et droits ── %>
