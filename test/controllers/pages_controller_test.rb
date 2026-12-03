@@ -88,6 +88,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
   # ── Professionnels ────────────────────────────────────
 
+  test "les espaces patients et professionnels ramènent à l'accueil" do
+    [patients_path, professionnels_path].each do |path|
+      get path
+      assert_select "a.hub-switch-link[href=?]", root_path, text: "← Retour à l'accueil"
+    end
+  end
+
   test "les cartes À venir ne sont ni des liens ni atteignables au clavier" do
     [patients_path, professionnels_path].each do |path|
       get path
