@@ -5,3 +5,5 @@ import AnnuaireController from "controllers/annuaire_controller"
 application.register("annuaire", AnnuaireController)
 import BreathingController from "controllers/breathing_controller"
 application.register("breathing", BreathingController)
+import BepController from "controllers/bep_controller"
+application.register("bep", BepController)

@@ -1943,3 +1943,140 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .hub-urgence .fa-triangle-exclamation { color: #dc2626; }
 .icon-allowed   { color: #15803d; }
 .icon-forbidden { color: #b91c1c; }
+
+/* ═══════════════════════════════════════
+   BILAN ÉDUCATIF PARTAGÉ  (/professionnels/outils-etp/bep)
+   Couleur : --accent de la page (violet de l'espace professionnels)
+   ═══════════════════════════════════════ */
+.etp-tools-section .hub-grid { margin-top: 24px; }
+
+.bep-notice {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin: 0 0 24px; padding: 14px 18px;
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+  color: #78350f; font-size: 0.9rem;
+}
+.bep-notice i { margin-top: 4px; }
+
+.bep { display: grid; gap: 20px; }
+
+.bep-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bep-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--body);
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, filter 0.15s;
+}
+.bep-btn:hover { border-color: var(--accent); color: var(--accent); }
+.bep-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bep-btn--primary:hover { color: #fff; filter: brightness(1.1); }
+.bep-btn--ghost { justify-self: start; margin-top: 12px; border-style: dashed; }
+
+/* Bloc = une étape de l'entretien */
+.bep-block {
+  margin: 0; padding: 22px 24px 24px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  min-width: 0;
+}
+.bep-block > legend {
+  float: none; width: auto; margin: 0; padding: 0 8px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--ink);
+}
+.bep-step {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+}
+.bep-hint { margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); }
+.bep-block > .bep-hint { margin-top: 4px; }
+
+/* Champs */
+.bep input[type=text],
+.bep input[type=date],
+.bep textarea {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg);
+  font-family: var(--font-body); font-size: 0.92rem; color: var(--ink);
+}
+.bep textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+.bep input:focus-visible,
+.bep textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+.bep ::placeholder { color: #9ca3af; }
+
+.bep-id { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 14px; margin-top: 6px; }
+.bep-id label {
+  display: block; margin-bottom: 4px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+
+.bep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+.bep-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bep-field { display: flex; flex-direction: column; }
+.bep-field .bep-hint { flex: 1; }
+.bep-field-label { font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.bep-field-label i { color: var(--accent); width: 1.2em; }
+.bep-block > .bep-field { margin-top: 18px; }
+
+/* Frise : une ligne = quand + quoi, reliées par un trait vertical */
+.bep-timeline { list-style: none; margin: 8px 0 0; padding: 0 0 0 18px; border-left: 2px solid color-mix(in srgb, var(--accent) 30%, white); display: grid; gap: 10px; }
+.bep-timeline-row { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.bep-timeline-row::before {
+  content: ""; position: absolute; left: -25px; top: 50%; transform: translateY(-50%);
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
+}
+.bep-remove {
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.bep-remove:hover { background: var(--bg-alt); color: #b91c1c; }
+
+/* Choix : oui / non / réflexion, programmes envisagés */
+.bep-choice { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
+.bep-choice legend { float: none; font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.bep-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.bep-option {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 999px;
+  font-size: 0.9rem; cursor: pointer;
+}
+.bep-option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, white); color: var(--ink); }
+.bep-option input { accent-color: var(--accent); }
+.bep-choice + .bep-choice { margin-top: 18px; }
+
+.bep-print-head { display: none; }
+
+@media (max-width: 860px) {
+  .bep-grid, .bep-grid--3, .bep-id { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .bep-block { padding: 18px 16px 20px; }
+  .bep-timeline-row { grid-template-columns: 80px minmax(0, 1fr) auto; }
+}
+
+/* Impression / PDF : seulement le bilan, sur fond blanc, A4 */
+@media print {
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  body:has(.bep) .skip-nav,
+  body:has(.bep) .demo-banner,
+  body:has(.bep) .site-nav,
+  body:has(.bep) .site-footer,
+  .bep-hero, .bep-notice, .bep-actions, .bep-btn, .bep-remove { display: none !important; }
+  body:has(.bep) { font-size: 11pt; }
+  body:has(.bep) .container,
+  body:has(.bep) .section { max-width: none; width: 100%; margin: 0; padding: 0; }
+  .bep { gap: 10px; }
+  .bep-print-head { display: block; margin: 0 0 4px; font-family: var(--font-display); font-size: 18pt; color: var(--ink); }
+  .bep-block { padding: 10px 14px 12px; break-inside: avoid; }
+  .bep-block > legend { font-size: 14pt; }
+  .bep textarea { resize: none; overflow: hidden; min-height: 60px; }
+  .bep-timeline-row { grid-template-columns: 90px minmax(0, 1fr); }
+  /* La largeur A4 déclencherait la mise en page mobile : on garde les colonnes */
+  .bep-id { grid-template-columns: 2fr 1fr 2fr; }
+  .bep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bep-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bep-option:not(:has(input:checked)) { opacity: 0.55; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

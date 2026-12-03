@@ -1,0 +1,146 @@
+<% content_for :title, "Bilan éducatif partagé" %>
+<% accent = "#7C3AED" %> <%# violet de l'espace professionnels : 5.70:1 sur blanc AA %>
+
+<%# ═══════════ HERO ═══════════ %>
+<section class="hub-hero bep-hero" style="--accent: <%= accent %>;" aria-labelledby="bep-title">
+  <div class="container">
+    <span class="label">Outils ETP</span>
+    <h1 id="bep-title">Bilan éducatif <span class="hub-hero-accent">partagé</span></h1>
+    <p>
+      Le support de l'entretien initial : on le remplit avec le patient, avec ses mots,
+      pour construire ensemble les objectifs de son programme d'éducation thérapeutique.
+    </p>
+    <%= link_to "← Tous les outils ETP", etp_tools_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading">
+  <div class="section section--no-border" style="--accent: <%= accent %>;">
+
+    <%# Données de santé : rien ne quitte le navigateur, rien n'y reste non plus %>
+    <p class="bep-notice">
+      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      <span>
+        <strong>Rien n'est enregistré</strong>, ni sur ce site ni dans le navigateur : en fermant la page, le bilan est effacé.
+        Enregistrez-le en PDF avant de partir, puis transmettez-le par messagerie sécurisée de santé.
+      </span>
+    </p>
+
+    <%# Pas d'action ni d'attribut name : le formulaire ne peut rien envoyer au serveur %>
+    <form class="bep" data-controller="bep" data-action="submit->bep#preventSubmit" aria-labelledby="bep-title">
+
+      <div class="bep-actions">
+        <button type="button" class="bep-btn bep-btn--primary" data-action="bep#print">
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+        </button>
+        <button type="button" class="bep-btn" data-action="bep#clear">
+          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+        </button>
+      </div>
+
+      <%# En-tête visible seulement à l'impression %>
+      <p class="bep-print-head">Bilan éducatif partagé — CH Polaris (site de démonstration)</p>
+
+      <%# ── L'entretien ── %>
+      <fieldset class="bep-block bep-block--id">
+        <legend>L'entretien</legend>
+        <div class="bep-id">
+          <div>
+            <label for="bep-patient">Patient (étiquette)</label>
+            <input type="text" id="bep-patient" autocomplete="off" data-bep-target="input" placeholder="Nom, prénom, date de naissance">
+          </div>
+          <div>
+            <label for="bep-date">Date</label>
+            <input type="date" id="bep-date" data-bep-target="input">
+          </div>
+          <div>
+            <label for="bep-pro">Mené par</label>
+            <input type="text" id="bep-pro" autocomplete="off" data-bep-target="input" placeholder="Nom et fonction">
+          </div>
+        </div>
+      </fieldset>
+
+      <%# ── 1. Histoire : frise chronologique ── %>
+      <fieldset class="bep-block">
+        <legend><span class="bep-step">1</span> Mon histoire</legend>
+        <p class="bep-hint">Les repères de vie, dans l'ordre : naissance, scolarité, métiers, rencontres, déménagements, débuts de la maladie, hospitalisations…</p>
+        <ol class="bep-timeline" data-bep-target="timeline">
+          <% 3.times do %>
+            <%= render "bep_timeline_row" %>
+          <% end %>
+        </ol>
+        <template data-bep-target="rowTemplate"><%= render "bep_timeline_row" %></template>
+        <button type="button" class="bep-btn bep-btn--ghost" data-action="bep#addEvent">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Ajouter un repère
+        </button>
+      </fieldset>
+
+      <%# ── 2. Situation ── %>
+      <fieldset class="bep-block">
+        <legend><span class="bep-step">2</span> Ma situation</legend>
+        <div class="bep-grid bep-grid--3">
+          <%= render "bep_field", id: "moi", icon: "user", label: "Qui je suis",
+                     hint: "Famille, couple, enfants, logement, études, travail." %>
+          <%= render "bep_field", id: "ressources", icon: "hand-holding-heart", label: "Mes appuis",
+                     hint: "Les personnes, activités, qualités et moyens sur lesquels je peux compter." %>
+          <%= render "bep_field", id: "quotidien", icon: "house", label: "Mes journées",
+                     hint: "Sommeil, repas, activité physique, rythme, rendez-vous et obligations." %>
+        </div>
+      </fieldset>
+
+      <%# ── 3. Santé ── %>
+      <fieldset class="bep-block">
+        <legend><span class="bep-step">3</span> Ma santé</legend>
+        <div class="bep-grid">
+          <%= render "bep_field", id: "soins", icon: "stethoscope", label: "Mes soins",
+                     hint: "Traitements, professionnels qui me suivent aujourd'hui, suivis passés." %>
+          <%= render "bep_field", id: "vecu", icon: "heart-pulse", label: "Ce que je vis avec la maladie",
+                     hint: "Ce que j'en sais, ce que j'en comprends, ce qu'elle change dans ma vie." %>
+        </div>
+      </fieldset>
+
+      <%# ── 4. Projets ── %>
+      <fieldset class="bep-block">
+        <legend><span class="bep-step">4</span> Mes projets</legend>
+        <div class="bep-grid">
+          <%= render "bep_field", id: "priorites", icon: "compass", label: "Ce qui compte pour moi",
+                     hint: "Mes priorités du moment et mes envies pour la suite." %>
+          <%= render "bep_field", id: "objectifs", icon: "bullseye", label: "Mes objectifs",
+                     hint: "Ce que je voudrais savoir, savoir faire ou changer, formulé avec le patient." %>
+        </div>
+      </fieldset>
+
+      <%# ── 5. Participation ── %>
+      <fieldset class="bep-block">
+        <legend><span class="bep-step">5</span> Participation à l'ETP</legend>
+
+        <fieldset class="bep-choice">
+          <legend>Souhaitez-vous participer à un programme d'éducation thérapeutique ?</legend>
+          <div class="bep-options">
+            <% [["oui", "Oui"], ["non", "Non"], ["reflexion", "J'ai besoin d'y réfléchir"]].each do |value, text| %>
+              <label class="bep-option">
+                <input type="radio" name="bep-participation" value="<%= value %>" data-bep-target="input"> <%= text %>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <% if @etp_programs.any? %>
+          <fieldset class="bep-choice">
+            <legend>Programme(s) envisagé(s)</legend>
+            <div class="bep-options bep-options--list">
+              <% @etp_programs.each do |program| %>
+                <label class="bep-option">
+                  <input type="checkbox" value="<%= program.name %>" data-bep-target="input"> <%= program.name %>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+        <% end %>
+
+        <%= render "bep_field", id: "synthese", icon: "pen", label: "Synthèse du professionnel",
+                   hint: "Ce qui ressort de l'entretien, les compétences à travailler, la suite proposée." %>
+      </fieldset>
+    </form>
+  </div>
+</div>

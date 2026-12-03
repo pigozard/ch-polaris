@@ -1,0 +1,50 @@
+<% content_for :title, "Outils ETP" %>
+<% accent = "#7C3AED" %> <%# violet de l'espace professionnels : 5.70:1 sur blanc AA %>
+
+<%# ═══════════ HERO ═══════════ %>
+<section class="hub-hero" style="--accent: <%= accent %>;" aria-labelledby="etp-tools-title">
+  <div class="container">
+    <span class="label">Espace professionnels</span>
+    <h1 id="etp-tools-title">Outils <span class="hub-hero-accent">ETP</span></h1>
+    <p>
+      Les supports pour mener l'éducation thérapeutique : le bilan éducatif partagé
+      avant l'entrée dans un programme, puis les outils de séance de chaque programme.
+    </p>
+    <%= link_to "← Retour à l'espace professionnels", professionnels_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading">
+  <%# ── Commun à tous les programmes ── %>
+  <section class="section section--no-border etp-tools-section" style="--accent: <%= accent %>;" aria-labelledby="etp-tools-common">
+    <span class="label">Avant le programme</span>
+    <h2 class="section-title" id="etp-tools-common">Pour tous les programmes</h2>
+    <div class="hub-grid">
+      <%= link_to bep_tool_path, class: "hub-card hub-card--live" do %>
+        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+        <span class="hub-card-title">Bilan éducatif partagé</span>
+        <span class="hub-card-desc">Le support de l'entretien initial : histoire, situation, santé, projets et souhait de participer à l'ETP. À imprimer ou enregistrer en PDF.</span>
+        <span class="hub-card-cta">Remplir un bilan →</span>
+      <% end %>
+    </div>
+  </section>
+
+  <%# ── Un programme = une boîte à outils de séance ── %>
+  <section class="section etp-tools-section" style="--accent: <%= accent %>;" aria-labelledby="etp-tools-programs">
+    <span class="label">Pendant le programme</span>
+    <h2 class="section-title" id="etp-tools-programs">Outils par programme</h2>
+    <div class="hub-grid">
+      <% @etp_programs.each do |program| %>
+        <%= link_to etp_program_tools_path(program), class: "hub-card hub-card--live" do %>
+          <span class="etp-pathology"><%= program.pathology_label %></span>
+          <span class="hub-card-title"><%= program.name %></span>
+          <span class="hub-card-desc">Outils de séance à venir.</span>
+          <span class="hub-card-cta">Voir les outils →</span>
+        <% end %>
+      <% end %>
+    </div>
+    <% if @etp_programs.empty? %>
+      <p>Aucun programme pour le moment.</p>
+    <% end %>
+  </section>
+</div>

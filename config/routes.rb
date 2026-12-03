@@ -15,6 +15,11 @@ Rails.application.routes.draw do
   get "patients/outils",                     to: "tools#index",             as: :tools
   get "patients/outils/coherence-cardiaque", to: "tools#cardiac_coherence", as: :cardiac_coherence_tool
 
+  # Outils ETP pour les professionnels : le BEP, puis les outils de séance de chaque programme
+  get "professionnels/outils-etp",                to: "etp_tools#index",   as: :etp_tools
+  get "professionnels/outils-etp/bep",            to: "etp_tools#bep",     as: :bep_tool
+  get "professionnels/outils-etp/programmes/:id", to: "etp_tools#program", as: :etp_program_tools
+
   resources :etp_programs, path: "etp", only: [:index, :show]
   resources :news, path: "actualites", only: [:index, :show]
 
