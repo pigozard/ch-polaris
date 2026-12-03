@@ -731,18 +731,33 @@ button:focus-visible {
   max-width: 620px;
   margin: 0;
 }
+/* Bouton de retour / changement d'espace : pilule blanche, couleur de l'espace au survol */
 .hub-switch-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; /* cible tactile */
   margin-top: 22px;
-  font-size: 0.82rem;
+  padding: 8px 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 2px;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
-.hub-switch-link:hover { color: var(--accent, var(--teal)); border-color: var(--accent, var(--teal)); }
+.hub-switch-link:hover {
+  border-color: var(--accent, var(--teal));
+  background: color-mix(in srgb, var(--accent, var(--teal)) 6%, white);
+  color: var(--accent, var(--teal));
+}
+.hub-switch-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, var(--teal)) 35%, transparent);
+  outline-offset: 2px;
+}
 
 .hub-grid {
   display: grid;
