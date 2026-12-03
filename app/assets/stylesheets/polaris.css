@@ -294,8 +294,8 @@ button:focus-visible {
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--door-accent), 0 10px 36px rgba(15, 23, 42, 0.30);
 }
-.hero-door--patient { --door-accent: #2563EB; }
-.hero-door--pro     { --door-accent: #7C3AED; }
+.hero-door--patient { --door-accent: var(--teal); }      /* 4.72:1 sur blanc AA */
+.hero-door--pro     { --door-accent: var(--teal-dark); } /* 7.46:1 sur blanc AA */
 
 /* Anneaux décoratifs dans le coin, derrière le contenu */
 .hero-door-rings {
@@ -2008,7 +2008,7 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 
 /* ═══════════════════════════════════════
    BILAN ÉDUCATIF PARTAGÉ  (/professionnels/outils-etp/bep)
-   Couleur : --accent de la page (violet de l'espace professionnels)
+   Couleur : --accent de la page (teal foncé de l'espace professionnels)
    ═══════════════════════════════════════ */
 .etp-tools-section .hub-grid { margin-top: 24px; }
 
@@ -2144,7 +2144,7 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 
 /* ═══════════════════════════════════════
    ÉCHELLES CLINIQUES  (/professionnels/echelles)
-   Couleur : --accent de la page (violet de l'espace professionnels)
+   Couleur : --accent de la page (teal foncé de l'espace professionnels)
    Boutons, avertissement et pastilles numérotées : classes du BEP (.bep-btn, .bep-notice, .bep-step)
    ═══════════════════════════════════════ */
 .scale { display: grid; gap: 16px; }
