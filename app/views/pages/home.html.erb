@@ -79,7 +79,7 @@
     <p class="etab-intro">
       Le CH Polaris assure la prise en charge psychiatrique du territoire de Novapolis :
       adultes, enfants, addictologie et réhabilitation.
-      <%= @poles.count %> pôles coordonnés, <%= Unit.count %> unités.
+      <%= @poles.size %> pôles coordonnés, <%= @units_count %> unités.
     </p>
     <div class="poles-mini-grid">
       <% @poles.each do |pole| %>

@@ -16,6 +16,8 @@ class PagesController < ApplicationController
   def hopital
     @poles = Pole.ordered.includes(:units)
     @news  = News.recent.includes(:pole)
+    @units_count = Unit.count
+    @etp_programs_count = EtpProgram.count
   end
 
   def carte
