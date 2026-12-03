@@ -1,3 +1,4 @@
+
 require "test_helper"
 
 # Les icônes sont des icônes Font Awesome décoratives, pas des emojis

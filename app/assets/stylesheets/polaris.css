@@ -900,11 +900,20 @@ button:focus-visible {
   box-shadow: 0 12px 28px rgba(17,24,39,0.08);
   border-color: var(--card-accent);
 }
+/* Carte « À venir » : grisée par des couleurs explicites, pas par l'opacité
+   (opacity 0.62 faisait tomber la description à 3.5:1 et le badge à 2.9:1, sous le seuil AA 4.5:1) */
 .hub-card--soon {
-  opacity: 0.62;
+  --card-accent: #6b7280;
+  --card-soft: #e5e7eb;
+  background: var(--bg-alt);
+  border-style: dashed;
   cursor: default;
   pointer-events: none;
 }
+.hub-card--soon .hub-card-title { color: #374151; }      /* sur #f5f7f6 → 9.58:1 AA ✅ */
+.hub-card--soon .hub-card-desc  { color: var(--muted); } /* #4b5563 sur #f5f7f6 → 7.02:1 AA ✅ */
+.hub-card--soon .hub-badge      { background: #fff; }    /* #4b5563 sur blanc → 7.56:1 AA ✅ */
+.hub-card--soon .etp-pathology  { background: #e5e7eb; color: var(--muted); } /* 6.1:1 AA ✅ */
 .hub-card-icon {
   display: grid;
   place-items: center;
