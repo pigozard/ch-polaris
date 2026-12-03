@@ -1,14 +1,14 @@
 require_relative "boot"
 
 # Modules de Rails chargés un par un plutôt que "rails/all" :
-# pas d'Action Mailbox (réception d'emails), qui ajoutait des routes POST inutiles
+# pas d'Action Mailbox (réception d'emails), qui ajoutait des routes POST inutiles,
+# ni d'Action Cable (WebSockets), que le site n'utilise pas
 require "active_record/railtie"
 require "active_storage/engine"
 require "action_controller/railtie"
 require "action_view/railtie"
 require "action_mailer/railtie"
 require "active_job/railtie"
-require "action_cable/engine"
 require "action_text/engine"
 require "rails/test_unit/railtie"
 
