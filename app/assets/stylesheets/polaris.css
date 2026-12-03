@@ -1025,8 +1025,8 @@ a.hub-card--live:hover::after {
   }
 }
 
-/* Reset dl/dt/dd stats-band */
-.stats-band-inner { margin: 0; }
+/* Reset de la marge du dl (Bootstrap), en gardant le bandeau centré */
+.stats-band-inner { margin: 0 auto; }
 .stats-band-inner dt,
 .stats-band-inner dd { margin: 0; padding: 0; }
 
