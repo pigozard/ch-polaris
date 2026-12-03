@@ -1,5 +1,8 @@
-<%# Bandeau affiché sur toutes les pages : le site est une démonstration %>
-<aside class="demo-banner" aria-label="Avertissement : site de démonstration">
+<%# Bandeau affiché sur toutes les pages, en haut et en bas : le site est une démonstration
+    position : :top (par défaut) ou :bottom — deux libellés différents pour les lecteurs d'écran %>
+<% bottom = local_assigns[:position] == :bottom %>
+<aside class="demo-banner<%= ' demo-banner--bottom' if bottom %>"
+       aria-label="<%= bottom ? 'Rappel de fin de page : site de démonstration' : 'Avertissement : site de démonstration' %>">
   <p>
     <strong>Site fictif de démonstration</strong> : établissement, unités, contacts et contenus imaginaires.
     Ce site n’est pas un service public et ne délivre aucun soin ni conseil médical.

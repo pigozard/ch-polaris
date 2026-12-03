@@ -11,6 +11,12 @@ class DemoBannerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "le bandeau apparaît aussi en bas de page, après le pied de page" do
+    get root_path
+    assert_select ".demo-banner", 2
+    assert_select "footer.site-footer ~ .demo-banner--bottom", { text: /#{BANNER}/ }
+  end
+
   test "le bandeau précise que le site ne délivre ni soin ni conseil médical" do
     get root_path
     assert_select ".demo-banner", /ne délivre aucun soin ni conseil médical/

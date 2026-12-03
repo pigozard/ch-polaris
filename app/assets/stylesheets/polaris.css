@@ -65,6 +65,8 @@ button:focus-visible {
   padding: 8px 16px;
 }
 .demo-banner p { margin: 0; }
+/* Même bandeau sous le pied de page : filet en haut au lieu d'en bas */
+.demo-banner--bottom { border-bottom: 0; border-top: 1px solid #fde68a; }
 
 /* ── LAYOUT ── */
 /* Pages de lecture (séjour, droits, outils) : sections plus resserrées que sur l'accueil (88px → 48px) */
