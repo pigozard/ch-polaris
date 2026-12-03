@@ -10,4 +10,33 @@ class NavbarTest < ActionDispatch::IntegrationTest
       assert_select "ul#nav-menu.nav-links", 1
     end
   end
+
+  # Page active : aria-current="page" sur la page exacte,
+  # aria-current="true" sur la rubrique quand on est sur une de ses sous-pages
+  test "la navbar indique la page active" do
+    {
+      root_path            => [root_path, "page"],
+      hopital_path         => [hopital_path, "page"],
+      patients_path        => [patients_path, "page"],
+      professionnels_path  => [professionnels_path, "page"],
+      annuaire_path        => [annuaire_path, "page"],
+      carte_path           => [carte_path, "page"],
+      mes_droits_path      => [patients_path, "true"],
+      tools_path           => [patients_path, "true"],
+      etp_programs_path    => [patients_path, "true"],
+      scales_path          => [professionnels_path, "true"],
+      bep_tool_path        => [professionnels_path, "true"],
+      news_index_path      => [hopital_path, "true"]
+    }.each do |path, (active_href, value)|
+      get path
+      assert_select ".nav-links a[aria-current]", 1, "une seule rubrique active attendue sur #{path}"
+      assert_select ".nav-links a[href=?][aria-current=?]", active_href, value, 1,
+                    "#{active_href} devrait être actif (#{value}) sur #{path}"
+    end
+  end
+
+  test "aucune rubrique active sur les mentions légales" do
+    get mentions_legales_path
+    assert_select ".nav-links a[aria-current]", 0
+  end
 end

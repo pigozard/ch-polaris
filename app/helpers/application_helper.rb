@@ -35,4 +35,16 @@ module ApplicationHelper
   def unit_type_fr(unit_type)
     UNIT_TYPES_FR[unit_type] || unit_type.humanize
   end
+
+  # Valeur d'aria-current pour un lien de la navbar :
+  # "page" sur la page exacte, "true" sur une sous-page de la rubrique, nil sinon.
+  # sections : chemins supplémentaires qui appartiennent à la rubrique
+  # (ex. le catalogue ETP, rangé côté patients mais d'URL /etp)
+  def nav_current(path, sections: [])
+    return "page" if current_page?(path)
+    return if path == root_path
+
+    current = request.path
+    "true" if [path, *sections].any? { |prefix| current == prefix || current.start_with?("#{prefix}/") }
+  end
 end

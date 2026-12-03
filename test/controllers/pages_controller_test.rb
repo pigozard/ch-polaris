@@ -110,9 +110,11 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.hub-card--live[href=?]", annuaire_path, text: /besoin/
   end
 
-  test "GET /professionnels relie la carte de l'établissement au plan" do
-    get professionnels_path
-    assert_select "a.hub-card--live[href=?]", carte_path
+  test "le plan n'a pas de carte dans les espaces : il est dans la navbar" do
+    [patients_path, professionnels_path].each do |path|
+      get path
+      assert_select ".hub-card[href=?]", carte_path, 0, "carte Plan sur #{path}"
+    end
   end
 
   # ── Plan ──────────────────────────────────────────────

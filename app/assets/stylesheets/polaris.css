@@ -173,7 +173,7 @@ button:focus-visible {
   transition: color 0.2s, border-color 0.2s;
 }
 .nav-link:hover,
-.nav-link[aria-current="page"] {
+.nav-link[aria-current] { /* page exacte ("page") ou sous-page de la rubrique ("true") */
   color: var(--teal);
   border-bottom-color: var(--teal);
 }
@@ -238,6 +238,12 @@ button:focus-visible {
   .site-nav--js .nav-links li + li { border-top: 1px solid var(--border); }
   .site-nav--js .nav-link { width: 100%; padding: 12px 0; border-bottom: none; }
   .site-nav--js .nav-link-label--mobile { display: inline; }
+  /* Rubrique active dans le menu : trait à gauche + gras (pas seulement la couleur) */
+  .site-nav--js .nav-link[aria-current] {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--teal);
+    padding-left: 12px;
+  }
 
   /* Sans JavaScript : les liens passent sur une deuxième ligne */
   .site-nav:not(.site-nav--js) { height: auto; flex-wrap: wrap; padding-block: 8px; }
