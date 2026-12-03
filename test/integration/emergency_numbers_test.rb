@@ -1,0 +1,15 @@
+require "test_helper"
+
+# Numéros d'urgence réels (seuls numéros réels du site) : partout où ils sont affichés,
+# on donne le 15 (SAMU), le 112 (numéro d'urgence européen) et le 3114 (prévention du suicide)
+class EmergencyNumbersTest < ActiveSupport::TestCase
+  FILES = Rails.root.glob("{app/views/**/*.erb,public/*.html}").select { |f| f.read.include?("3114") }
+
+  test "chaque page qui affiche le 3114 affiche aussi le 15 et le 112" do
+    assert_operator FILES.size, :>=, 10
+    FILES.each do |file|
+      assert_match(/\b15\b/, file.read, "15 absent de #{file.relative_path_from(Rails.root)}")
+      assert_match(/\b112\b/, file.read, "112 absent de #{file.relative_path_from(Rails.root)}")
+    end
+  end
+end
