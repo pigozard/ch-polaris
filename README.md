@@ -23,10 +23,10 @@ Site web du Centre Hospitalier Polaris — établissement public de psychiatrie 
 
 | Page | URL | Description |
 |------|-----|-------------|
-| Accueil | `/` | Hero à deux portes d'entrée, chiffres clés |
-| Notre établissement | `/hopital` | Offre de soins, pôles, dernières actualités |
+| Accueil | `/` | Hero à deux portes d'entrée, chiffres clés lus en base, bandeau d'urgence |
+| Notre établissement | `/hopital` | Offre de soins, pôles, dernières actualités, contact (nombres de pôles, d'unités et de programmes lus en base) |
 | Patients & proches | `/patients` | Hub patients, widget CMP, numéros d'urgence |
-| Professionnels | `/professionnels` | Hub professionnels |
+| Professionnels | `/professionnels` | Hub professionnels : annuaire, outils ETP, échelles cliniques |
 | Annuaire | `/annuaire` | Toutes les unités, recherche par nom ou par besoin, filtres et détails |
 | Plan | `/carte` | Plan SVG interactif de l'établissement |
 | Catalogue ETP | `/etp` | Programmes d'éducation thérapeutique et leurs mois de recrutement |
@@ -35,7 +35,19 @@ Site web du Centre Hospitalier Polaris — établissement public de psychiatrie 
 | Mes droits | `/patients/mes-droits` | Droits des patients et soins sans consentement, sans jargon |
 | Outils | `/patients/outils` | Liste des exercices à faire chez soi |
 | Cohérence cardiaque | `/patients/outils/coherence-cardiaque` | Respiration guidée « Respirez avec Clara » |
+| Outils ETP | `/professionnels/outils-etp` | Bilan éducatif partagé et programmes ETP |
+| Bilan éducatif partagé | `/professionnels/outils-etp/bep` | Support de l'entretien initial, à imprimer ou enregistrer en PDF |
+| Échelles cliniques | `/professionnels/echelles` | Liste des échelles |
+| CIWA-Ar | `/professionnels/echelles/ciwa-ar` | Sevrage alcoolique : cotation, score et interprétation |
 | Mentions légales | `/mentions-legales` | Éditeur, hébergeur, données personnelles, crédits (lien en bas de chaque page) |
+
+### Navigation et composants communs
+
+- **Navbar** (`shared/_navbar.html.erb`) : jusqu'à 1100 px de large, les liens se replient derrière un bouton « Menu » (`nav_controller.js`), qui se ferme avec Échap ou au changement de page. Sans JavaScript, le bouton reste caché et les liens passent sur une deuxième ligne. Le téléphone du standard reste toujours visible.
+- **Page active** : le helper `nav_current` pose `aria-current="page"` sur le lien de la page exacte et `aria-current="true"` sur la rubrique d'une sous-page (ex. « Mes droits » allume « Patients »).
+- **Bandeau d'urgence** (`shared/_urgence.html.erb`) : un seul partiel, affiché sur l'accueil, la page patients, « Mes droits », « Préparer mon séjour » et la cohérence cardiaque. Les numéros 15, 112 et 3114 sont des liens `tel:`.
+- **Liens retour** : les sous-pages ont un bouton « ← Retour à… » vers leur page parente ; les pages patients, professionnels, annuaire et plan renvoient à l'accueil.
+- **Cartes des hubs** : une carte `hub-card--live` est un lien ; une carte `hub-card--soon` (badge « À venir ») est grisée par des couleurs explicites, sans opacité, pour garder des contrastes AA.
 
 ### Annuaire des unités (`/annuaire`)
 
@@ -114,6 +126,27 @@ Chaque outil est une action de `ToolsController`, avec sa propre vue dans `app/v
 
 Ajouter un outil : une route sous `patients/outils/…`, une action dans `ToolsController`, une vue, une carte dans `tools/index.html.erb` et des tests.
 
+### Outils ETP (`/professionnels/outils-etp`)
+
+**Bilan éducatif partagé** (`/professionnels/outils-etp/bep`)
+
+- Support de l'entretien initial, en 5 parties : mon histoire, ma situation, ma santé, mes projets, participation à l'ETP
+- Formulaire sans action ni `name` : rien ne peut être envoyé au serveur, rien n'est gardé dans le navigateur (données de santé)
+- Le controller Stimulus `bep_controller.js` prévient avant de quitter la page si le bilan est rempli, et adapte la hauteur des zones de texte pour l'impression
+- Mise en page dédiée à l'impression, pour l'enregistrer en PDF
+
+**Programmes** : chaque programme ETP a une carte grisée « À venir », non cliquable, tant qu'il n'a pas d'outil de séance. Pour en ajouter un : le coder dans `etp_tools/program.html.erb`, puis transformer la carte du programme en lien (commentaire dans `etp_tools/index.html.erb`).
+
+### Échelles cliniques (`/professionnels/echelles`)
+
+**CIWA-Ar — sevrage alcoolique** (`/professionnels/echelles/ciwa-ar`)
+
+- 10 items, score sur 67, contenu dans le modèle sans table `CiwaAr` (`app/models/ciwa_ar.rb`)
+- Score calculé en direct par `scale_controller.js` et interprétation selon trois seuils : absent ou léger (0–9), modéré (10–15), sévère (16 et plus)
+- Comme le BEP : rien n'est enregistré, impression ou PDF pour reporter la cotation dans le dossier
+
+Ajouter une échelle : une route sous `professionnels/echelles/…`, une action dans `ScalesController`, une vue, une carte dans `scales/index.html.erb` et des tests.
+
 ## Organisation du code
 
 | Controller | Rôle |
@@ -122,14 +155,17 @@ Ajouter un outil : une route sous `patients/outils/…`, une action dans `ToolsC
 | `EtpProgramsController` | Catalogue ETP (`index`, `show`) |
 | `NewsController` | Actualités (`index`, `show` par slug) |
 | `ToolsController` | Outils pour les patients |
+| `EtpToolsController` | Outils ETP des professionnels (BEP, outils par programme) |
+| `ScalesController` | Échelles cliniques des professionnels |
 
 | Modèle sans table | Rôle |
 |-------------------|------|
 | `Orientation` | Lit `config/orientation.yml` et fournit à chaque unité ses besoins (`Orientation.needs_for(unit)`), embarqués dans le JSON de l'annuaire |
+| `CiwaAr` | Items, score maximal et seuils d'interprétation de l'échelle CIWA-Ar |
 
 **Accès libre, sans compte** : le site est une démo, il n'a ni connexion, ni back-office, ni formulaire qui enregistre des données. Comme il ne collecte aucune donnée personnelle, il n'a pas d'obligations RGPD à gérer. Il n'utilise donc aucune gem d'authentification. Le contenu se met à jour via les seeds (`db/seeds.rb`).
 
-Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 112, 3114) visibles sur les pages patients, un titre d'onglet propre à chaque page (`content_for :title`, suivi de « — CH Polaris »).
+Principes d'accessibilité suivis : contrastes AA, liens et boutons utilisables au clavier, filtres en simples liens, `aria-live` pour les contenus qui changent, numéros d'urgence (15, 112, 3114) cliquables sur les pages patients, page active signalée dans la navbar (`aria-current`), site utilisable sur mobile, un titre d'onglet propre à chaque page (`content_for :title`, suivi de « — CH Polaris »).
 
 ### Conventions du site
 
@@ -159,11 +195,6 @@ Pole ─┬─ Unit ─┬─ Schedule
 
 Orientation (config/orientation.yml, sans table) ── besoins → Unit (par slug)
 ```
-
-## Évolutions envisagées
-
-- **Chatbot guidé** pour orienter les nouveaux visiteurs, en s'appuyant sur le dictionnaire `config/orientation.yml`
-- **Modalités d'adressage** (critères, pièces à joindre, délais) dans le panneau de chaque unité, pour les professionnels
 
 ## Installation
 
