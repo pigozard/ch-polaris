@@ -28,17 +28,20 @@
     </div>
   </section>
 
-  <%# ── Un programme = une boîte à outils de séance ── %>
+  <%# ── Un programme = une boîte à outils de séance ──
+      Carte grisée tant que le programme n'a aucun outil : quand le premier sera codé,
+      remplacer la div par link_to etp_program_tools_path(program), class: "hub-card hub-card--live" %>
   <section class="section etp-tools-section" style="--accent: <%= accent %>;" aria-labelledby="etp-tools-programs">
     <span class="label">Pendant le programme</span>
     <h2 class="section-title" id="etp-tools-programs">Outils par programme</h2>
     <div class="hub-grid">
       <% @etp_programs.each do |program| %>
-        <%= link_to etp_program_tools_path(program), class: "hub-card hub-card--live" do %>
+        <div class="hub-card hub-card--soon">
+          <span class="hub-badge">À venir</span>
           <span class="etp-pathology"><%= program.pathology_label %></span>
           <span class="hub-card-title"><%= program.name %></span>
           <span class="hub-card-desc">Outils de séance à venir.</span>
-        <% end %>
+        </div>
       <% end %>
     </div>
     <% if @etp_programs.empty? %>
