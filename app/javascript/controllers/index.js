@@ -1,7 +1,7 @@
 import { application } from "controllers/application"
-import TabsController from "./tabs_controller"
+import TabsController from "controllers/tabs_controller"
 application.register("tabs", TabsController)
-import AnnuaireController from "./annuaire_controller"
+import AnnuaireController from "controllers/annuaire_controller"
 application.register("annuaire", AnnuaireController)
-import BreathingController from "./breathing_controller"
+import BreathingController from "controllers/breathing_controller"
 application.register("breathing", BreathingController)
