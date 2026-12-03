@@ -2012,7 +2012,7 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
 }
 
-.bep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+.bep-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 8px; }
 .bep-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bep-field { display: flex; flex-direction: column; }
 .bep-field .bep-hint { flex: 1; }
@@ -2075,7 +2075,6 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   .bep-timeline-row { grid-template-columns: 90px minmax(0, 1fr); }
   /* La largeur A4 déclencherait la mise en page mobile : on garde les colonnes */
   .bep-id { grid-template-columns: 2fr 1fr 2fr; }
-  .bep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bep-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bep-option:not(:has(input:checked)) { opacity: 0.55; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
