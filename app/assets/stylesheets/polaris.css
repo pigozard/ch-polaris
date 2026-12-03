@@ -659,19 +659,22 @@ button:focus-visible {
 
 .urgences-banner strong { font-weight: 600; }
 
-/* ── FOOTER ── */
+/* ── FOOTER ──
+   Compact : établissement et coordonnées à gauche, accès rapide en ligne à droite */
 .site-footer {
   background: var(--ink);
-  padding: 64px 0 0;
+  padding: 32px 0 0;
 }
 
 .footer-inner {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 48px 56px;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 56px;
+  padding: 0 48px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
 }
 
 .footer-brand {
@@ -679,14 +682,23 @@ button:focus-visible {
   font-size: 1.2rem;
   font-weight: 300;
   color: white;
-  margin-bottom: 14px;
+  margin: 0 0 6px;
 }
 
+/* #9ca3af sur #111827 → 6.99:1 AA ✅ (adresse, liens, intertitre, bas de page) */
 .footer-address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
   font-size: 0.8rem;
-  color: #9ca3af; /* remplace rgba(255,255,255,0.4) — ratio 6.99:1 sur #111827 AA ✅ */
-  line-height: 1.9;
+  font-style: normal;
+  line-height: 1.6;
+  color: #9ca3af;
 }
+.footer-address > * + *::before { content: "·"; margin: 0 10px; color: #4b5563; }
+.footer-address a { color: #9ca3af; text-decoration: none; }
+.footer-address a:hover { color: white; }
 
 /* h2 pour respecter l'ordre des titres ; le style reste celui d'un petit intertitre */
 .footer-heading {
@@ -696,19 +708,21 @@ button:focus-visible {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #9ca3af; /* remplace rgba(255,255,255,0.25) — ratio 6.99:1 AA ✅ */
-  margin: 0 0 16px;
+  color: #9ca3af;
+  margin: 0 0 6px;
 }
 
 .footer-col ul {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
 }
-.footer-col ul li { margin-bottom: 10px; }
 .footer-col ul li a {
   font-size: 0.8rem;
-  color: #9ca3af; /* remplace rgba(255,255,255,0.45) — ratio 6.99:1 AA ✅ */
+  color: #9ca3af;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -717,12 +731,14 @@ button:focus-visible {
 .footer-bottom {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 18px 48px;
+  padding: 12px 48px;
   border-top: 1px solid rgba(255,255,255,0.07);
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
   justify-content: space-between;
   font-size: 0.7rem;
-  color: #9ca3af; /* remplace rgba(255,255,255,0.25) — ratio 6.99:1 AA ✅ */
+  color: #9ca3af;
 }
 
 
@@ -928,7 +944,7 @@ a.hub-card--live:hover::after {
 @media (max-width: 600px) {
   .poles-grid { grid-template-columns: repeat(2, 1fr); }
   .news-grid  { grid-template-columns: 1fr; }
-  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-inner, .footer-bottom { padding-left: 24px; padding-right: 24px; }
 }
 
 /* 6. prefers-reduced-motion */
