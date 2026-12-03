@@ -258,7 +258,7 @@ button:focus-visible {
 }
 
 /* ── PORTES PATIENT / PRO ──
-   Cartes sobres : icône dans un carré teinté, titre, description, pied « Entrer » séparé par un filet */
+   Cartes sobres, entièrement cliquables : icône et flèche en haut, puis titre et description */
 .hero-doors {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -274,7 +274,7 @@ button:focus-visible {
   align-items: stretch;
   text-align: left;
   text-decoration: none;
-  padding: 26px 26px 0;
+  padding: 24px 26px 26px;
   border-radius: 12px;
   background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -292,11 +292,16 @@ button:focus-visible {
 .hero-door--patient { --door-accent: var(--teal); }      /* 4.72:1 sur blanc AA */
 .hero-door--pro     { --door-accent: var(--teal-dark); } /* 7.46:1 sur blanc AA */
 
+.hero-door-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
 .hero-door-icon {
   display: grid;
   place-items: center;
   width: 44px; height: 44px;
-  margin-bottom: 18px;
   border-radius: 10px;
   background: var(--door-soft);
   font-size: 1.15rem;
@@ -322,32 +327,22 @@ button:focus-visible {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
-  margin-bottom: 22px;
-  flex: 1;
 }
 
-/* Pied de carte : « Entrer » à gauche, flèche dans un rond à droite */
-.hero-door-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 0 16px;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--door-accent);
-}
+/* Flèche : discrète au repos, remplie de la couleur de l'espace au survol */
 .hero-door-arrow {
   display: grid;
   place-items: center;
   width: 32px; height: 32px;
   border-radius: 50%;
-  background: var(--door-soft);
+  border: 1px solid var(--border);
   font-size: 0.8rem;
-  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  color: var(--door-accent);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
 .hero-door:hover .hero-door-arrow {
   background: var(--door-accent);
+  border-color: var(--door-accent);
   color: #fff;
   transform: translateX(3px);
 }
