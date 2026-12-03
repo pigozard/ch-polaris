@@ -786,13 +786,17 @@ button:focus-visible {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
 }
+/* Cartes des espaces : même style que les portes de l'accueil.
+   Icône dans un carré teinté ; flèche en haut à droite sur les cartes-liens, badge « À venir » sinon. */
 .hub-card {
+  --card-accent: var(--accent, var(--teal));
+  --card-soft: color-mix(in srgb, var(--card-accent) 10%, white);
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 28px 26px;
+  padding: 24px 26px 26px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--bg);
   text-decoration: none;
   color: inherit;
@@ -801,14 +805,23 @@ button:focus-visible {
 .hub-card--live:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(17,24,39,0.08);
-  border-color: var(--accent, var(--teal));
+  border-color: var(--card-accent);
 }
 .hub-card--soon {
   opacity: 0.62;
   cursor: default;
   pointer-events: none;
 }
-.hub-card-icon { font-size: 1.6rem; margin-bottom: 14px; color: var(--accent, var(--teal)); }
+.hub-card-icon {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: var(--card-soft);
+  font-size: 1.15rem;
+  color: var(--card-accent);
+}
 .hub-card-title {
   font-weight: 600;
   font-size: 1.05rem;
@@ -818,19 +831,35 @@ button:focus-visible {
 .hub-card-desc {
   font-size: 0.9rem;
   color: var(--body);
-  margin: 0 0 16px;
-  flex: 1;
+  margin: 0;
 }
-.hub-card-cta {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--accent, var(--teal));
+
+/* Flèche des cartes-liens (Font Awesome arrow-right), alignée sur l'icône */
+a.hub-card--live::after {
+  content: "\f061";
+  position: absolute;
+  top: 30px; right: 26px;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: var(--card-accent);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+a.hub-card--live:hover::after {
+  background: var(--card-accent);
+  border-color: var(--card-accent);
+  color: #fff;
+  transform: translateX(3px);
 }
 .hub-badge {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 34px;
+  right: 26px;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -839,6 +868,10 @@ button:focus-visible {
   color: var(--muted);
   padding: 4px 9px;
   border-radius: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-card, a.hub-card--live::after { transition: none; }
+  .hub-card--live:hover, a.hub-card--live:hover::after { transform: none; }
 }
 .hub-urgence {
   background: #fef2f2;
@@ -1594,6 +1627,7 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   margin-bottom: 12px;
 }
 .etp-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+.hub-card-desc + .etp-meta { margin-top: 12px; }
 
 /* ── Fiche programme : contenu à gauche, « L'essentiel » à droite (en premier sur mobile) ── */
 .etp-layout {
