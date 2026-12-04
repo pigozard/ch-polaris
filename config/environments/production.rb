@@ -90,6 +90,8 @@ Rails.application.configure do
   # plus un éventuel nom de domaine personnalisé déclaré dans la variable APP_HOST.
   config.hosts = [/[a-z0-9-]+\.herokuapp\.com/]
   config.hosts << ENV["APP_HOST"] if ENV["APP_HOST"].present?
+  config.hosts << "ch-polaris.eu"
+  config.hosts << "www.ch-polaris.eu"
   # La route de vérification /up reste accessible quelle que soit l'adresse
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end
