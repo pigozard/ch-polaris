@@ -2375,3 +2375,37 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   .scale-source { margin-top: 12px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE MOBILE — ajustements petits écrans
+   ═══════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* Bandeau démo plus compact (reste lisible) */
+  .demo-banner { font-size: 0.72rem; line-height: 1.4; padding: 6px 12px; }
+
+  /* Onglets : passent à la ligne au lieu d'être coupés */
+  .tabs-nav { flex-wrap: wrap; border-bottom: none; margin-bottom: 32px; }
+  .tab-btn { flex: 1 1 auto; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+
+  /* Visuel décoratif des onglets : inutile sur mobile */
+  .tab-visual { display: none; }
+
+  /* Pied de page : coordonnées empilées, sans séparateur « · » */
+  .footer-address { flex-direction: column; gap: 0; }
+  .footer-address > * + *::before { content: none; }
+
+  /* Zones tactiles d'au moins 44 px */
+  .footer-address a,
+  .footer-col ul li a,
+  .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-col ul { gap: 0 22px; }
+  /* Lien souligné : on agrandit la zone cliquable sans déplacer le soulignement */
+  .hopital-cta-link { position: relative; }
+  .hopital-cta-link::after { content: ""; position: absolute; inset: -10px 0; }
+}
+
+@media (max-width: 480px) {
+  /* Cartes des pôles : 1 colonne pour un texte lisible */
+  .poles-grid,
+  .poles-mini-grid { grid-template-columns: 1fr; }
+}
