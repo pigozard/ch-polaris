@@ -72,6 +72,11 @@ button:focus-visible {
   padding: 8px 16px;
 }
 .demo-banner p { margin: 0; }
+.demo-banner a { color: #78350f; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.projet-page h2 { margin-top: 0; }
+.projet-links { list-style: none; padding: 0; }
+.projet-links li { display: flex; gap: 10px; align-items: baseline; margin: 8px 0; }
+.projet-links i { color: var(--teal-dark); width: 1.1em; }
 /* Même bandeau sous le pied de page : filet en haut au lieu d'en bas */
 .demo-banner--bottom { border-bottom: 0; border-top: 1px solid #fde68a; }
 
@@ -1852,6 +1857,7 @@ a.annuaire-card { text-decoration: none; color: inherit; }
 .legal-page h2:first-child { margin-top: 0; }
 .legal-page p, .legal-page li { line-height: 1.7; color: var(--body); }
 .footer-bottom a { color: #9ca3af; text-decoration: none; }
+.footer-links { display: inline-flex; gap: 16px; }
 .footer-bottom a:hover { color: white; }
 
 /* ═══════════════════════════════════════

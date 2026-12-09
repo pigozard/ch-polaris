@@ -46,6 +46,9 @@ class PagesController < ApplicationController
   def mentions_legales
   end
 
+  def projet
+  end
+
   def mes_droits
     @users_house = Unit.find_by(unit_type: "users_house")
   end

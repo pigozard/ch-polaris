@@ -1,0 +1,83 @@
+<% content_for :title, "Le projet" %>
+<% content_for :description, "CH Polaris est un site de démonstration : le site imaginaire d'un hôpital psychiatrique, conçu et développé par Pierre Gozard. Qui l'a fait, pourquoi, avec quoi." %>
+<%# Premier jet rédigé avec Claude : à relire et à reformuler par Pierre (C5 du rapport du 9 décembre 2026) %>
+
+<section class="hub-hero" aria-labelledby="projet-title">
+  <div class="container">
+    <span class="label">À propos</span>
+    <h1 id="projet-title">Le projet <span class="hub-hero-accent">CH Polaris</span></h1>
+    <p>
+      Un hôpital psychiatrique qui n'existe pas, et le site qu'on aimerait trouver
+      quand on cherche de l'aide, pour soi ou pour un proche.
+    </p>
+    <%= link_to "← Retour à l'accueil", root_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading projet-page">
+  <section class="section section--no-border" aria-labelledby="projet-why">
+    <h2 id="projet-why">Pourquoi ce projet</h2>
+    <p>
+      Le site d'un établissement de santé mentale est souvent consulté dans un moment difficile :
+      une personne en crise qui cherche un numéro, un proche qui prépare une première visite,
+      un patient qui veut comprendre ses droits, un soignant qui cherche la bonne unité.
+      CH Polaris montre à quoi pourrait ressembler un site pensé d'abord pour ces personnes.
+    </p>
+    <p>Trois principes guident chaque page :</p>
+    <ul>
+      <li><strong>L'urgence toujours à portée</strong> : le 3114, le 15 et le 112 en quelques secondes, sur téléphone.</li>
+      <li><strong>Des mots simples</strong> : chercher une unité avec ses propres mots, comprendre ses droits sans jargon.</li>
+      <li><strong>Rien de collecté</strong> : aucun compte, aucune statistique, rien n'est envoyé ni gardé par les outils.</li>
+    </ul>
+    <p>
+      L'établissement, ses unités, ses équipes et ses numéros de téléphone sont fictifs.
+      Les numéros d'urgence (15, 112, 3114) sont réels.
+    </p>
+  </section>
+
+  <section class="section section--no-border" aria-labelledby="projet-what">
+    <h2 id="projet-what">Ce que le site montre</h2>
+    <ul>
+      <li>Un <%= link_to "annuaire", annuaire_path %> où l'on cherche par besoin (« alcool », « mon fils est ado »), avec une page par unité.</li>
+      <li>Un <%= link_to "plan de l'établissement", carte_path %> interactif.</li>
+      <li>Pour les patients et leurs proches : trouver son CMP, préparer un séjour, connaître ses droits, un exercice de cohérence cardiaque.</li>
+      <li>Pour les soignants : une échelle de cotation (CIWA-Ar) et un bilan éducatif partagé, utilisables sans rien enregistrer.</li>
+    </ul>
+  </section>
+
+  <section class="section section--no-border" aria-labelledby="projet-how">
+    <h2 id="projet-how">Comment il est fait</h2>
+    <ul>
+      <li><strong>Ruby on Rails 7.1</strong> et PostgreSQL, Hotwire (Turbo et Stimulus) pour les interactions, sans framework JavaScript lourd.</li>
+      <li>Une accessibilité travaillée dès le départ : navigation au clavier, lecteurs d'écran, contrastes, cibles tactiles.</li>
+      <li>Des tests automatisés (Minitest, tests dans un vrai navigateur) lancés à chaque modification par l'intégration continue GitHub.</li>
+      <li>Hébergé sur Heroku, tenu hors des moteurs de recherche.</li>
+    </ul>
+    <p>
+      Le code est ouvert :
+      <a href="https://github.com/pigozard/ch-polaris" rel="noopener">github.com/pigozard/ch-polaris</a>.
+    </p>
+  </section>
+
+  <section class="section section--no-border" aria-labelledby="projet-who">
+    <h2 id="projet-who">Qui l'a fait</h2>
+    <p>Conçu et développé par <strong>Pierre Gozard</strong>.</p>
+    <ul class="projet-links">
+      <li><i class="fa-solid fa-globe" aria-hidden="true"></i>
+        Portfolio : <a href="https://pierre-gozard.com" rel="noopener">pierre-gozard.com</a></li>
+      <li><i class="fa-brands fa-github" aria-hidden="true"></i>
+        GitHub : <a href="https://github.com/pigozard" rel="noopener">github.com/pigozard</a></li>
+      <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        LinkedIn : <a href="https://www.linkedin.com/in/pierregozard/" rel="noopener">linkedin.com/in/pierregozard</a></li>
+    </ul>
+  </section>
+
+  <section class="section section--no-border" aria-labelledby="projet-feedback">
+    <h2 id="projet-feedback">Faire un retour</h2>
+    <p>
+      Une erreur, une idée, un mot que la recherche ne comprend pas ? Vous êtes soignant, patient
+      ou proche et quelque chose vous manque ? Écrivez-moi sur LinkedIn :
+      <a href="https://www.linkedin.com/in/pierregozard/" rel="noopener">envoyer un message à Pierre Gozard</a>.
+    </p>
+  </section>
+</div>
