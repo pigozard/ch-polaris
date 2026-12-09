@@ -86,7 +86,7 @@
       <% @poles.each do |pole| %>
         <div class="pole-mini-card">
           <div class="pole-mini-accent" style="background-color: <%= pole.color %>;" aria-hidden="true"></div>
-          <span class="pole-mini-name"><%= pole.name %></span>
+          <h3 class="pole-mini-name"><%= pole.name %></h3>
           <span class="pole-mini-desc"><%= pole.description&.split('.')&.first %>.</span>
         </div>
       <% end %>

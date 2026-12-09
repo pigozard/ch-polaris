@@ -116,7 +116,7 @@
       <% @etp_programs.each do |program| %>
         <%= link_to etp_program_path(program), class: "hub-card hub-card--live" do %>
           <span class="etp-pathology"><%= program.pathology_label %></span>
-          <span class="hub-card-title"><%= program.name %></span>
+          <h3 class="hub-card-title"><%= program.name %></h3>
           <span class="hub-card-desc"><%= truncate(program.description, length: 160) %></span>
           <span class="etp-meta">
             <%= [program.duration, program.modality_label, ("ouvert aux proches" if program.open_to_relatives?)].compact.join(" · ") %>

@@ -22,7 +22,7 @@
       <%# ── LIVE : CIWA-Ar ── %>
       <%= link_to ciwa_ar_scale_path, class: "hub-card hub-card--live" do %>
         <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-wine-bottle" aria-hidden="true"></i></span>
-        <span class="hub-card-title">CIWA-Ar</span>
+        <h3 class="hub-card-title">CIWA-Ar</h3>
         <span class="hub-card-desc">Évaluer la sévérité d'un syndrome de sevrage alcoolique : 10 items, score sur <%= CiwaAr::MAX_SCORE %>.</span>
       <% end %>
 
@@ -33,7 +33,7 @@
         <div class="hub-card hub-card--soon">
           <span class="hub-badge">À venir</span>
           <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-<%= icon %>" aria-hidden="true"></i></span>
-          <span class="hub-card-title"><%= title %></span>
+          <h3 class="hub-card-title"><%= title %></h3>
           <span class="hub-card-desc"><%= desc %></span>
         </div>
       <% end %>

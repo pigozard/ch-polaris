@@ -929,9 +929,12 @@ button:focus-visible {
   font-size: 1.15rem;
   color: var(--card-accent);
 }
+/* h2 ou h3 selon la page (A4) : même apparence, quel que soit le niveau */
 .hub-card-title {
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 1.05rem;
+  line-height: 1.4;
   color: var(--ink);
   margin: 0 0 8px;
 }
@@ -1218,6 +1221,9 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 }
 .pole-mini-name {
   display: block;
+  font-family: var(--font-body);
+  line-height: 1.4;
+  margin-top: 0;
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--ink);
@@ -1390,6 +1396,7 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   gap: 8px;
 }
 .annuaire-chip {
+  min-height: 44px; /* A8 : cible tactile */
   padding: 6px 14px;
   border-radius: 20px;
   border: 1.5px solid var(--border);
@@ -1555,8 +1562,8 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 44px;  /* A8 : cible tactile */
+  height: 44px;
   cursor: pointer;
   display: flex;
   align-items: center;

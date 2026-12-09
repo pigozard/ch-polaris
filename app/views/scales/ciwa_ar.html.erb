@@ -94,12 +94,13 @@
       <% end %>
 
       <%# ── Score : reste visible en bas de l'écran pendant le remplissage ── %>
-      <div class="scale-result" data-scale-target="result" data-level="none">
+      <%# A5 : role="status" annonce le score et son interprétation quand ils changent %>
+      <div class="scale-result" data-scale-target="result" data-level="none" role="status">
         <p class="scale-result-score">
           Score total
           <strong><span data-scale-target="total">0</span> / <%= CiwaAr::MAX_SCORE %></strong>
         </p>
-        <p class="scale-result-band" aria-live="polite">
+        <p class="scale-result-band">
           <span data-scale-target="band">Aucun item coté</span>
           <span class="scale-result-progress" data-scale-target="progress"></span>
         </p>
