@@ -20,13 +20,18 @@ export default class extends Controller {
     this.onBeforeVisit = (event) => {
       if (this.isDirty() && !window.confirm(LEAVE_MESSAGE)) event.preventDefault()
     }
+    // Retour sur la page depuis l'historique : si des boutons sont restaurés,
+    // recalculer le score pour qu'il corresponde à ce qui est coché
+    this.onPageShow = () => this.update()
     window.addEventListener("beforeunload", this.onBeforeUnload)
+    window.addEventListener("pageshow", this.onPageShow)
     document.addEventListener("turbo:before-visit", this.onBeforeVisit)
     this.update()
   }
 
   disconnect() {
     window.removeEventListener("beforeunload", this.onBeforeUnload)
+    window.removeEventListener("pageshow", this.onPageShow)
     document.removeEventListener("turbo:before-visit", this.onBeforeVisit)
   }
 

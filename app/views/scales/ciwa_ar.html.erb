@@ -28,7 +28,8 @@
 
     <%# Pas d'action : le formulaire ne peut rien envoyer au serveur.
         Les boutons radio ont un name, indispensable pour les grouper par item. %>
-    <form class="scale" aria-labelledby="ciwa-title"
+    <%# autocomplete="off" : le navigateur ne restaure pas la cotation au retour sur la page %>
+    <form class="scale" aria-labelledby="ciwa-title" autocomplete="off"
           data-controller="scale" data-action="submit->scale#preventSubmit change->scale#update"
           data-scale-max-value="<%= CiwaAr::MAX_SCORE %>"
           data-scale-bands-value="<%= CiwaAr::BANDS.to_json %>">

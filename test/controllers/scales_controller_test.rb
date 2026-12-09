@@ -55,6 +55,13 @@ class ScalesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[data-controller=scale] input[type=text][name]", 0
   end
 
+  # Sans autocomplete="off", le navigateur restaure les boutons cochés au retour
+  # (Précédent, rechargement) : la cotation d'un patient réapparaît et le score affiché est faux.
+  test "le navigateur ne restaure pas la cotation de la CIWA-Ar" do
+    get ciwa_ar_scale_path
+    assert_select "form[data-controller=scale][autocomplete=off]"
+  end
+
   test "les seuils d'interprétation couvrent tout le score" do
     assert_equal 0, CiwaAr::BANDS.first[:min]
     assert_equal 67, CiwaAr::BANDS.last[:max]
