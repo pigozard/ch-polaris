@@ -240,6 +240,21 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  # R8 : la recherche et les filtres sont dans l'adresse ; la page les affiche déjà au chargement
+  test "GET /annuaire?q=…&pole=…&type=… préremplit la recherche et les filtres" do
+    get annuaire_path(q: "ado", pole: "pole-test", type: "cmp")
+    assert_select "input#annuaire-search[value=?]", "ado"
+    assert_select ".annuaire-chip.annuaire-chip--active[data-pole=?][aria-pressed=true]", "pole-test"
+    assert_select ".annuaire-chip[data-pole=''][aria-pressed=false]"
+    assert_select "select.annuaire-type-select option[value=cmp][selected]"
+  end
+
+  test "GET /annuaire sans paramètre : tous les pôles, aucun type" do
+    get annuaire_path
+    assert_select ".annuaire-chip--active[data-pole=''][aria-pressed=true]"
+    assert_select "select.annuaire-type-select option[selected]", 0
+  end
+
   test "GET /annuaire prépare le panneau : un cadre Turbo qui met à jour l'adresse" do
     get annuaire_path
     assert_select "[data-annuaire-target=panel][role=dialog][hidden]" do

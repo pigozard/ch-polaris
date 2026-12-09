@@ -45,9 +45,12 @@ export default class extends Controller {
   // ── Filtres ─────────────────────────────────────────
 
   filterPole(event) {
-    this.element.querySelectorAll(".annuaire-chip")
-      .forEach(c => c.classList.remove("annuaire-chip--active"))
+    this.element.querySelectorAll(".annuaire-chip").forEach(c => {
+      c.classList.remove("annuaire-chip--active")
+      c.setAttribute("aria-pressed", "false")   // A7 : l'état de la pastille est annoncé
+    })
     event.currentTarget.classList.add("annuaire-chip--active")
+    event.currentTarget.setAttribute("aria-pressed", "true")
     this.activePole = event.currentTarget.dataset.pole
     this.render()
   }
@@ -87,6 +90,23 @@ export default class extends Controller {
     this.emptyTarget.hidden = units.length > 0
     const n = units.length
     this.countTarget.textContent = n === 0 ? "Aucune unité trouvée" : `${n} unité${n > 1 ? "s" : ""}`
+    this.writeUrl()
+  }
+
+  // R8 : la recherche et les filtres dans l'adresse (/annuaire?q=ado&pole=pleiades),
+  // pour la partager ou la retrouver après un détour. replaceState : pas d'entrée d'historique
+  // à chaque lettre ; history.state est gardé, Turbo y range son identifiant de restauration.
+  writeUrl() {
+    if (window.location.pathname !== this.listPath) return   // panneau ouvert sur /annuaire/:slug
+    const params = new URLSearchParams()
+    const q = this.searchInputTarget.value.trim()
+    if (q) params.set("q", q)
+    if (this.activePole) params.set("pole", this.activePole)
+    if (this.activeType) params.set("type", this.activeType)
+    const url = params.size ? `${this.listPath}?${params}` : this.listPath
+    if (url !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(window.history.state, "", url)
+    }
   }
 
   filteredUnits() {

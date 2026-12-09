@@ -22,7 +22,7 @@ class AnnuaireTest < ApplicationSystemTestCase
     assert_current_path "/annuaire/csapa-lyra"
 
     go_back
-    assert_current_path "/annuaire"
+    assert_current_path "/annuaire?q=alcoolique"   # R8 : la recherche est gardée
     assert_no_selector "[role=dialog]", visible: true
   end
 
@@ -38,5 +38,23 @@ class AnnuaireTest < ApplicationSystemTestCase
   test "sans le panneau, l'adresse d'une fiche ouvre la page de l'unité" do
     visit "/annuaire/csapa-lyra"
     assert_selector "h1", text: "CSAPA Lyra"
+  end
+
+  test "R8 : la recherche s'écrit dans l'adresse et survit à l'ouverture d'une fiche" do
+    visit annuaire_path
+    fill_in "Rechercher une unité", with: "alcoolique"
+    assert_current_path "/annuaire?q=alcoolique"
+
+    click_on "CSAPA Lyra"
+    assert_current_path "/annuaire/csapa-lyra"
+    go_back
+    assert_current_path "/annuaire?q=alcoolique"
+    assert_field "Rechercher une unité", with: "alcoolique"
+    assert_selector ".annuaire-card", count: 1
+  end
+
+  test "R8 : une adresse de recherche partagée affiche la recherche" do
+    visit "/annuaire?q=alcoolique"
+    assert_selector ".annuaire-card", count: 1, text: "CSAPA Lyra"
   end
 end

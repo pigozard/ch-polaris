@@ -37,6 +37,10 @@ class PagesController < ApplicationController
     @units_json = @units.map { |unit, pole| unit.to_annuaire_json(pole) }.to_json
     @emergency_unit = Unit.find_by(slug: "urgences-psy-polaris")
     @needs = Orientation.needs
+    # R8 : recherche et filtres lus dans l'adresse (/annuaire?q=ado&pole=pleiades&type=cmp)
+    @query = params[:q].to_s.strip
+    @active_pole = params[:pole].presence_in(@poles.map(&:slug)).to_s
+    @active_type = params[:type].presence_in(Unit::UNIT_TYPE_LABELS.keys).to_s
   end
 
   def mentions_legales
