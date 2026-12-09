@@ -1478,6 +1478,27 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .annuaire-emergency p { margin: 6px 0 0; }
 .annuaire-emergency a { color: #7f1d1d; font-weight: 700; }
 .annuaire-card__phone { font-size: 0.82rem; color: var(--teal-dark); margin-top: 4px; }
+/* ── Fiche d'unité (units/_details), page /annuaire/:slug et panneau de l'annuaire ── */
+.unit-pole-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.8125rem; font-weight: 600;
+  background: color-mix(in srgb, var(--pole) 15%, white);
+  color: color-mix(in srgb, var(--pole) 35%, black);   /* ≥ 9:1 pour les 5 pôles (voir le plan, B5) */
+}
+.unit-details__title { font-size: 1.5rem; margin: 10px 0 4px; }
+.unit-details__type { color: var(--muted); margin: 0 0 16px; }
+.unit-details__desc { margin: 0 0 16px; }
+.unit-details__contacts { list-style: none; padding: 0; margin: 0 0 8px; }
+.unit-details__contacts li { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; }
+.unit-details__contacts i { color: var(--teal-dark); width: 1.1em; }
+.unit-details__section { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+.unit-details__section h3 { font-size: 1rem; margin: 0 0 8px; }
+.unit-details__schedules { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.unit-details__schedules dd { margin: 0; }
+.unit-details__note { display: block; color: var(--muted); font-size: 0.875rem; }
+.unit-details__sectors { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.unit-details__sectors li { background: var(--bg-alt); border-radius: 6px; padding: 2px 8px; font-size: 0.875rem; }
+.unit-details__list-label { font-weight: 600; margin: 10px 0 4px; }
+
 /* Pastilles des besoins (config/orientation.yml) */
 .annuaire-needs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .annuaire-need {

@@ -44,4 +44,10 @@ class CarteTest < ActionDispatch::IntegrationTest
     end
     assert_select ".carte-mobile-hint", /faites glisser le plan/i
   end
+
+  # C7 : depuis le panneau du plan, on rejoint la fiche de l'unité
+  test "le plan transmet au script l'adresse de la fiche de chaque unité" do
+    get carte_path
+    assert_includes response.body, "&quot;url&quot;:&quot;/annuaire/"
+  end
 end

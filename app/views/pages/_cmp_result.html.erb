@@ -9,7 +9,7 @@
   <% else %>
     <% @cmps.each do |cmp| %>
       <div class="cmp-result-card">
-        <strong><%= cmp.name %></strong>
+        <strong><%= link_to cmp.name, unit_path(cmp), data: { turbo_frame: "_top" } %></strong>
         <% if cmp.audience_label %>
           <span class="cmp-audience">Public : <%= cmp.audience_label %></span>
         <% end %>

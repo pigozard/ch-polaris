@@ -1,0 +1,80 @@
+<%# Fiche d'une unité : affichée seule (/annuaire/:slug) ou dans le panneau de l'annuaire.
+    Badge du pôle : texte foncé sur teinte claire de la couleur du pôle (contraste AA, voir A2). %>
+<% schedule_labels = { "consultation" => "Consultations", "visiting" => "Visites", "phone" => "Téléphone" } %>
+<% reg = unit.unit_regulation %>
+<article class="unit-details" aria-labelledby="unit-details-title">
+  <header class="unit-details__header">
+    <span class="unit-pole-badge" style="--pole: <%= unit.pole.color %>"><%= unit.pole.name %></span>
+    <h2 class="unit-details__title" id="unit-details-title"><%= unit.name %></h2>
+    <p class="unit-details__type"><%= Unit.type_label(unit.unit_type) %></p>
+  </header>
+
+  <% if unit.description.present? %>
+    <p class="unit-details__desc"><%= unit.description %></p>
+  <% end %>
+
+  <ul class="unit-details__contacts">
+    <% if unit.phone.present? %>
+      <li><i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <a href="tel:<%= unit.phone.delete(" ") %>"><%= unit.phone %></a></li>
+    <% end %>
+    <% if unit.email.present? %>
+      <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <%= mail_to unit.email %></li>
+    <% end %>
+    <% if unit.address.present? %>
+      <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <%= unit.address %></li>
+    <% end %>
+    <% if unit.parking_info.present? %>
+      <li><i class="fa-solid fa-square-parking" aria-hidden="true"></i> <%= unit.parking_info %></li>
+    <% end %>
+    <li><i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+      <%= unit.pmr_accessible? ? "Accessible aux personnes à mobilité réduite" : "Non accessible aux personnes à mobilité réduite" %></li>
+  </ul>
+
+  <% if unit.schedules.any? %>
+    <section class="unit-details__section">
+      <h3>Horaires</h3>
+      <dl class="unit-details__schedules">
+        <% unit.schedules.each do |s| %>
+          <dt><%= schedule_labels.fetch(s.schedule_type, s.schedule_type) %></dt>
+          <dd>
+            <%= s.opens_at&.strftime("%H:%M") %> – <%= s.closes_at&.strftime("%H:%M") %>
+            <% if s.note.present? %><span class="unit-details__note"><%= s.note %></span><% end %>
+          </dd>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+
+  <% if unit.sectors.any? %>
+    <section class="unit-details__section">
+      <h3>Secteurs couverts</h3>
+      <ul class="unit-details__sectors">
+        <% unit.sectors.each do |s| %>
+          <li><%= s.city %> (<%= s.postal_code %>)</li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if reg %>
+    <section class="unit-details__section">
+      <h3>Informations pratiques</h3>
+      <% if reg.max_visitors.present? %>
+        <p><strong>Visiteurs maximum :</strong> <%= reg.max_visitors %></p>
+      <% end %>
+      <% if reg.visiting_notes.present? %><p><%= reg.visiting_notes %></p><% end %>
+      <% if Array(reg.allowed_items).any? %>
+        <p class="unit-details__list-label"><i class="fa-solid fa-circle-check icon-allowed" aria-hidden="true"></i> Objets autorisés</p>
+        <ul><% Array(reg.allowed_items).each do |item| %><li><%= item %></li><% end %></ul>
+      <% end %>
+      <% if Array(reg.forbidden_items).any? %>
+        <p class="unit-details__list-label"><i class="fa-solid fa-ban icon-forbidden" aria-hidden="true"></i> Objets interdits</p>
+        <ul><% Array(reg.forbidden_items).each do |item| %><li><%= item %></li><% end %></ul>
+      <% end %>
+      <% if reg.access_info.present? %>
+        <p><strong>Accès :</strong> <%= reg.access_info %></p>
+      <% end %>
+    </section>
+  <% end %>
+</article>

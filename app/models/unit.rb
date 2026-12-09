@@ -70,6 +70,11 @@ class Unit < ApplicationRecord
     UNIT_TYPE_LABELS.fetch(type, type)
   end
 
+  # unit_path(unit) → /annuaire/persee
+  def to_param
+    slug
+  end
+
   def audience_label
     AUDIENCE_LABELS[audience]
   end

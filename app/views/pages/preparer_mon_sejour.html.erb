@@ -146,7 +146,7 @@
           <ul class="sejour-parking-units">
             <% units.each do |unit| %>
               <li>
-                <%= unit.name %>
+                <%= link_to unit.name, unit_path(unit) %>
                 <% unless unit.pmr_accessible? %>
                   <span class="sejour-parking-no-pmr">(non accessible PMR)</span>
                 <% end %>

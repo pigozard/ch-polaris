@@ -40,6 +40,7 @@
        pole.units.map { |u|
          [u.svg_zone_id, {
            name:       u.name,
+           url:        unit_path(u),
            type:       u.unit_type,
            cap:        u.capacity,
            phone:      u.phone,
@@ -544,7 +545,7 @@
     border-radius: 4px;
     margin-bottom: 8px;
   }
-  .cp-name { font-size: 15px; font-weight: 600; color: #2c2c2a; margin-bottom: 3px; }
+  .cp-name { display: block; font-size: 15px; font-weight: 600; color: var(--teal-dark); margin-bottom: 3px; }
   .cp-type { font-size: 12px; color: #888; margin-bottom: 10px; }
   .cp-desc {
     font-size: 12px;
@@ -796,18 +797,18 @@
     pc.innerHTML = `
       <button class="cp-close" id="carte-panel-close" aria-label="Fermer">✕</button>
       <div class="cp-badge" style="background:${badgeBg};color:${badgeTxt}">${poleInfo.name}</div>
-      <div class="cp-name">${u.name}</div>
+      <a class="cp-name" href="${u.url}">${u.name} <span aria-hidden="true">→</span><span class="visually-hidden"> : voir la fiche</span></a>
       <div class="cp-type">${TYPE_FR[u.type] || u.type}${u.cap ? ' · ' + u.cap + ' lits/places' : ''}</div>
       <div class="cp-desc">${u.desc}</div>
       ${u.phone ? `
         <div class="cp-row">
           <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.1 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-          <span>${u.phone}</span>
+          <a href="tel:${u.phone.replace(/\s/g, '')}">${u.phone}</a>
         </div>` : ''}
       ${u.email ? `
         <div class="cp-row">
           <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span style="word-break:break-all;font-size:11px">${u.email}</span>
+          <a href="mailto:${u.email}" style="word-break:break-all">${u.email}</a>
         </div>` : ''}
       <div class="cp-row">
         <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>

@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   get "hopital",         to: "pages#hopital"
   get "carte",           to: "pages#carte"
   get "annuaire",                 to: "pages#annuaire",        as: :annuaire
+  get "annuaire/:slug",           to: "units#show",            as: :unit
   get "patients/trouver-mon-cmp", to: "pages#trouver_mon_cmp", as: :trouver_mon_cmp
   get "patients/preparer-mon-sejour", to: "pages#preparer_mon_sejour", as: :preparer_mon_sejour
   get "patients/mes-droits",          to: "pages#mes_droits",          as: :mes_droits

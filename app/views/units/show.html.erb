@@ -1,0 +1,17 @@
+<% content_for :title, @unit.name %>
+
+<section class="hub-hero hub-hero--compact" aria-labelledby="unit-title">
+  <div class="container">
+    <span class="label">Annuaire</span>
+    <h1 id="unit-title"><%= @unit.name %></h1>
+    <%= link_to "← Retour à l'annuaire", annuaire_path, class: "hub-switch-link" %>
+  </div>
+</section>
+
+<div class="container page-reading">
+  <section class="section section--no-border unit-page">
+    <%= turbo_frame_tag "unit-panel" do %>
+      <%= render "units/details", unit: @unit %>
+    <% end %>
+  </section>
+</div>
