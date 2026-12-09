@@ -240,11 +240,11 @@
           </p>
           <% if @users_house.phone.present? %>
             <p class="sejour-phone">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:<%= @users_house.phone.delete(" ") %>"><%= @users_house.phone %></a>
+              <%= icon "phone" %> <a href="tel:<%= @users_house.phone.delete(" ") %>"><%= @users_house.phone %></a>
             </p>
           <% end %>
           <% if @users_house.email.present? %>
-            <p class="sejour-phone"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <%= mail_to @users_house.email %></p>
+            <p class="sejour-phone"><%= icon "envelope" %> <%= mail_to @users_house.email %></p>
           <% end %>
         </div>
       <% end %>

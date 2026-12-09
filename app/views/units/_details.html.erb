@@ -15,19 +15,19 @@
 
   <ul class="unit-details__contacts">
     <% if unit.phone.present? %>
-      <li><i class="fa-solid fa-phone" aria-hidden="true"></i>
+      <li><%= icon "phone" %>
         <a href="tel:<%= unit.phone.delete(" ") %>"><%= unit.phone %></a></li>
     <% end %>
     <% if unit.email.present? %>
-      <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <%= mail_to unit.email %></li>
+      <li><%= icon "envelope" %> <%= mail_to unit.email %></li>
     <% end %>
     <% if unit.address.present? %>
-      <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <%= unit.address %></li>
+      <li><%= icon "location-dot" %> <%= unit.address %></li>
     <% end %>
     <% if unit.parking_info.present? %>
-      <li><i class="fa-solid fa-square-parking" aria-hidden="true"></i> <%= unit.parking_info %></li>
+      <li><%= icon "square-parking" %> <%= unit.parking_info %></li>
     <% end %>
-    <li><i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+    <li><%= icon "wheelchair" %>
       <%= unit.pmr_accessible? ? "Accessible aux personnes à mobilité réduite" : "Non accessible aux personnes à mobilité réduite" %></li>
   </ul>
 
@@ -65,11 +65,11 @@
       <% end %>
       <% if reg.visiting_notes.present? %><p><%= reg.visiting_notes %></p><% end %>
       <% if reg.allowed_items.any? %>
-        <p class="unit-details__list-label"><i class="fa-solid fa-circle-check icon-allowed" aria-hidden="true"></i> Objets autorisés</p>
+        <p class="unit-details__list-label"><%= icon "circle-check", class: "icon-allowed" %> Objets autorisés</p>
         <ul><% reg.allowed_items.each do |item| %><li><%= item %></li><% end %></ul>
       <% end %>
       <% if reg.forbidden_items.any? %>
-        <p class="unit-details__list-label"><i class="fa-solid fa-ban icon-forbidden" aria-hidden="true"></i> Objets interdits</p>
+        <p class="unit-details__list-label"><%= icon "ban", class: "icon-forbidden" %> Objets interdits</p>
         <ul><% reg.forbidden_items.each do |item| %><li><%= item %></li><% end %></ul>
       <% end %>
       <% if reg.access_info.present? %>

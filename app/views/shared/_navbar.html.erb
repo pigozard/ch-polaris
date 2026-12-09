@@ -7,14 +7,14 @@
   <button type="button" class="nav-toggle" hidden
           aria-expanded="false" aria-controls="nav-menu"
           data-nav-target="toggle" data-action="nav#toggle">
-    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    <%= icon "bars" %>
     <span>Menu</span>
   </button>
 
   <ul class="nav-links" id="nav-menu" role="list" data-nav-target="menu">
     <li>
       <%= link_to root_path, class: "nav-link nav-link--icon", "aria-label": "Accueil", "aria-current": nav_current(root_path) do %>
-        <i class="fa fa-home" aria-hidden="true"></i>
+        <%= icon "house" %>
         <span class="nav-link-label nav-link-label--mobile">Accueil</span>
       <% end %>
     </li>
@@ -28,7 +28,7 @@
     <li>
       <%= link_to carte_path, class: "nav-link nav-link--icon", "aria-label": "Plan de l'établissement", title: "Plan de l'établissement",
                   "aria-current": nav_current(carte_path) do %>
-        <i class="fa fa-map" aria-hidden="true"></i>
+        <%= icon "map" %>
         <span class="nav-link-label">Plan</span>
       <% end %>
     </li>
@@ -38,7 +38,7 @@
       Le standard reste dans le pied de page. %>
   <a href="tel:3114" class="nav-phone"
      aria-label="Appeler le 3114, numéro national de prévention du suicide, 24h/24, gratuit">
-    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+    <%= icon "phone" %>
     <span class="nav-phone-number">3114</span>
   </a>
 </nav>

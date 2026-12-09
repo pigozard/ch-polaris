@@ -945,31 +945,38 @@ button:focus-visible {
   margin: 0;
 }
 
-/* Flèche des cartes-liens (Font Awesome arrow-right), alignée sur l'icône */
-a.hub-card--live::after {
-  content: "\f061";
+/* Flèche des cartes-liens, alignée sur l'icône (T4 : dessin arrow-right de Font Awesome en SVG, sans la police).
+   ::after = le rond ; ::before = la flèche, découpée dans un aplat de couleur (mask) pour en suivre la couleur. */
+a.hub-card--live::after,
+a.hub-card--live::before {
+  content: "";
   position: absolute;
   top: 30px; right: 26px;
-  display: grid;
-  place-items: center;
   width: 32px; height: 32px;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+a.hub-card--live::after {
   border-radius: 50%;
   border: 1px solid var(--border);
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  font-size: 0.875rem;
-  color: var(--card-accent);
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+a.hub-card--live::before {
+  z-index: 1;
+  background-color: var(--card-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
 }
 a.hub-card--live:hover::after {
   background: var(--card-accent);
   border-color: var(--card-accent);
-  color: #fff;
+  transform: translateX(3px);
+}
+a.hub-card--live:hover::before {
+  background-color: #fff;
   transform: translateX(3px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .hub-card, a.hub-card--live::after { transition: none; }
-  .hub-card--live:hover, a.hub-card--live:hover::after { transform: none; }
+  .hub-card, a.hub-card--live::after, a.hub-card--live::before { transition: none; }
+  .hub-card--live:hover, a.hub-card--live:hover::after, a.hub-card--live:hover::before { transform: none; }
 }
 .hub-urgence {
   background: #fef2f2;
@@ -980,7 +987,7 @@ a.hub-card--live:hover::after {
 }
 .hub-urgence strong { color: #b91c1c; } /* sur #fef2f2 → 5.9:1 AA ✅ */
 .hub-urgence-title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
-.hub-urgence-icon { font-size: 1.4rem; color: #b91c1c; }
+.hub-urgence-icon { font-size: 1.4rem; color: #dc2626; }
 /* Boutons d'appel : au moins 44 px de haut (cible tactile), pleine largeur sur téléphone */
 .hub-urgence-calls { display: flex; flex-wrap: wrap; gap: 10px; }
 .hub-urgence-call {
@@ -2111,8 +2118,10 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   .breath-phase, .breath-dot, .breath-settings, .breath-arc { transition: none; }
 }
 
-/* ── ICÔNES (Font Awesome, décoratives : aria-hidden) ── */
-.hub-urgence .fa-triangle-exclamation { color: #dc2626; }
+/* ── ICÔNES (helper icon : SVG de Font Awesome Free dans un <i>, décoratives : aria-hidden) ──
+   Même comportement que l'ancienne police : 1em de haut, couleur du texte, posée sur la ligne */
+.icon { display: inline-block; font-style: normal; line-height: 1; }
+.icon svg { display: inline-block; height: 1em; vertical-align: -0.125em; overflow: visible; }
 .icon-allowed   { color: #15803d; }
 .icon-forbidden { color: #b91c1c; }
 

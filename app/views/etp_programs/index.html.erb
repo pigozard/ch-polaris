@@ -35,10 +35,10 @@
         </p>
       </div>
       <ul class="etp-conditions etp-highlights">
-        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Pour les personnes concernées, et parfois pour leurs proches</span></li>
-        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>En séances individuelles ou en petits groupes</span></li>
-        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Animé par des soignants formés à l'éducation thérapeutique</span></li>
-        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Pendant une hospitalisation, en hôpital de jour ou en ambulatoire</span></li>
+        <li><%= icon "circle-check" %><span>Pour les personnes concernées, et parfois pour leurs proches</span></li>
+        <li><%= icon "circle-check" %><span>En séances individuelles ou en petits groupes</span></li>
+        <li><%= icon "circle-check" %><span>Animé par des soignants formés à l'éducation thérapeutique</span></li>
+        <li><%= icon "circle-check" %><span>Pendant une hospitalisation, en hôpital de jour ou en ambulatoire</span></li>
       </ul>
     </div>
   </section>
@@ -65,11 +65,11 @@
         </div>
         <dl class="etp-utep-infos">
           <% if @utep.address.present? %>
-            <div><dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Adresse</dt><dd><%= @utep.address %></dd></div>
+            <div><dt><%= icon "location-dot" %> Adresse</dt><dd><%= @utep.address %></dd></div>
           <% end %>
           <% if (opening = @utep.schedules.find { |s| s.schedule_type == "consultation" }) %>
             <div>
-              <dt><i class="fa-solid fa-clock" aria-hidden="true"></i> Horaires</dt>
+              <dt><%= icon "clock" %> Horaires</dt>
               <dd><%= opening.note %>, de <%= opening.opens_at&.strftime("%Hh%M") %> à <%= opening.closes_at&.strftime("%Hh%M") %></dd>
             </div>
           <% end %>
@@ -86,7 +86,7 @@
     <p>Pour tous les programmes, il faut :</p>
     <ul class="etp-conditions">
       <% EtpProgram::ACCESS_CONDITIONS.each do |condition| %>
-        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><%= condition %></span></li>
+        <li><%= icon "circle-check" %><span><%= condition %></span></li>
       <% end %>
     </ul>
     <p class="etp-access-note">

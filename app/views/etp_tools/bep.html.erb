@@ -21,7 +21,7 @@
 
     <%# Données de santé : rien ne quitte le navigateur, rien n'y reste non plus %>
     <p class="bep-notice">
-      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      <%= icon "lock" %>
       <span>
         <strong>Rien n'est enregistré</strong>, ni sur ce site ni dans le navigateur : en fermant la page, le bilan est effacé.
         Enregistrez-le en PDF avant de partir, puis transmettez-le par messagerie sécurisée de santé.
@@ -64,7 +64,7 @@
         </ol>
         <template data-bep-target="rowTemplate"><%= render "bep_timeline_row" %></template>
         <button type="button" class="bep-btn bep-btn--ghost" data-action="bep#addEvent">
-          <i class="fa-solid fa-plus" aria-hidden="true"></i> Ajouter un repère
+          <%= icon "plus" %> Ajouter un repère
         </button>
       </fieldset>
 
@@ -72,11 +72,11 @@
       <fieldset class="bep-block">
         <legend><span class="bep-step">2</span> Ma situation</legend>
         <div class="bep-grid bep-grid--3">
-          <%= render "bep_field", id: "moi", icon: "user", label: "Qui je suis",
+          <%= render "bep_field", id: "moi", icon_name: "user", label: "Qui je suis",
                      hint: "Famille, couple, enfants, logement, études, travail." %>
-          <%= render "bep_field", id: "ressources", icon: "hand-holding-heart", label: "Mes appuis",
+          <%= render "bep_field", id: "ressources", icon_name: "hand-holding-heart", label: "Mes appuis",
                      hint: "Les personnes, activités, qualités et moyens sur lesquels je peux compter." %>
-          <%= render "bep_field", id: "quotidien", icon: "house", label: "Mes journées",
+          <%= render "bep_field", id: "quotidien", icon_name: "house", label: "Mes journées",
                      hint: "Sommeil, repas, activité physique, rythme, rendez-vous et obligations." %>
         </div>
       </fieldset>
@@ -85,9 +85,9 @@
       <fieldset class="bep-block">
         <legend><span class="bep-step">3</span> Ma santé</legend>
         <div class="bep-grid">
-          <%= render "bep_field", id: "soins", icon: "stethoscope", label: "Mes soins",
+          <%= render "bep_field", id: "soins", icon_name: "stethoscope", label: "Mes soins",
                      hint: "Traitements, professionnels qui me suivent aujourd'hui, suivis passés." %>
-          <%= render "bep_field", id: "vecu", icon: "heart-pulse", label: "Ce que je vis avec la maladie",
+          <%= render "bep_field", id: "vecu", icon_name: "heart-pulse", label: "Ce que je vis avec la maladie",
                      hint: "Ce que j'en sais, ce que j'en comprends, ce qu'elle change dans ma vie." %>
         </div>
       </fieldset>
@@ -96,9 +96,9 @@
       <fieldset class="bep-block">
         <legend><span class="bep-step">4</span> Mes projets</legend>
         <div class="bep-grid">
-          <%= render "bep_field", id: "priorites", icon: "compass", label: "Ce qui compte pour moi",
+          <%= render "bep_field", id: "priorites", icon_name: "compass", label: "Ce qui compte pour moi",
                      hint: "Mes priorités du moment et mes envies pour la suite." %>
-          <%= render "bep_field", id: "objectifs", icon: "bullseye", label: "Mes objectifs",
+          <%= render "bep_field", id: "objectifs", icon_name: "bullseye", label: "Mes objectifs",
                      hint: "Ce que je voudrais savoir, savoir faire ou changer, formulé avec le patient." %>
         </div>
       </fieldset>
@@ -131,17 +131,17 @@
           </fieldset>
         <% end %>
 
-        <%= render "bep_field", id: "synthese", icon: "pen", label: "Synthèse du professionnel",
+        <%= render "bep_field", id: "synthese", icon_name: "pen", label: "Synthèse du professionnel",
                    hint: "Ce qui ressort de l'entretien, les compétences à travailler, la suite proposée." %>
       </fieldset>
 
       <%# Actions en fin de formulaire, une fois le remplissage terminé %>
       <div class="bep-actions">
         <button type="button" class="bep-btn bep-btn--primary" data-action="bep#print">
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+          <%= icon "file-pdf" %> Imprimer ou enregistrer en PDF
         </button>
         <button type="button" class="bep-btn" data-action="bep#clear">
-          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+          <%= icon "eraser" %> Tout effacer
         </button>
       </div>
     </form>

@@ -26,7 +26,7 @@
       <div class="sejour-flow-entries">
         <div class="sejour-flow-entry">
           <h3 class="sejour-flow-entry-title">
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <%= icon "calendar-check" %>
             Votre hospitalisation est programmée
           </h3>
           <p class="sejour-flow-box">
@@ -37,7 +37,7 @@
 
         <div class="sejour-flow-entry">
           <h3 class="sejour-flow-entry-title">
-            <i class="fa-solid fa-truck-medical" aria-hidden="true"></i>
+            <%= icon "truck-medical" %>
             Vous arrivez par les urgences psychiatriques
           </h3>
           <p class="sejour-flow-box">
@@ -90,22 +90,22 @@
       <div class="sejour-path">
         <h3 class="sejour-path-title">Documents</h3>
         <ul class="sejour-checklist">
-          <li><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Pièce d’identité</span></li>
-          <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Carte Vitale ou attestation de droits</span></li>
-          <li><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><span>Carte de mutuelle</span></li>
-          <li><i class="fa-solid fa-prescription-bottle-medical" aria-hidden="true"></i><span>Ordonnances et traitements en cours, à remettre à l’équipe soignante</span></li>
-          <li><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>Coordonnées de votre médecin traitant</span></li>
-          <li><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>Nom et coordonnées de votre personne de confiance, si vous en avez désigné une</span></li>
+          <li><%= icon "id-card" %><span>Pièce d’identité</span></li>
+          <li><%= icon "credit-card" %><span>Carte Vitale ou attestation de droits</span></li>
+          <li><%= icon "shield-heart" %><span>Carte de mutuelle</span></li>
+          <li><%= icon "prescription-bottle-medical" %><span>Ordonnances et traitements en cours, à remettre à l’équipe soignante</span></li>
+          <li><%= icon "user-doctor" %><span>Coordonnées de votre médecin traitant</span></li>
+          <li><%= icon "handshake" %><span>Nom et coordonnées de votre personne de confiance, si vous en avez désigné une</span></li>
         </ul>
       </div>
 
       <div class="sejour-path">
         <h3 class="sejour-path-title">Affaires personnelles</h3>
         <ul class="sejour-checklist">
-          <li><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Vêtements confortables pour plusieurs jours</span></li>
-          <li><i class="fa-solid fa-pump-soap" aria-hidden="true"></i><span>Produits d’hygiène</span></li>
-          <li><i class="fa-solid fa-book" aria-hidden="true"></i><span>De quoi lire ou vous occuper</span></li>
-          <li class="sejour-checklist-avoid"><i class="fa-solid fa-gem" aria-hidden="true"></i><span>Évitez les objets de valeur et les grosses sommes d’argent</span></li>
+          <li><%= icon "shirt" %><span>Vêtements confortables pour plusieurs jours</span></li>
+          <li><%= icon "pump-soap" %><span>Produits d’hygiène</span></li>
+          <li><%= icon "book" %><span>De quoi lire ou vous occuper</span></li>
+          <li class="sejour-checklist-avoid"><%= icon "gem" %><span>Évitez les objets de valeur et les grosses sommes d’argent</span></li>
         </ul>
         <p>
           Chaque unité a son propre règlement (objets autorisés ou interdits, horaires de visite).
@@ -128,7 +128,7 @@
 
     <% if @all_pmr_accessible %>
       <p class="sejour-pmr">
-        <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+        <%= icon "wheelchair" %>
         Toutes les unités d'hospitalisation sont accessibles aux personnes à mobilité réduite.
       </p>
     <% end %>
@@ -139,7 +139,7 @@
         <% name, access = Unit.split_parking_info(parking_info) %>
         <section class="sejour-parking" aria-label="<%= name.presence || "Stationnement à confirmer" %>">
           <h3 class="sejour-parking-name">
-            <i class="fa-solid fa-square-parking" aria-hidden="true"></i>
+            <%= icon "square-parking" %>
             <%= name.presence || "Stationnement à confirmer" %>
           </h3>
           <p class="sejour-parking-access"><%= access.presence || "Renseignez-vous auprès de l'unité" %></p>

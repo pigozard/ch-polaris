@@ -20,25 +20,25 @@
         <dl class="etp-facts">
           <% if @etp_program.duration.present? %>
             <div class="etp-fact">
-              <dt><i class="fa-solid fa-clock" aria-hidden="true"></i> Durée</dt><dd><%= @etp_program.duration %></dd>
+              <dt><%= icon "clock" %> Durée</dt><dd><%= @etp_program.duration %></dd>
             </div>
           <% end %>
           <div class="etp-fact">
-            <dt><i class="fa-solid fa-users" aria-hidden="true"></i> Format</dt><dd><%= @etp_program.modality_label %></dd>
+            <dt><%= icon "users" %> Format</dt><dd><%= @etp_program.modality_label %></dd>
           </div>
           <div class="etp-fact">
-            <dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lieu</dt><dd><%= @etp_program.unit.name %></dd>
+            <dt><%= icon "location-dot" %> Lieu</dt><dd><%= @etp_program.unit.name %></dd>
           </div>
           <% if @etp_program.open_to_relatives? %>
             <div class="etp-fact">
-              <dt><i class="fa-solid fa-people-group" aria-hidden="true"></i> Public</dt><dd>Ouvert aux proches</dd>
+              <dt><%= icon "people-group" %> Public</dt><dd>Ouvert aux proches</dd>
             </div>
           <% end %>
         </dl>
 
         <% if next_recruitment %>
           <p class="etp-next">
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <%= icon "calendar-check" %>
             <span>Prochain recrutement<strong><%= l(next_recruitment, format: :month_year) %></strong></span>
           </p>
         <% end %>
@@ -53,7 +53,7 @@
       <div class="etp-main">
         <% if @etp_program.target_audience.present? %>
           <div class="etp-audience">
-            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+            <%= icon "user-check" %>
             <div>
               <h2 class="etp-heading">À qui s'adresse ce programme ?</h2>
               <p><%= @etp_program.target_audience %></p>
@@ -65,7 +65,7 @@
           <h2 class="etp-heading">Objectifs du programme</h2>
           <ul class="etp-objectives">
             <% @etp_program.objectives.each do |objective| %>
-              <li><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span><%= objective %></span></li>
+              <li><%= icon "bullseye" %><span><%= objective %></span></li>
             <% end %>
           </ul>
         <% end %>
@@ -82,7 +82,7 @@
         <h2 class="etp-heading">Conditions d'accès</h2>
         <ul class="etp-conditions">
           <% (EtpProgram::ACCESS_CONDITIONS + @etp_program.prerequisites_list).each do |condition| %>
-            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><%= condition %></span></li>
+            <li><%= icon "circle-check" %><span><%= condition %></span></li>
           <% end %>
         </ul>
 

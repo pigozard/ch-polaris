@@ -23,7 +23,7 @@
 
       <%# ── LIVE : Trouver mon CMP ── %>
       <div class="hub-card hub-card--live hub-card--cmp" id="trouver-mon-cmp">
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "location-dot" %></span>
         <h2 class="hub-card-title">Trouver mon CMP</h2>
         <span class="hub-card-desc">Choisissez le public concerné et saisissez votre code postal pour trouver votre centre médico-psychologique de secteur.</span>
 
@@ -52,14 +52,14 @@
 
       <%# ── LIVE : Annuaire des unités ── %>
       <%= link_to annuaire_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-address-book" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "address-book" %></span>
         <h2 class="hub-card-title">Annuaire des unités</h2>
         <span class="hub-card-desc">Cherchez une unité par son nom ou par votre besoin (bipolaire, alcool, adolescent…) : coordonnées, horaires et règlement de visite.</span>
       <% end %>
 
       <%# ── LIVE : Programmes ETP ── %>
       <%= link_to etp_programs_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "book-open" %></span>
         <h2 class="hub-card-title">Programmes d'éducation thérapeutique</h2>
         <span class="hub-card-desc">Mieux comprendre sa maladie et son traitement : découvrez les ateliers proposés et les prochaines sessions.</span>
       <% end %>
@@ -67,21 +67,21 @@
       <%# ── LIVE : Cohérence cardiaque ──
           Seul outil pour l'instant : lien direct. Revenir à tools_path quand il y en aura plusieurs. %>
       <%= link_to cardiac_coherence_tool_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "spa" %></span>
         <h2 class="hub-card-title">Cohérence cardiaque</h2>
         <span class="hub-card-desc">Des exercices simples à faire chez soi pour souffler et apaiser le stress, comme la cohérence cardiaque.</span>
       <% end %>
 
       <%# ── LIVE : Préparer mon séjour ── %>
       <%= link_to preparer_mon_sejour_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-suitcase" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "suitcase" %></span>
         <h2 class="hub-card-title">Préparer mon séjour</h2>
         <span class="hub-card-desc">Le jour de l'admission, les documents à apporter, l'accès et le stationnement pour chaque unité.</span>
       <% end %>
 
       <%# ── LIVE : Mes droits en psychiatrie ── %>
       <%= link_to mes_droits_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "scale-balanced" %></span>
         <h2 class="hub-card-title">Mes droits en psychiatrie</h2>
         <span class="hub-card-desc">Information, consentement, recours, personne de confiance : vos droits expliqués simplement.</span>
       <% end %>

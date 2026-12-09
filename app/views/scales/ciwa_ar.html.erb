@@ -21,7 +21,7 @@
 
     <%# Données de santé : rien ne quitte le navigateur, rien n'y reste non plus %>
     <p class="bep-notice">
-      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      <%= icon "lock" %>
       <span>
         <strong>Rien n'est enregistré</strong>, ni sur ce site ni dans le navigateur : en fermant la page, la cotation est effacée.
         Enregistrez-la en PDF ou reportez le score dans le dossier du patient.
@@ -118,10 +118,10 @@
       <%# Actions en fin de formulaire, une fois le remplissage terminé %>
       <div class="bep-actions">
         <button type="button" class="bep-btn bep-btn--primary" data-action="scale#print">
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Imprimer ou enregistrer en PDF
+          <%= icon "file-pdf" %> Imprimer ou enregistrer en PDF
         </button>
         <button type="button" class="bep-btn" data-action="scale#clear">
-          <i class="fa-solid fa-eraser" aria-hidden="true"></i> Tout effacer
+          <%= icon "eraser" %> Tout effacer
         </button>
       </div>
     </form>

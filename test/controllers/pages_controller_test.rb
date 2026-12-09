@@ -241,7 +241,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "ul.sejour-checklist", 2
     assert_select "ul.sejour-checklist > li", 10
     assert_select "ul.sejour-checklist > li" do |items|
-      items.each { |li| assert_select li, "i.fa-solid[aria-hidden=true]", 1 }
+      items.each { |li| assert_select li, "i.icon[aria-hidden=true] svg", 1 }
     end
     assert_select "ul.sejour-checklist > li.sejour-checklist-avoid", /objets de valeur/
   end

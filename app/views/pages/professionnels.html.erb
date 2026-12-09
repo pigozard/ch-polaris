@@ -20,21 +20,21 @@
 
       <%# ── LIVE : Annuaire des unités ── %>
       <%= link_to annuaire_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-address-book" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "address-book" %></span>
         <h2 class="hub-card-title">Annuaire des unités</h2>
         <span class="hub-card-desc">Cherchez une unité par son nom ou par besoin (bipolaire, addiction, périnatalité…) : spécialités, contacts directs et secrétariats.</span>
       <% end %>
 
       <%# ── LIVE : Outils ETP (le catalogue des programmes reste côté patients) ── %>
       <%= link_to etp_tools_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "toolbox" %></span>
         <h2 class="hub-card-title">Outils ETP</h2>
         <span class="hub-card-desc">Bilan éducatif partagé et supports de séance de chaque programme d'éducation thérapeutique.</span>
       <% end %>
 
       <%# ── LIVE : Échelles cliniques (CIWA-Ar ; les suivantes sont sur la page projet) ── %>
       <%= link_to scales_path, class: "hub-card hub-card--live" do %>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+        <span class="hub-card-icon" aria-hidden="true"><%= icon "chart-column" %></span>
         <h2 class="hub-card-title">Échelles cliniques</h2>
         <span class="hub-card-desc">CIWA-Ar pour le sevrage alcoolique : remplissage interactif, calcul automatique du score et interprétation.</span>
       <% end %>
