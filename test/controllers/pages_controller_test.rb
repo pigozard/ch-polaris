@@ -135,12 +135,12 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "les cartes À venir ne sont ni des liens ni atteignables au clavier" do
-    [patients_path, professionnels_path].each do |path|
+  # C3 : plus de cartes « À venir » (impression d'inachevé) ; la suite est annoncée sur la page projet
+  test "aucune page ne montre de carte À venir" do
+    [patients_path, professionnels_path, scales_path, etp_tools_path].each do |path|
       get path
-      assert_select ".hub-card--soon", minimum: 1
-      assert_select "a.hub-card--soon", 0, "carte À venir en lien sur #{path}"
-      assert_select ".hub-card--soon[tabindex]", 0
+      assert_select ".hub-card--soon", 0, path
+      assert_select ".hub-badge", 0, path
     end
   end
 

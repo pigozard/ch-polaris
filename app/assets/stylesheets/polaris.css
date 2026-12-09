@@ -890,7 +890,7 @@ button:focus-visible {
   gap: 20px;
 }
 /* Cartes des espaces : même style que les portes de l'accueil.
-   Icône dans un carré teinté ; flèche en haut à droite sur les cartes-liens, badge « À venir » sinon. */
+   Icône dans un carré teinté ; flèche en haut à droite sur les cartes-liens. */
 .hub-card {
   --card-accent: var(--accent, var(--teal));
   --card-soft: color-mix(in srgb, var(--card-accent) 10%, white);
@@ -910,20 +910,6 @@ button:focus-visible {
   box-shadow: 0 12px 28px rgba(17,24,39,0.08);
   border-color: var(--card-accent);
 }
-/* Carte « À venir » : grisée par des couleurs explicites, pas par l'opacité
-   (opacity 0.62 faisait tomber la description à 3.5:1 et le badge à 2.9:1, sous le seuil AA 4.5:1) */
-.hub-card--soon {
-  --card-accent: #6b7280;
-  --card-soft: #e5e7eb;
-  background: var(--bg-alt);
-  border-style: dashed;
-  cursor: default;
-  pointer-events: none;
-}
-.hub-card--soon .hub-card-title { color: #374151; }      /* sur #f5f7f6 → 9.58:1 AA ✅ */
-.hub-card--soon .hub-card-desc  { color: var(--muted); } /* #4b5563 sur #f5f7f6 → 7.02:1 AA ✅ */
-.hub-card--soon .hub-badge      { background: #fff; }    /* #4b5563 sur blanc → 7.56:1 AA ✅ */
-.hub-card--soon .etp-pathology  { background: #e5e7eb; color: var(--muted); } /* 6.1:1 AA ✅ */
 .hub-card-icon {
   display: grid;
   place-items: center;
@@ -970,19 +956,6 @@ a.hub-card--live:hover::after {
   border-color: var(--card-accent);
   color: #fff;
   transform: translateX(3px);
-}
-.hub-badge {
-  position: absolute;
-  top: 34px;
-  right: 26px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--bg-alt);
-  color: var(--muted);
-  padding: 4px 9px;
-  border-radius: 20px;
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-card, a.hub-card--live::after { transition: none; }
@@ -1727,6 +1700,10 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   border-radius: 20px;
   margin-bottom: 12px;
 }
+/* C3 : programmes dont les outils de séance sont en préparation (liste au lieu de cartes vides) */
+.etp-tools-pending ul { margin: 0 0 16px; padding-left: 1.2em; }
+.etp-tools-pending li { margin-bottom: 8px; }
+.etp-tools-pending .etp-pathology { margin: 0 0 0 8px; vertical-align: middle; }
 .etp-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 12px; }
 .hub-card-desc + .etp-meta { margin-top: 12px; }
 

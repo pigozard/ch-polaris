@@ -29,22 +29,23 @@
   </section>
 
   <%# ── Un programme = une boîte à outils de séance ──
-      Carte grisée tant que le programme n'a aucun outil : quand le premier sera codé,
-      remplacer la div par link_to etp_program_tools_path(program), class: "hub-card hub-card--live" %>
+      Aucun outil de séance n'est encore codé : une phrase nomme les programmes, sans cartes vides (C3).
+      Quand le premier outil existera, afficher pour son programme
+      link_to etp_program_tools_path(program), class: "hub-card hub-card--live" %>
   <section class="section etp-tools-section" style="--accent: <%= accent %>;" aria-labelledby="etp-tools-programs">
     <span class="label">Pendant le programme</span>
     <h2 class="section-title" id="etp-tools-programs">Outils par programme</h2>
-    <div class="hub-grid">
-      <% @etp_programs.each do |program| %>
-        <div class="hub-card hub-card--soon">
-          <span class="hub-badge">À venir</span>
-          <span class="etp-pathology"><%= program.pathology_label %></span>
-          <h3 class="hub-card-title"><%= program.name %></h3>
-          <span class="hub-card-desc">Outils de séance à venir.</span>
-        </div>
-      <% end %>
-    </div>
-    <% if @etp_programs.empty? %>
+    <% if @etp_programs.any? %>
+      <div class="etp-tools-pending">
+        <p>Les outils de séance sont en préparation pour les programmes suivants :</p>
+        <ul>
+          <% @etp_programs.each do |program| %>
+            <li><%= program.name %> <span class="etp-pathology"><%= program.pathology_label %></span></li>
+          <% end %>
+        </ul>
+        <p><%= link_to "Voir les prochaines étapes du projet", projet_path(anchor: "prochaines-etapes") %></p>
+      </div>
+    <% else %>
       <p>Aucun programme pour le moment.</p>
     <% end %>
   </section>

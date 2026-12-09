@@ -17,6 +17,15 @@ class ProjectPageTest < ActionDispatch::IntegrationTest
     assert_select "h2", /retour/i
   end
 
+  # C3 : ce qui était annoncé par des cartes « À venir » est regroupé ici
+  test "la page projet présente les prochaines étapes" do
+    get projet_path
+    assert_select "section#prochaines-etapes h2", /Prochaines étapes/
+    %w[Questions\ fréquentes contacter HAD Hamilton EVA séance].each do |item|
+      assert_select "#prochaines-etapes li", { text: /#{item}/i }, item
+    end
+  end
+
   test "le bandeau de démonstration et le pied de page mènent à la page projet" do
     get root_path
     assert_select ".demo-banner a[href=?]", projet_path, minimum: 1

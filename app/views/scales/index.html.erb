@@ -26,18 +26,6 @@
         <span class="hub-card-desc">Évaluer la sévérité d'un syndrome de sevrage alcoolique : 10 items, score sur <%= CiwaAr::MAX_SCORE %>.</span>
       <% end %>
 
-      <%# ── À venir ── %>
-      <% [["HAD", "Anxiété et dépression à l'hôpital : 14 items, deux sous-scores.", "face-meh"],
-          ["Hamilton", "Sévérité d'un épisode dépressif, cotée par le clinicien.", "chart-line"],
-          ["EVA", "Échelle visuelle analogique de la douleur, de 0 à 10.", "ruler-horizontal"]].each do |title, desc, icon| %>
-        <div class="hub-card hub-card--soon">
-          <span class="hub-badge">À venir</span>
-          <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-<%= icon %>" aria-hidden="true"></i></span>
-          <h3 class="hub-card-title"><%= title %></h3>
-          <span class="hub-card-desc"><%= desc %></span>
-        </div>
-      <% end %>
-
     </div>
   </section>
 </div>

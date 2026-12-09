@@ -14,14 +14,10 @@
 <div class="container page-reading">
   <section class="section section--no-border" style="--accent: <%= accent %>;">
     <h2 class="visually-hidden">Outils de séance</h2>
-    <div class="hub-grid">
-      <%# Ajouter ici un hub-card--live par outil de séance quand il sera codé %>
-      <div class="hub-card hub-card--soon">
-        <span class="hub-badge">À venir</span>
-        <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i></span>
-        <h3 class="hub-card-title">Outils à venir</h3>
-        <span class="hub-card-desc">Les supports de séance de ce programme seront ajoutés ici.</span>
-      </div>
-    </div>
+    <%# Quand un outil de séance sera codé : une grille de hub-card--live à la place de ce paragraphe %>
+    <p>
+      Les supports de séance de ce programme sont en préparation.
+      <%= link_to "Voir les prochaines étapes du projet", projet_path(anchor: "prochaines-etapes") %>.
+    </p>
   </section>
 </div>

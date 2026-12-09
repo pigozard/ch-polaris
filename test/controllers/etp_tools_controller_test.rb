@@ -36,14 +36,15 @@ class EtpToolsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.hub-switch-link[href=?]", professionnels_path
   end
 
-  # Tant qu'un programme n'a pas d'outil de séance, sa carte est grisée et ne mène nulle part
-  test "GET /professionnels/outils-etp grise les programmes sans outil de séance" do
+  # C3 : tant qu'aucun programme n'a d'outil de séance, une phrase les nomme, sans cartes vides
+  test "GET /professionnels/outils-etp nomme les programmes dont les outils sont en préparation" do
     get etp_tools_path
     assert_select "a[href=?]", etp_program_tools_path(@bipolar), 0
-    assert_select "a[href=?]", etp_program_tools_path(@anxiety), 0
-    assert_select ".hub-card--soon", text: /Vivre avec un trouble bipolaire/ do
-      assert_select ".hub-badge", "À venir"
+    assert_select ".hub-card--soon", 0
+    assert_select ".etp-tools-pending", /en préparation/ do
+      assert_select "li", text: /Vivre avec un trouble bipolaire/
     end
+    assert_select ".etp-tools-pending a[href=?]", projet_path(anchor: "prochaines-etapes")
   end
 
   # ── Outils d'un programme ─────────────────────────────
@@ -52,7 +53,8 @@ class EtpToolsControllerTest < ActionDispatch::IntegrationTest
     get etp_program_tools_path(@bipolar)
     assert_response :success
     assert_select "h1", /Vivre avec un trouble bipolaire/
-    assert_includes response.body, "Outils à venir"
+    assert_select ".hub-card--soon", 0
+    assert_select "p", /en préparation/
     # Le BEP est commun à tous les programmes : il est sur la page Outils ETP, pas répété ici
     assert_select "a[href=?]", bep_tool_path, 0
     assert_select "a.hub-switch-link[href=?]", etp_tools_path
