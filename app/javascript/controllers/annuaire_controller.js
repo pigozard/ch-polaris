@@ -22,19 +22,31 @@ export default class extends Controller {
   static values  = { units: Array }
 
   connect() {
-    this.activePole  = ""
-    this.activeType  = ""
-    this.searchQuery = ""
-    this.render()
+    this.syncFromPage()
     this._handleKeydown = this._onKeydown.bind(this)
     this._handleCardClick = this._onCardClick.bind(this)
+    // Retour depuis l'historique : le navigateur a pu remettre les filtres, relire la page
+    this._handlePageShow = () => this.syncFromPage()
     document.addEventListener("keydown", this._handleKeydown)
+    window.addEventListener("pageshow", this._handlePageShow)
     this.gridTarget.addEventListener("click", this._handleCardClick)
   }
 
   disconnect() {
     document.removeEventListener("keydown", this._handleKeydown)
+    window.removeEventListener("pageshow", this._handlePageShow)
     this.gridTarget.removeEventListener("click", this._handleCardClick)
+  }
+
+  // Repartir de ce que la page affiche réellement (champ, pastille active, type choisi) :
+  // après un retour arrière, Turbo ou le navigateur restaurent les filtres à l'écran,
+  // mais le contrôleur, lui, redémarre à zéro.
+  syncFromPage() {
+    const activeChip = this.element.querySelector(".annuaire-chip--active")
+    this.activePole  = activeChip?.dataset.pole ?? ""
+    this.activeType  = this.typeSelectTarget.value
+    this.searchQuery = normalize(this.searchInputTarget.value)
+    this.render()
   }
 
   _onCardClick(event) {
