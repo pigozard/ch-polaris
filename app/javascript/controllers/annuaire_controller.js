@@ -88,8 +88,8 @@ export default class extends Controller {
   }
 
   render() {
-    this.renderEmergency()
     const units = this.filteredUnits()
+    this.renderEmergency(units)
 
     if (units.length === 0) {
       this.gridTarget.innerHTML = `<p class="annuaire-empty">Aucune unité ne correspond à votre recherche.</p>`
@@ -123,10 +123,10 @@ export default class extends Controller {
       need.keywords.some(keyword => keywordMatches(this.searchQuery, keyword)))
   }
 
-  // Encadré d'urgence (15, 3114, urgences psy) affiché pour toute recherche,
-  // quel que soit le mot tapé : la personne a l'information même avec un mauvais mot-clé
-  renderEmergency() {
-    this.emergencyTarget.hidden = this.searchQuery === ""
+  // Encadré d'urgence rouge (15, 3114, urgences psy) quand une recherche ne trouve aucune unité :
+  // la personne n'est jamais laissée sans numéro. La ligne d'urgence au-dessus du champ, elle, est permanente.
+  renderEmergency(units) {
+    this.emergencyTarget.hidden = !(this.searchQuery !== "" && units.length === 0)
   }
 
   esc(str) {

@@ -244,10 +244,22 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#annuaire-search-help", /bipolaire/
   end
 
-  test "GET /annuaire prépare un seul encadré d'urgence pour toutes les recherches" do
+  # Une ligne d'urgence sobre, toujours visible, au-dessus du champ : jamais sans numéro
+  test "GET /annuaire affiche en permanence une ligne d'urgence au-dessus de la recherche" do
     get annuaire_path
-    assert_select "[data-annuaire-target=emergency]", /3114/
-    assert_select "[data-annuaire-target=reminder]", count: 0
+    assert_select ".annuaire-urgence-line:not([hidden])" do
+      %w[15 112 3114].each { |number| assert_select "a[href=?]", "tel:#{number}" }
+    end
+    assert_select ".annuaire-urgence-line[role]", 0
+    assert_operator response.body.index("annuaire-urgence-line"), :<, response.body.index("annuaire-search-input")
+  end
+
+  # L'encadré rouge est réservé aux recherches sans résultat (le script le montre) :
+  # pas de role="alert", qui le ferait annoncer en priorité à chaque frappe
+  test "GET /annuaire prépare l'encadré d'urgence des recherches sans résultat, sans alerte" do
+    get annuaire_path
+    assert_select "[data-annuaire-target=emergency][hidden]", /3114/
+    assert_select "[data-annuaire-target=emergency][role=alert]", 0
     assert_select "[data-annuaire-emergency-value]", count: 0
   end
 

@@ -19,6 +19,13 @@
 
   <section class="section section--no-border">
 
+    <%# ── Urgence : ligne sobre, toujours visible (pas d'alerte) ── %>
+    <p class="annuaire-urgence-line">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      Urgence : SAMU <a href="tel:15">15</a> · Urgences <a href="tel:112">112</a> ·
+      Prévention du suicide <a href="tel:3114">3114</a> (24h/24, gratuit)
+    </p>
+
     <%# ── Recherche par nom ou par besoin ── %>
     <div class="annuaire-search">
       <label class="annuaire-search-label" for="annuaire-search">Rechercher une unité</label>
@@ -66,8 +73,9 @@
       </div>
     </div>
 
-    <%# ── Urgence : encadré affiché pour toute recherche ── %>
-    <div class="annuaire-emergency" data-annuaire-target="emergency" role="alert" hidden>
+    <%# ── Urgence : encadré rouge, seulement quand la recherche ne trouve aucune unité
+        (personne ne reste sans numéro). Pas de role="alert" : il serait annoncé à chaque frappe. %>
+    <div class="annuaire-emergency" data-annuaire-target="emergency" hidden>
       <strong>En cas d'urgence</strong>
       <p>
         Appelez le <a href="tel:15">15</a> (SAMU), le <a href="tel:112">112</a> (numéro d'urgence européen) ou le <a href="tel:3114">3114</a>

@@ -1451,6 +1451,16 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .annuaire-card__reason { font-size: 0.75rem; font-weight: 600; color: var(--teal-dark); }
 
 /* Recherche par besoin : encadré d'urgence affiché pour toute recherche */
+/* Ligne d'urgence permanente, sobre : texte courant, numéros en rouge (#b91c1c sur blanc → 6.5:1 AA) */
+.annuaire-urgence-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: 0 0 16px; font-size: 0.9375rem; color: var(--body);
+}
+.annuaire-urgence-line i { color: #b91c1c; }
+.annuaire-urgence-line a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; /* cible tactile */
+  color: #b91c1c; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
+}
 .annuaire-emergency {
   background: #fef2f2;
   border: 2px solid #dc2626;
