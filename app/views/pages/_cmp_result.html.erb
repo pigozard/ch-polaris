@@ -13,8 +13,8 @@
         <% if cmp.audience_label %>
           <span class="cmp-audience">Public : <%= cmp.audience_label %></span>
         <% end %>
-        <span class="cmp-pole-badge"
-              style="background:<%= cmp.pole.color %>20;color:<%= cmp.pole.color %>">
+        <%# A2 : texte foncé sur teinte claire du pôle (même badge que la fiche d'unité) %>
+        <span class="cmp-pole-badge unit-pole-badge" style="--pole: <%= cmp.pole.color %>">
           <%= cmp.pole.name %>
         </span>
         <% if cmp.phone.present? %>

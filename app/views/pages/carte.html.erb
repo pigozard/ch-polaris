@@ -471,7 +471,7 @@
     background: none;
     border: none;
     outline: none;
-    font-size: 13px;
+    font-size: 14px;
     color: #2c2c2a;
   }
   .carte-clear-btn {
@@ -479,7 +479,7 @@
     border: none;
     cursor: pointer;
     color: #888;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1;
     padding: 0;
   }
@@ -494,7 +494,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
+    font-size: 14px;
     color: #5f5e5a;
     cursor: pointer;
     padding: 3px 9px;
@@ -530,7 +530,7 @@
   }
   .carte-panel-empty {
     color: #a0a098;
-    font-size: 13px;
+    font-size: 14px;
     text-align: center;
     padding-top: 40px;
     line-height: 1.7;
@@ -539,16 +539,16 @@
   /* Éléments du panneau */
   .cp-badge {
     display: inline-block;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
     padding: 2px 8px;
     border-radius: 4px;
     margin-bottom: 8px;
   }
   .cp-name { display: block; font-size: 15px; font-weight: 600; color: var(--teal-dark); margin-bottom: 3px; }
-  .cp-type { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .cp-type { font-size: 14px; color: #888; margin-bottom: 10px; }
   .cp-desc {
-    font-size: 12px;
+    font-size: 14px;
     color: #5f5e5a;
     line-height: 1.6;
     border-top: 1px solid #e8e5dc;
@@ -559,7 +559,7 @@
     display: flex;
     align-items: flex-start;
     gap: 7px;
-    font-size: 12px;
+    font-size: 14px;
     color: #5f5e5a;
     margin-bottom: 5px;
   }
@@ -570,7 +570,7 @@
     padding-top: 10px;
   }
   .cp-sec-title {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     color: #a0a098;
     text-transform: uppercase;
@@ -585,7 +585,7 @@
     border-radius: 6px;
     background: #f4f4f0;
     margin-bottom: 3px;
-    font-size: 12px;
+    font-size: 14px;
     color: #2c2c2a;
     cursor: pointer;
     border: none;
@@ -593,7 +593,7 @@
     text-align: left;
   }
   .cp-chip:hover { background: #e8e5dc; }
-  .cp-chip-type { font-size: 10px; color: #a0a098; margin-left: auto; }
+  .cp-chip-type { font-size: 14px; color: #a0a098; margin-left: auto; }
   .cp-close {
     float: right;
     background: none;
@@ -641,7 +641,7 @@
       background: #fff; border: 1px solid #e8e5dc; border-radius: 8px; margin-bottom: 6px;
       cursor: pointer;
     }
-    .carte-list-btn small { color: #5f5e5a; font-size: 0.8125rem; }
+    .carte-list-btn small { color: #5f5e5a; font-size: 0.875rem; }
   }
 
   /* États SVG */
@@ -676,19 +676,6 @@
   });
   // Services généraux (pas de pôle dans la seed)
   polesIndex['services'] = { name: 'Services généraux', color: wrapper.dataset.servicesColor };
-
-  // Couleur de texte contrastée (très simple : fond clair = texte foncé)
-  function darkened(hex) {
-    const r = parseInt(hex.slice(1,3),16),
-          g = parseInt(hex.slice(3,5),16),
-          b = parseInt(hex.slice(5,7),16);
-    const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
-    return lum > 0.5 ? '#1a1a18' : '#ffffff';
-  }
-  function lightened(hex) {
-    // Version très claire du fond pour badge
-    return hex + '33'; // ~20% opacity — on utilisera inline rgba
-  }
 
   // Même normalisation que l'annuaire : minuscules, sans accents (« persee » trouve « Persée »)
   function normalize(str) {
@@ -767,8 +754,6 @@
     if (!u) return;
 
     const poleInfo = polesIndex[u.pole] || polesIndex['services'];
-    const badgeBg  = poleInfo.color + '33';
-    const badgeTxt = darkened(poleInfo.color);
 
     // Autres bâtiments du même pôle
     const siblings = Array.from(allBldgs()).filter(el => {
@@ -796,7 +781,7 @@
     pc.style.display = 'block';
     pc.innerHTML = `
       <button class="cp-close" id="carte-panel-close" aria-label="Fermer">✕</button>
-      <div class="cp-badge" style="background:${badgeBg};color:${badgeTxt}">${poleInfo.name}</div>
+      <div class="cp-badge unit-pole-badge" style="--pole: ${poleInfo.color}">${poleInfo.name}</div>
       <a class="cp-name" href="${u.url}">${u.name} <span aria-hidden="true">→</span><span class="visually-hidden"> : voir la fiche</span></a>
       <div class="cp-type">${TYPE_FR[u.type] || u.type}${u.cap ? ' · ' + u.cap + ' lits/places' : ''}</div>
       <div class="cp-desc">${u.desc}</div>
