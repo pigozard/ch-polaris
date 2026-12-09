@@ -12,6 +12,8 @@ require "active_job/railtie"
 require "action_text/engine"
 require "rails/test_unit/railtie"
 
+require_relative "../lib/middleware/assets_cache_control"
+
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
@@ -29,7 +31,8 @@ module ChPolaris
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w(assets tasks))
+    # lib/middleware est chargé à la main (ci-dessus) : un middleware sert dès le démarrage
+    config.autoload_lib(ignore: %w(assets middleware tasks))
 
     # Configuration for the application, engines, and railties goes here.
     #

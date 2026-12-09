@@ -26,6 +26,9 @@ Rails.application.configure do
   # Même consigne pour les fichiers de public/ (pages d'erreur, robots.txt, assets), servis sans passer par Rails
   config.public_file_server.headers = { "X-Robots-Tag" => "noindex, nofollow" }
 
+  # Cache d'un an pour /assets/ (noms à empreinte) ; rien pour les autres fichiers de public/
+  config.middleware.insert_before ActionDispatch::Static, AssetsCacheControl
+
   # Compress CSS using a preprocessor.
   # config.assets.css_compressor = :sass
 
