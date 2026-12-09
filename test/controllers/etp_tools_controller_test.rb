@@ -94,4 +94,12 @@ class EtpToolsControllerTest < ActionDispatch::IntegrationTest
     get bep_tool_path
     assert_no_match(/Perrens|UTEP —/, response.body)
   end
+
+  # Poste de soins partagé : ni Turbo ni le navigateur ne doivent réafficher
+  # la saisie précédente quand on revient sur la page (Précédent).
+  test "le BEP n'est pas restauré au retour sur la page" do
+    get bep_tool_path
+    assert_select "meta[name=turbo-cache-control][content=no-cache]"
+    assert_select "form[data-controller=bep][autocomplete=off]"
+  end
 end

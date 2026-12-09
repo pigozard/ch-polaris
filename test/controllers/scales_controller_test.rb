@@ -62,6 +62,13 @@ class ScalesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[data-controller=scale][autocomplete=off]"
   end
 
+  # Sans cette balise, Turbo garde une copie de la page et la réaffiche au retour
+  # (Précédent) : la saisie du soignant précédent réapparaît sur un poste partagé.
+  test "la CIWA-Ar est exclue du cache de Turbo" do
+    get ciwa_ar_scale_path
+    assert_select "meta[name=turbo-cache-control][content=no-cache]"
+  end
+
   test "les seuils d'interprétation couvrent tout le score" do
     assert_equal 0, CiwaAr::BANDS.first[:min]
     assert_equal 67, CiwaAr::BANDS.last[:max]

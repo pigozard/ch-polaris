@@ -1,4 +1,6 @@
 <% content_for :title, "Bilan éducatif partagé" %>
+<%# Pas de copie en cache Turbo : la saisie ne doit pas réapparaître au retour (poste partagé) %>
+<% turbo_exempts_page_from_cache %>
 <% accent = "#1f5e5c" %> <%# teal foncé du site, espace professionnels : 7.46:1 sur blanc AA %>
 
 <%# ═══════════ HERO ═══════════ %>
@@ -27,7 +29,7 @@
     </p>
 
     <%# Pas d'action ni d'attribut name : le formulaire ne peut rien envoyer au serveur %>
-    <form class="bep" data-controller="bep" data-action="submit->bep#preventSubmit" aria-labelledby="bep-title">
+    <form class="bep" autocomplete="off" data-controller="bep" data-action="submit->bep#preventSubmit" aria-labelledby="bep-title">
 
       <%# En-tête visible seulement à l'impression %>
       <p class="bep-print-head">Bilan éducatif partagé — CH Polaris (site de démonstration)</p>
