@@ -1,6 +1,15 @@
 <!-- ═══════════ HERO + CHOIX PATIENT/PRO ═══════════ -->
 <section class="hero" aria-label="Présentation de l'établissement et orientation">
-  <div class="hero-bg" style="background-image: url('<%= asset_path('hero-hospital.jpg') %>');" role="img" aria-label="Vue du Centre Hospitalier Polaris"></div>
+  <%# T1 : vraie image (découverte tout de suite), AVIF ou WebP à la largeur de l'écran ; JPEG 1280 en dernier recours %>
+  <% widths = [640, 1280, 1920] %>
+  <picture class="hero-bg">
+    <source type="image/avif" sizes="100vw"
+            srcset="<%= widths.map { |w| "#{image_path("hero-hospital-#{w}.avif")} #{w}w" }.join(", ") %>">
+    <source type="image/webp" sizes="100vw"
+            srcset="<%= widths.map { |w| "#{image_path("hero-hospital-#{w}.webp")} #{w}w" }.join(", ") %>">
+    <%= image_tag "hero-hospital-1280.jpg", class: "hero-img", alt: "Vue du Centre Hospitalier Polaris",
+                  width: 1280, height: 943, fetchpriority: "high", decoding: "async" %>
+  </picture>
   <div class="hero-overlay"></div>
 
   <div class="hero-content">

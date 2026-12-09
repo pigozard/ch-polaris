@@ -10,6 +10,29 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
   # ── Accueil ───────────────────────────────────────────
 
+  # T1 : l'image d'accueil pesait 793 Ko (64 % de la page), en fond CSS découvert tard,
+  # et le même fichier partait sur téléphone
+  test "GET / sert l'image d'accueil en AVIF et WebP, à la bonne taille, chargée en priorité" do
+    get root_path
+    assert_select ".hero picture" do
+      assert_select "source[type='image/avif'][srcset*='640w'][srcset*='1280w'][srcset*='1920w'][sizes='100vw']"
+      assert_select "source[type='image/webp'][srcset*='640w'][srcset*='1280w'][srcset*='1920w'][sizes='100vw']"
+      assert_select "img.hero-img[fetchpriority=high][alt=?]", "Vue du Centre Hospitalier Polaris"
+      assert_select "img.hero-img[width][height]"
+    end
+    assert_no_match(/background-image: url\('[^']*hero-hospital/, response.body)
+  end
+
+  test "les variantes de l'image d'accueil sont légères" do
+    images = Rails.root.join("app/assets/images")
+    %w[640 1280 1920].each do |w|
+      assert_operator images.join("hero-hospital-#{w}.avif").size, :<, 150_000
+      # WebP : seulement pour les navigateurs sans AVIF
+      assert_operator images.join("hero-hospital-#{w}.webp").size, :<, 300_000
+    end
+    assert_operator images.join("hero-hospital-1280.jpg").size, :<, 200_000
+  end
+
   test "GET / calcule les lits et les places ambulatoires depuis la base" do
     Unit.create!(pole: @pole, name: "Unité Test", unit_type: "ward_open", capacity: 21)
     Unit.create!(pole: @pole, name: "HDJ Test", unit_type: "hdj", capacity: 40)
