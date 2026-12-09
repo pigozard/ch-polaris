@@ -840,6 +840,12 @@ button:focus-visible {
   max-width: 620px;
   margin: 0;
 }
+/* Pages d'outil : en-tête compact, l'outil arrive vite à l'écran */
+.hub-hero--compact { padding: 28px 0; }
+.hub-hero--compact h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 4px 0 8px; }
+.hub-hero--compact p { font-size: 1rem; }
+@media (max-width: 640px) { .hub-hero.hub-hero--compact { padding: 20px 0; } }
+
 /* Bouton de retour / changement d'espace : pilule blanche, couleur de l'espace au survol */
 .hub-switch-link {
   display: inline-flex;
@@ -2065,7 +2071,9 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 
 /* Scène */
 .breath-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+/* Clara ne dépasse pas la moitié de la hauteur d'écran : le bouton Commencer reste proche */
 .breath-who { width: 100%; max-width: 460px; aspect-ratio: 1; }
+@media (max-height: 920px) { .breath-who { max-width: 50vh; } } /* 50vh < 460px sur ces écrans */
 .breath-who svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .breath-readout { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-height: 6.6rem; }
