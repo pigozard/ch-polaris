@@ -10,7 +10,7 @@
       Quelques minutes de respiration guidée pour apaiser le stress : inspirez et expirez
       au rythme de Clara, 6 respirations par minute.
     </p>
-    <%= link_to "← Tous les outils", tools_path, class: "hub-switch-link" %>
+    <%= link_to "← Retour à l'espace patients", patients_path, class: "hub-switch-link" %>
   </div>
 </section>
 
@@ -130,6 +130,7 @@
                 data-breathing-target="primary" data-action="breathing#toggle">Commencer</button>
         <button class="breath-btn breath-btn-ghost" type="button" hidden
                 data-breathing-target="stop" data-action="breathing#stop">Arrêter</button>
+        <p class="breath-hint">Au clavier : barre d'espace pour démarrer ou mettre en pause.</p>
       </div>
     </section>
 

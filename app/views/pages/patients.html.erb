@@ -63,10 +63,11 @@
         <span class="hub-card-desc">Mieux comprendre sa maladie et son traitement : découvrez les ateliers proposés et les prochaines sessions.</span>
       <% end %>
 
-      <%# ── LIVE : Outils ── %>
-      <%= link_to tools_path, class: "hub-card hub-card--live" do %>
+      <%# ── LIVE : Cohérence cardiaque ──
+          Seul outil pour l'instant : lien direct. Revenir à tools_path quand il y en aura plusieurs. %>
+      <%= link_to cardiac_coherence_tool_path, class: "hub-card hub-card--live" do %>
         <span class="hub-card-icon" aria-hidden="true"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
-        <span class="hub-card-title">Outils</span>
+        <span class="hub-card-title">Cohérence cardiaque</span>
         <span class="hub-card-desc">Des exercices simples à faire chez soi pour souffler et apaiser le stress, comme la cohérence cardiaque.</span>
       <% end %>
 

@@ -10,9 +10,11 @@ class ToolsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.hub-card--live[href=?]", cardiac_coherence_tool_path
   end
 
-  test "GET /patients relie la carte Outils" do
+  # Tant qu'il n'y a qu'un outil, la carte y mène directement (pas de page intermédiaire)
+  test "GET /patients relie directement la cohérence cardiaque" do
     get patients_path
-    assert_select "a.hub-card--live[href=?]", tools_path, text: /Outils/
+    assert_select "a.hub-card--live[href=?]", cardiac_coherence_tool_path, text: /Cohérence cardiaque/
+    assert_select "a[href=?]", tools_path, 0
     assert_not_includes response.body, "Outils bien-être"
   end
 
@@ -39,8 +41,14 @@ class ToolsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "3114"
   end
 
-  test "GET /patients/outils/coherence-cardiaque renvoie vers la liste des outils" do
+  test "GET /patients/outils/coherence-cardiaque ramène à l'espace patients" do
     get cardiac_coherence_tool_path
-    assert_select "a.hub-switch-link[href=?]", tools_path
+    assert_select "a.hub-switch-link[href=?]", patients_path
+  end
+
+  # La barre d'espace ne lance la séance que si l'exercice est à l'écran : on le dit
+  test "GET /patients/outils/coherence-cardiaque indique le raccourci clavier" do
+    get cardiac_coherence_tool_path
+    assert_select ".breath-actions .breath-hint", /barre d'espace/i
   end
 end

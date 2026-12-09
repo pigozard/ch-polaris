@@ -71,8 +71,10 @@ export default class extends Controller {
     this.cache = {}
 
     // Écouteurs globaux : retirés dans disconnect() quand Turbo change de page
+    // Barre d'espace : seulement si le bouton Commencer est à l'écran.
+    // Sinon, elle garde son rôle habituel (faire défiler la page) : la séance ne part pas hors de la vue.
     this.onKeydown = (e) => {
-      if (e.code === "Space" && e.target === document.body) {
+      if (e.code === "Space" && e.target === document.body && this.primaryIsVisible()) {
         e.preventDefault()
         this.toggle()
       }
@@ -103,6 +105,11 @@ export default class extends Controller {
   }
 
   // ── Actions (boutons et choix de durée) ──────────────
+
+  primaryIsVisible() {
+    const rect = this.primaryTarget.getBoundingClientRect()
+    return rect.top >= 0 && rect.bottom <= window.innerHeight
+  }
 
   toggle() {
     if (this.state === "idle" || this.state === "done") this.start()

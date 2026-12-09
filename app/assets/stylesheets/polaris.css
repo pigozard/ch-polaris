@@ -39,6 +39,13 @@ button:focus-visible {
   border-radius: 2px;
 }
 
+/* Bootstrap remplace le contour des .nav-link par un halo bleu à 25 % : on garde le contour du site */
+.nav-link:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
 /* ── SKIP NAV ── */
 .skip-nav {
   position: absolute;
@@ -2059,6 +2066,9 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .breath-btn-primary:hover { filter: brightness(1.08); }
 .breath-btn-ghost { background: transparent; color: var(--b-ink); border-color: var(--b-line); }
 .breath-btn-ghost:hover { border-color: var(--b-muted); }
+.breath-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 0.875rem; color: var(--b-muted); }
+/* Écran tactile sans clavier : le raccourci ne sert à rien */
+@media (hover: none) { .breath-hint { display: none; } }
 .breath-btn:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
 
 /* Choix de la durée */
