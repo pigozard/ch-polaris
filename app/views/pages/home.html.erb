@@ -37,6 +37,12 @@
   </div>
 </section>
 
+<!-- ═══════════ URGENCES ═══════════
+     Juste sous les deux cartes d'entrée : visible sans défiler longtemps sur téléphone -->
+<div class="container home-urgence">
+  <%= render "shared/urgence" %>
+</div>
+
 <!-- ═══════════ CHIFFRES CLÉS ═══════════ -->
 <div class="stats-band">
   <dl class="stats-band-inner" aria-label="Chiffres clés de l'établissement">
@@ -57,11 +63,6 @@
       <dd class="stat-num"><%= @units_count %></dd>
     </div>
   </dl>
-</div>
-
-<!-- ═══════════ URGENCES ═══════════ -->
-<div class="container home-urgence">
-  <%= render "shared/urgence" %>
 </div>
 
 <!-- ═══════════ L'ÉTABLISSEMENT (bloc léger) ═══════════ -->

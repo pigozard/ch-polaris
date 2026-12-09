@@ -186,7 +186,7 @@ button:focus-visible {
 }
 
 .nav-phone {
-  background: var(--teal);
+  background: #b91c1c; /* rouge urgence : blanc dessus → 6.5:1 AA */
   color: white;
   padding: 9px 20px;
   border-radius: 4px;
@@ -197,7 +197,7 @@ button:focus-visible {
   text-decoration: none;
   transition: background 0.2s;
 }
-.nav-phone:hover { background: var(--teal-dark); color: white; }
+.nav-phone:hover { background: #991b1b; color: white; }
 .nav-phone { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 
 /* Bouton « Menu » : visible seulement sur petit écran, quand le JavaScript l'a activé */
@@ -259,8 +259,8 @@ button:focus-visible {
 
 /* Très petit écran : le bouton téléphone garde seulement l'icône (le numéro reste lu par aria-label) */
 @media (max-width: 420px) {
-  .nav-phone { padding: 0; width: 44px; height: 44px; justify-content: center; }
-  .nav-phone-number { display: none; }
+  /* Le numéro reste affiché : « 3114 » est court, et c'est ce qu'on doit voir */
+  .nav-phone { padding: 0 12px; min-height: 44px; }
 }
 
 /* ── HERO ── */
@@ -715,8 +715,8 @@ button:focus-visible {
 
 /* ── URGENCES ──
    Le bandeau d'urgence (shared/_urgence) utilise .hub-urgence, défini avec les cartes des espaces.
-   Sur l'accueil, il est posé dans un container sous les chiffres clés. */
-.home-urgence { padding-top: 40px; }
+   Sur l'accueil, il est posé dans un container juste sous les cartes d'entrée, avant les chiffres clés. */
+.home-urgence { padding: 32px 0; }
 .home-urgence .hub-urgence { margin-bottom: 0; }
 
 /* ── MISE EN PAGE MOBILE (≤ 640px) : marges réduites pour que rien ne déborde ── */
