@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_02_202804) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -140,8 +140,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_202804) do
   create_table "unit_regulations", force: :cascade do |t|
     t.bigint "unit_id", null: false
     t.integer "max_visitors"
-    t.text "forbidden_items"
-    t.text "allowed_items"
+    t.jsonb "forbidden_items", default: [], null: false
+    t.jsonb "allowed_items", default: [], null: false
     t.text "visiting_notes"
     t.text "access_info"
     t.datetime "created_at", null: false

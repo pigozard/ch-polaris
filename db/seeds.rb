@@ -833,8 +833,8 @@ end
 
 puts "📋 Creating unit regulations..."
 
-forbidden = ["téléphone portable", "ordinateur", "alcool", "médicaments personnels non validés par l'équipe", "objets tranchants", "cordons et lacets", "briquet"].to_json
-allowed = ["livres et magazines", "vêtements personnels sans cordon", "photos de proches", "jeux de société", "produits d'hygiène non alcoolisés"].to_json
+forbidden = ["téléphone portable", "ordinateur", "alcool", "médicaments personnels non validés par l'équipe", "objets tranchants", "cordons et lacets", "briquet"]
+allowed = ["livres et magazines", "vêtements personnels sans cordon", "photos de proches", "jeux de société", "produits d'hygiène non alcoolisés"]
 
 [andromede, shedar, betelgeuse, saiph, vega, maia].each do |unit|
   UnitRegulation.create!(

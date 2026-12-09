@@ -64,13 +64,13 @@
         <p><strong>Visiteurs maximum :</strong> <%= reg.max_visitors %></p>
       <% end %>
       <% if reg.visiting_notes.present? %><p><%= reg.visiting_notes %></p><% end %>
-      <% if Array(reg.allowed_items).any? %>
+      <% if reg.allowed_items.any? %>
         <p class="unit-details__list-label"><i class="fa-solid fa-circle-check icon-allowed" aria-hidden="true"></i> Objets autorisés</p>
-        <ul><% Array(reg.allowed_items).each do |item| %><li><%= item %></li><% end %></ul>
+        <ul><% reg.allowed_items.each do |item| %><li><%= item %></li><% end %></ul>
       <% end %>
-      <% if Array(reg.forbidden_items).any? %>
+      <% if reg.forbidden_items.any? %>
         <p class="unit-details__list-label"><i class="fa-solid fa-ban icon-forbidden" aria-hidden="true"></i> Objets interdits</p>
-        <ul><% Array(reg.forbidden_items).each do |item| %><li><%= item %></li><% end %></ul>
+        <ul><% reg.forbidden_items.each do |item| %><li><%= item %></li><% end %></ul>
       <% end %>
       <% if reg.access_info.present? %>
         <p><strong>Accès :</strong> <%= reg.access_info %></p>
