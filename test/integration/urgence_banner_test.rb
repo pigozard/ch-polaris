@@ -9,8 +9,9 @@ class UrgenceBannerTest < ActionDispatch::IntegrationTest
     PAGES.each do |page|
       get send(page)
       assert_select "aside.hub-urgence[aria-label=?]", "Numéros d'urgence", 1, "bandeau absent sur #{page}" do
+        # Vrais boutons d'appel (au moins 44 px de haut, voir .hub-urgence-call), pas des liens de 18 px
         %w[15 112 3114].each do |number|
-          assert_select "a[href=?]", "tel:#{number}", number
+          assert_select "a.hub-urgence-call[href=?]", "tel:#{number}", /#{number}/
         end
       end
     end

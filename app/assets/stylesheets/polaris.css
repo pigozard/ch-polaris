@@ -973,29 +973,42 @@ a.hub-card--live:hover::after {
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: 10px;
-  padding: 22px 26px;
+  padding: 20px 24px;
   margin-bottom: 36px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
 }
 .hub-urgence strong { color: #b91c1c; } /* sur #fef2f2 → 5.9:1 AA ✅ */
+.hub-urgence-title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
 .hub-urgence-icon { font-size: 1.4rem; color: #b91c1c; }
-.hub-urgence-num {
-  font-size: 0.85rem;
-  color: var(--body);
-  margin: 0;
+/* Boutons d'appel : au moins 44 px de haut (cible tactile), pleine largeur sur téléphone */
+.hub-urgence-calls { display: flex; flex-wrap: wrap; gap: 10px; }
+.hub-urgence-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #b91c1c;
+  background: #fff;
+  color: #b91c1c;              /* sur blanc → 6.5:1 AA */
+  font-size: 0.9375rem;
+  text-decoration: none;
 }
-/* Numéros cliquables : rouge, gras et soulignés pour qu'on voie qu'on peut appeler */
-.hub-urgence-num a,
+.hub-urgence-call b { font-size: 1.125rem; margin-right: 4px; }
+.hub-urgence-call:hover { background: #fee2e2; color: #7f1d1d; }
+.hub-urgence-call--primary { background: #b91c1c; color: #fff; } /* blanc sur #b91c1c → 6.5:1 AA */
+.hub-urgence-call--primary:hover { background: #991b1b; color: #fff; }
+@media (max-width: 640px) {
+  .hub-urgence { padding: 16px; }
+  .hub-urgence-call { width: 100%; }
+}
+/* Numéros cliquables de la carte urgence (Notre établissement) : rouge, gras et soulignés */
 .hopital-contact-card--urgence .hopital-contact-value a {
   color: #b91c1c;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.hub-urgence-num a:hover,
 .hopital-contact-card--urgence .hopital-contact-value a:hover { color: #7f1d1d; }
 
 @media (max-width: 720px) {
