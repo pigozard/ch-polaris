@@ -36,6 +36,7 @@ class PagesController < ApplicationController
       pole.units.sort_by { |u| u.position.to_i }.map { |u| u.to_annuaire_json(pole) }
     end.to_json
     @emergency_unit = Unit.find_by(slug: "urgences-psy-polaris")
+    @needs = Orientation.needs
   end
 
   def mentions_legales

@@ -14,6 +14,6 @@ class Orientation
   # Besoins qui proposent cette unité, au format envoyé à l'annuaire
   def self.needs_for(unit)
     needs.select { |need| need["unites"].include?(unit.slug) }
-         .map { |need| { label: need["libelle"], keywords: need["mots"] } }
+         .map { |need| { label: need["libelle"], keywords: need["mots"], crisis: need["crise"] == true } }
   end
 end

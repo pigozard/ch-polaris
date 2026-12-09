@@ -1478,13 +1478,24 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
 .annuaire-emergency p { margin: 6px 0 0; }
 .annuaire-emergency a { color: #7f1d1d; font-weight: 700; }
 .annuaire-card__phone { font-size: 0.82rem; color: var(--teal-dark); margin-top: 4px; }
-.annuaire-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.95rem;
-  padding: 40px 0;
+/* Pastilles des besoins (config/orientation.yml) */
+.annuaire-needs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.annuaire-need {
+  min-height: 44px; padding: 8px 14px; border-radius: 22px;
+  border: 1px solid var(--border); background: var(--bg-alt); color: var(--ink);
+  font: inherit; font-size: 0.875rem; cursor: pointer;
 }
+.annuaire-need:hover { border-color: var(--teal-dark); color: var(--teal-dark); }
+/* État vide : des suites concrètes */
+.annuaire-empty {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px 24px; margin-bottom: 20px; color: var(--body);
+}
+.annuaire-empty p { margin: 0 0 8px; }
+.annuaire-empty-title { font-weight: 600; color: var(--ink); }
+.annuaire-empty-links { margin: 0; padding-left: 20px; }
+.annuaire-empty-links li { margin: 6px 0; }
+.annuaire-empty-links a { color: var(--teal-dark); font-weight: 600; }
 .annuaire-count { margin-top: 16px; font-size: 0.82rem; color: var(--muted); }
 
 /* ── Panneau latéral ── */

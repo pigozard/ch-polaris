@@ -263,6 +263,31 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-annuaire-emergency-value]", count: 0
   end
 
+  # R6 (piste 3) : les besoins en pastilles, pour apprendre le vocabulaire et chercher sans taper
+  test "GET /annuaire propose chaque besoin en pastille cliquable" do
+    get annuaire_path
+    assert_select ".annuaire-needs[aria-label=?]", "Chercher par besoin" do
+      assert_select "button[type=button][data-action=?]", "click->annuaire#searchNeed",
+                    Orientation.needs.size
+      assert_select "button[data-need=?]", "Troubles bipolaires", "Troubles bipolaires"
+    end
+  end
+
+  # R6 : quand rien ne correspond, des suites concrètes plutôt qu'une phrase seule
+  test "GET /annuaire prépare un état vide avec des suites" do
+    get annuaire_path
+    assert_select "[data-annuaire-target=empty][hidden]" do
+      assert_select "a[href=?]", "tel:0536490000"
+      assert_select "a[href=?]", patients_path(anchor: "trouver-mon-cmp")
+      assert_select "a[href=?]", preparer_mon_sejour_path
+    end
+  end
+
+  test "GET /patients donne une ancre au bloc Trouver mon CMP" do
+    get patients_path
+    assert_select "#trouver-mon-cmp", 1
+  end
+
   # ── Trouver mon CMP ───────────────────────────────────
 
   test "GET /patients/trouver-mon-cmp avec code postal valide retourne le CMP" do

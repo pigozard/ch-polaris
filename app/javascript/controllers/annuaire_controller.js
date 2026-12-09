@@ -1,24 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
-
-// Texte comparable : minuscules, sans accents, ponctuation remplacée par des espaces
-// (« Dépression ! » → « depression »)
-const normalize = (str) => (str ?? "")
-  .toLowerCase()
-  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .replace(/[^a-z0-9]+/g, " ")
-  .trim()
-
-// Un mot-clé correspond à la recherche si :
-// - il apparaît en mots entiers dans la phrase tapée (« mon pere » → « pere », mais pas « espere ») ;
-// - ou s'il commence par ce qui est en train d'être tapé (« accouch » → « accouchement »).
-const keywordMatches = (query, keyword) => {
-  const k = normalize(keyword)
-  return ` ${query} `.includes(` ${k} `) || (query.length >= 3 && k.startsWith(query))
-}
+import { normalize, searchUnits, matchedNeeds, isCrisisSearch } from "lib/annuaire_search"
 
 export default class extends Controller {
   static targets = ["grid", "panel", "panelContent", "overlay", "count", "searchInput", "typeSelect",
-                    "emergency"]
+                    "emergency", "empty"]
   static values  = { units: Array }
 
   connect() {
@@ -82,6 +67,13 @@ export default class extends Controller {
     this.render()
   }
 
+  // Pastille de besoin : remplit le champ avec le libellé et lance la recherche
+  searchNeed(event) {
+    this.searchInputTarget.value = event.currentTarget.dataset.need
+    this.searchQuery = normalize(this.searchInputTarget.value)
+    this.render()
+  }
+
   filterSearch(event) {
     this.searchQuery = normalize(event.currentTarget.value)
     this.render()
@@ -91,9 +83,10 @@ export default class extends Controller {
     const units = this.filteredUnits()
     this.renderEmergency(units)
 
+    this.emptyTarget.hidden = units.length > 0
     if (units.length === 0) {
-      this.gridTarget.innerHTML = `<p class="annuaire-empty">Aucune unité ne correspond à votre recherche.</p>`
-      this.countTarget.textContent = ""
+      this.gridTarget.innerHTML = ""
+      this.countTarget.textContent = "Aucune unité trouvée"
       return
     }
 
@@ -103,30 +96,24 @@ export default class extends Controller {
   }
 
   filteredUnits() {
-    return this.unitsValue.filter(u => {
-      const matchPole   = !this.activePole  || u.pole_slug === this.activePole
-      const matchType   = !this.activeType  || u.type      === this.activeType
-      const matchSearch = !this.searchQuery || this.matchesName(u) || this.matchedNeeds(u).length > 0
-      return matchPole && matchType && matchSearch
-    })
+    const inFilters = this.unitsValue.filter(u =>
+      (!this.activePole || u.pole_slug === this.activePole) &&
+      (!this.activeType || u.type      === this.activeType))
+    return searchUnits(inFilters, this.searchQuery)
   }
 
-  // Recherche par nom ou par type d'unité (« Persée », « cmp », « hôpital de jour »)
-  matchesName(unit) {
-    return normalize(`${unit.name} ${unit.type_label}`).includes(this.searchQuery)
-  }
-
-  // Besoins de l'unité dont un mot-clé correspond (« bipolaire » → « Troubles bipolaires »)
+  // Besoins de l'unité qui correspondent à la recherche (« Proposé pour : … »)
   matchedNeeds(unit) {
-    if (!this.searchQuery) return []
-    return (unit.needs || []).filter(need =>
-      need.keywords.some(keyword => keywordMatches(this.searchQuery, keyword)))
+    return matchedNeeds(unit, this.searchQuery)
   }
 
-  // Encadré d'urgence rouge (15, 3114, urgences psy) quand une recherche ne trouve aucune unité :
-  // la personne n'est jamais laissée sans numéro. La ligne d'urgence au-dessus du champ, elle, est permanente.
+  // Encadré d'urgence rouge (15, 3114, urgences psy) : quand une recherche ne trouve aucune unité,
+  // ou quand elle correspond à un besoin de crise (config/orientation.yml, crise: true).
+  // La ligne d'urgence au-dessus du champ, elle, est permanente.
   renderEmergency(units) {
-    this.emergencyTarget.hidden = !(this.searchQuery !== "" && units.length === 0)
+    const show = this.searchQuery !== "" &&
+      (units.length === 0 || isCrisisSearch(this.unitsValue, this.searchQuery))
+    this.emergencyTarget.hidden = !show
   }
 
   esc(str) {

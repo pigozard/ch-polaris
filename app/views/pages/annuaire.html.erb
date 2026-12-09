@@ -38,8 +38,16 @@
              autocomplete="off">
       <p class="annuaire-search-help" id="annuaire-search-help">
         Tapez le nom d'une unité (Persée, CMP…) ou votre besoin avec vos mots
-        (bipolaire, alcool, adolescent, grossesse…).
+        (bipolaire, alcool, adolescent, grossesse…), ou choisissez un besoin :
       </p>
+      <%# Besoins de config/orientation.yml : un clic lance la recherche %>
+      <div class="annuaire-needs" role="group" aria-label="Chercher par besoin">
+        <% @needs.each do |need| %>
+          <button type="button" class="annuaire-need"
+                  data-action="click->annuaire#searchNeed"
+                  data-need="<%= need["libelle"] %>"><%= need["libelle"] %></button>
+        <% end %>
+      </div>
     </div>
 
     <%# ── Filtres ── %>
@@ -85,6 +93,17 @@
           <a href="tel:<%= @emergency_unit.phone.delete(" ") %>"><%= @emergency_unit.phone %></a>.
         <% end %>
       </p>
+    </div>
+
+    <%# ── État vide : des suites concrètes quand aucune unité ne correspond ── %>
+    <div class="annuaire-empty" data-annuaire-target="empty" hidden>
+      <p class="annuaire-empty-title">Aucune unité ne correspond à ces mots.</p>
+      <p>Essayez un autre mot, choisissez un besoin ci-dessus, ou :</p>
+      <ul class="annuaire-empty-links">
+        <li><%= link_to "Trouver le CMP de mon secteur avec mon code postal", patients_path(anchor: "trouver-mon-cmp") %></li>
+        <li><%= link_to "Préparer un séjour ou une visite", preparer_mon_sejour_path %></li>
+        <li>Appeler le standard, qui vous orientera : <a href="tel:0536490000">05 36 49 00 00</a></li>
+      </ul>
     </div>
 
     <%# ── Grille (peuplée par Stimulus) ── %>
