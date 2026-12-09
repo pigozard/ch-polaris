@@ -130,6 +130,13 @@
                 data-breathing-target="primary" data-action="breathing#toggle">Commencer</button>
         <button class="breath-btn breath-btn-ghost" type="button" hidden
                 data-breathing-target="stop" data-action="breathing#stop">Arrêter</button>
+        <%# C11 : pour pratiquer les yeux fermés. Désactivé par défaut ; la vibration dépend du téléphone %>
+        <button class="breath-cue" type="button" aria-pressed="false"
+                data-breathing-target="cue" data-action="breathing#toggleCue">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+          Son et vibration
+          <span class="breath-cue-state" aria-hidden="true"></span>
+        </button>
         <p class="breath-hint">Au clavier : barre d'espace pour démarrer ou mettre en pause.</p>
       </div>
     </section>

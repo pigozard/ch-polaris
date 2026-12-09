@@ -51,4 +51,13 @@ class ToolsControllerTest < ActionDispatch::IntegrationTest
     get cardiac_coherence_tool_path
     assert_select ".breath-actions .breath-hint", /barre d'espace/i
   end
+
+  # C11 : l'exercice se pratique les yeux fermés : repère sonore et vibration, désactivés par défaut
+  test "GET /patients/outils/coherence-cardiaque propose un repère sonore désactivé par défaut" do
+    get cardiac_coherence_tool_path
+    assert_select ".breath-actions button.breath-cue[type=button][aria-pressed=false]", /Son et vibration/ do |button|
+      assert_equal "breathing#toggleCue", button.first["data-action"]
+      assert_equal "cue", button.first["data-breathing-target"]
+    end
+  end
 end

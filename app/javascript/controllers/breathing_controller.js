@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { CUES, cuePhase, nextCue } from "lib/breath_cue"
 
 // Cohérence cardiaque : « Respirez avec Clara »
 // Rythme fixe 5 s / 5 s (6 respirations par minute), séance de 3, 5 ou 10 minutes.
@@ -33,7 +34,7 @@ export default class extends Controller {
   static targets = [
     "stage", "who", "hairBack", "hairFront", "discCool", "discWarm", "arc", "bubbles",
     "mouthClosed", "mouthOpen", "phase", "hint", "count", "barFill", "cycleTxt", "timeTxt",
-    "primary", "stop", "settings", "duration", "dot", "todayTxt", "today"
+    "primary", "stop", "settings", "duration", "dot", "todayTxt", "today", "cue"
   ]
 
   connect() {
@@ -48,6 +49,9 @@ export default class extends Controller {
     this.loadStore()
     const s0 = this.store.settings || {}
     this.settings = { inh: 5, exh: 5, min: [3, 5, 10].includes(s0.min) ? s0.min : 5 }
+    // C11 : repère sonore et vibration, désactivé par défaut ; le choix reste dans ce navigateur
+    this.cueOn = this.store.cue === true
+    this.lastCue = null
 
     this.buildHair()
     this.buildBubbles()
@@ -86,6 +90,7 @@ export default class extends Controller {
     document.addEventListener("visibilitychange", this.onVisibility)
 
     this.syncControls()
+    this.renderCue()
     this.renderToday()
     this.total = this.plannedTotal()
     this.ui()
@@ -99,6 +104,7 @@ export default class extends Controller {
   disconnect() {
     cancelAnimationFrame(this.rafId)
     this.lockOff()
+    this.audio?.close()
     document.removeEventListener("keydown", this.onKeydown)
     document.removeEventListener("visibilitychange", this.onVisibility)
     this.mq.removeEventListener?.("change", this.onMotionChange)
@@ -115,6 +121,15 @@ export default class extends Controller {
     if (this.state === "idle" || this.state === "done") this.start()
     else if (this.state === "prep" || this.state === "run") this.pause()
     else if (this.state === "paused") this.resume()
+  }
+
+  toggleCue() {
+    this.cueOn = !this.cueOn
+    this.store.cue = this.cueOn
+    this.saveStore()
+    this.renderCue()
+    // Le navigateur n'autorise le son qu'après un geste : on prépare l'audio pendant ce clic
+    if (this.cueOn) this.unlockAudio()
   }
 
   stop() {
@@ -137,6 +152,8 @@ export default class extends Controller {
   // ── Séance ───────────────────────────────────────────
 
   start() {
+    this.lastCue = null
+    if (this.cueOn) this.unlockAudio()
     this.total = this.plannedTotal()
     this.elapsed = 0
     this.phaseP = 0
@@ -202,6 +219,7 @@ export default class extends Controller {
     if (dt > 0.1) dt = 0.1 // évite un saut si l'onglet a été mis en veille
     this.clock += dt
     this.step(dt)
+    this.playCue()
     this.draw(dt)
     this.rafId = requestAnimationFrame(this.frame)
   }
@@ -442,6 +460,50 @@ export default class extends Controller {
     this.dotTargets.forEach((d, i) => d.classList.toggle("is-on", i < n))
     this.todayTxtTarget.textContent = n > 3 ? `${n} séances` : `${n}/3`
     this.todayTarget.setAttribute("aria-label", `${n} séance${n > 1 ? "s" : ""} aujourd’hui sur 3 recommandées`)
+  }
+
+  // ── Repère sonore et vibration (C11) ─────────────────
+
+  renderCue() {
+    this.cueTarget.setAttribute("aria-pressed", String(this.cueOn))
+  }
+
+  // Appelé à chaque image : ne joue qu'au changement de phase.
+  // En pause, la dernière phase est gardée : la reprise ne rejoue pas le repère.
+  playCue() {
+    if (this.state === "paused") return
+    const current = cuePhase(this.state, this.phaseName)
+    const cue = nextCue(this.lastCue, current)
+    this.lastCue = current
+    if (!cue || !this.cueOn) return
+    this.playTones(CUES[cue].tones)
+    try { navigator.vibrate?.(CUES[cue].vibrate) } catch (e) { /* pas de vibreur (ordinateur, iPhone) */ }
+  }
+
+  unlockAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext
+    if (!AudioCtx) return
+    this.audio ||= new AudioCtx()
+    if (this.audio.state === "suspended") this.audio.resume()
+  }
+
+  // Une note douce : sinus, attaque progressive puis extinction lente (pas de « clic »)
+  playTones(tones) {
+    if (!this.audio || this.audio.state !== "running") return
+    const t0 = this.audio.currentTime
+    for (const { from, to, at, dur, gain } of tones) {
+      const osc = this.audio.createOscillator()
+      const vol = this.audio.createGain()
+      osc.type = "sine"
+      osc.frequency.setValueAtTime(from, t0 + at)
+      osc.frequency.exponentialRampToValueAtTime(to, t0 + at + dur)
+      vol.gain.setValueAtTime(0.0001, t0 + at)
+      vol.gain.exponentialRampToValueAtTime(gain, t0 + at + 0.06)
+      vol.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur)
+      osc.connect(vol).connect(this.audio.destination)
+      osc.start(t0 + at)
+      osc.stop(t0 + at + dur + 0.05)
+    }
   }
 
   // ── Mémoire locale (reste dans ce navigateur) ────────

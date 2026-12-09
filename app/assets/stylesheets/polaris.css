@@ -2042,6 +2042,13 @@ a.annuaire-card { text-decoration: none; color: inherit; }
 .breath-btn-primary:hover { filter: brightness(1.08); }
 .breath-btn-ghost { background: transparent; color: var(--b-ink); border-color: var(--b-line); }
 .breath-btn-ghost:hover { border-color: var(--b-muted); }
+/* C11 : interrupteur du repère sonore ; l'état visible suit aria-pressed (lu par les lecteurs d'écran) */
+.breath-cue { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; margin: 0 auto; padding: 8px 16px; font: inherit; font-size: 0.95rem; color: var(--b-ink); background: transparent; border: 0; border-radius: 999px; cursor: pointer; }
+.breath-cue-state { font-size: 0.875rem; padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--b-line); color: var(--b-muted); }
+.breath-cue-state::before { content: "désactivé"; }
+.breath-cue[aria-pressed="true"] .breath-cue-state { background: var(--b-accent); border-color: var(--b-accent); color: var(--b-on-accent); }
+.breath-cue[aria-pressed="true"] .breath-cue-state::before { content: "activé"; }
+.breath-cue:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
 .breath-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 0.875rem; color: var(--b-muted); }
 /* Écran tactile sans clavier : le raccourci ne sert à rien */
 @media (hover: none) { .breath-hint { display: none; } }
