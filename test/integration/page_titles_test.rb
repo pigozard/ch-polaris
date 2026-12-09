@@ -15,7 +15,7 @@ class PageTitlesTest < ActionDispatch::IntegrationTest
     expected = {
       root_path => "CH Polaris — Centre Hospitalier Psychiatrique",
       hopital_path => "Notre établissement — CH Polaris",
-      patients_path => "Patients et proches — CH Polaris",
+      patients_path => "Patients & proches — CH Polaris",
       professionnels_path => "Professionnels de santé — CH Polaris",
       annuaire_path => "Annuaire des unités — CH Polaris",
       carte_path => "Plan de l'établissement — CH Polaris",

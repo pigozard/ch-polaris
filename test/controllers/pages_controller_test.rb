@@ -43,6 +43,23 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
   # ── Hôpital ───────────────────────────────────────────
 
+  test "GET /hopital présente la pédopsychiatrie sans coquille" do
+    get hopital_path
+    assert_includes response.body, "à la pédopsychiatrie"
+    assert_not_includes response.body, "adulte, pédopsychiatrique"
+  end
+
+  # Un seul intitulé pour l'espace patients, partout sur le site
+  test "l'espace patients s'appelle partout « Patients & proches »" do
+    [root_path, hopital_path, patients_path].each do |path|
+      get path
+      assert_no_match(/patients (&amp;|&|et) familles/i, response.body, path)
+      assert_no_match(/Patients et proches/, response.body, path)
+    end
+    get root_path
+    assert_select "footer a[href=?]", patients_path, text: "Patients & proches"
+  end
+
   test "GET /hopital affiche la date des actualités en français et un lien vers le détail" do
     news = News.create!(title: "Semaine culturelle", category: "event",
                         published: true, published_at: Time.zone.local(2026, 3, 12))

@@ -1052,6 +1052,10 @@ a.hub-card--live:hover::after {
   padding: 72px 0 56px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
+/* Surtitre sur fond sombre : le .label par défaut est teal foncé, donc invisible ici */
+.hopital-hero .label {
+  color: rgba(255,255,255,0.7);
+}
 .hopital-hero-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.2rem);

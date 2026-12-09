@@ -1074,9 +1074,9 @@ puts "📰 Creating news..."
 News.create!(
   pole: nil,
   title: "Journée Mondiale de la Santé Mentale — Le CH Polaris mobilisé",
-  slug: "journee-mondiale-sante-mentale-2025",
-  summary: "À l'occasion de la Journée Mondiale de la Santé Mentale du 10 octobre, le CH Polaris organise une journée portes ouvertes et des ateliers de sensibilisation ouverts au grand public.",
-  content: "<p>De 10h à 17h, le hall principal accueille les visiteurs : présentation des unités, rencontres avec les équipes soignantes et stands des associations d'usagers partenaires.</p><p>Trois ateliers sont proposés au grand public : « Parler de santé mentale sans tabou », « Repérer les signes d'une souffrance psychique chez un proche » et une initiation à la cohérence cardiaque.</p><p>L'entrée est libre et gratuite. La Maison des Usagers tiendra un point d'information toute la journée.</p>",
+  slug: "journee-mondiale-sante-mentale",
+  summary: "À l'occasion de la Journée Mondiale de la Santé Mentale du 10 octobre, le CH Polaris a organisé une journée portes ouvertes et des ateliers de sensibilisation ouverts au grand public.",
+  content: "<p>De 10h à 17h, le hall principal a accueilli les visiteurs : présentation des unités, rencontres avec les équipes soignantes et stands des associations d'usagers partenaires.</p><p>Trois ateliers étaient proposés au grand public : « Parler de santé mentale sans tabou », « Repérer les signes d'une souffrance psychique chez un proche » et une initiation à la cohérence cardiaque.</p><p>L'entrée était libre et gratuite, et la Maison des Usagers a tenu un point d'information toute la journée.</p>",
   category: "health_day",
   published_at: Date.today - 10,
   published: true
@@ -1085,7 +1085,7 @@ News.create!(
 News.create!(
   pole: polaris_pole,
   title: "Ouverture d'un nouveau groupe ETP dédié aux troubles bipolaires",
-  slug: "nouveau-groupe-etp-bipolaire-2025",
+  slug: "nouveau-groupe-etp-bipolaire",
   summary: "L'UTEP Étoile Polaire ouvre une nouvelle session du programme « Vivre avec un trouble bipolaire » à partir du mois prochain. Les inscriptions sont ouvertes sur entretien infirmier.",
   content: "<p>Le programme « Vivre avec un trouble bipolaire » se déroule en 8 séances de 2 heures, en petit groupe. Il aide à mieux connaître la maladie, à repérer les signes annonciateurs d'une rechute et à mieux vivre avec son traitement.</p><p>Avant d'intégrer le groupe, chaque participant rencontre une infirmière coordinatrice de l'UTEP lors d'un entretien individuel.</p><p>Patients, proches ou professionnels : pour toute question, contactez l'UTEP Étoile Polaire.</p>",
   category: "announcement",
@@ -1096,7 +1096,7 @@ News.create!(
 News.create!(
   pole: cassiopee,
   title: "Le Pôle Cassiopée obtient la certification HAS avec mention",
-  slug: "pole-cassiopee-certification-has-2025",
+  slug: "pole-cassiopee-certification-has",
   summary: "La Haute Autorité de Santé a certifié le Pôle Cassiopée avec mention, saluant la qualité de la prise en charge, la démarche qualité et l'implication des équipes soignantes.",
   content: "<p>La visite des experts-visiteurs s'est déroulée sur quatre jours. Ils ont rencontré les équipes, des patients et des représentants des usagers, et suivi plusieurs parcours de soins de bout en bout.</p><p>Le rapport souligne en particulier la qualité de l'accueil des familles, la traçabilité des décisions de soins et la dynamique des équipes autour de la démarche qualité.</p><p>La direction remercie l'ensemble des professionnels du pôle pour leur engagement tout au long de la préparation.</p>",
   category: "institutional",
@@ -1118,7 +1118,7 @@ News.create!(
 News.create!(
   pole: nil,
   title: "Le groupe de travail éthique remet son rapport à la direction",
-  slug: "rapport-groupe-travail-ethique-2025",
+  slug: "rapport-groupe-travail-ethique",
   summary: "Le groupe de travail pluridisciplinaire sur l'éthique clinique a remis son rapport annuel à la direction du CH Polaris. Ce document aborde les enjeux de l'isolement thérapeutique et du consentement aux soins.",
   content: "<p>Composé de psychiatres, d'infirmiers, de psychologues, d'un juriste et de représentants des usagers, le groupe s'est réuni à huit reprises au cours de l'année.</p><p>Le rapport formule des recommandations concrètes : mieux informer le patient sur ses droits dès l'admission, associer davantage la personne de confiance et renforcer la traçabilité des mesures d'isolement.</p><p>Ces recommandations seront présentées en commission médicale d'établissement avant leur mise en œuvre.</p>",
   category: "institutional",
@@ -1129,7 +1129,7 @@ News.create!(
 News.create!(
   pole: nil,
   title: "La Semaine Culturelle du CH Polaris arrive — inscrivez-vous !",
-  slug: "semaine-culturelle-ch-polaris-2025",
+  slug: "semaine-culturelle-ch-polaris",
   summary: "Du 18 au 22 novembre, le CH Polaris organise sa Semaine Culturelle annuelle : expositions, concerts, ateliers créatifs ouverts aux patients, familles et professionnels. Programme complet disponible à l'accueil.",
   content: "<p>Au programme : une exposition des œuvres réalisées en atelier d'art-thérapie, deux concerts dans le parc, des ateliers d'écriture et une projection-débat.</p><p>Les activités sont ouvertes aux patients, à leurs proches et aux professionnels. Certaines nécessitent une inscription préalable auprès de l'accueil ou de la Maison des Usagers.</p><p>Cette semaine est l'occasion de faire de l'hôpital un lieu de rencontre et de création, ouvert sur la ville.</p>",
   category: "event",
