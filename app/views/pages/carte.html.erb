@@ -28,8 +28,14 @@
 
     <div class="carte-legend-bar" id="carte-legbar"></div>
 
-    <%# Wrapper plan + panneau côte à côte %>
+    <%# Petit écran : le plan garde une largeur lisible et défile dans son cadre %>
+    <p class="carte-mobile-hint">
+      Faites glisser le plan pour le parcourir, ou choisissez un bâtiment dans la liste sous le plan.
+    </p>
+
+    <%# Wrapper plan + panneau côte à côte (en colonne sous 900 px) %>
 <div class="carte-main-wrap"
+     data-services-color="<%= PagesController::CARTE_SERVICES_COLOR %>"
      data-units="<%= json_escape(@poles.flat_map { |pole|
        pole.units.map { |u|
          [u.svg_zone_id, {
@@ -83,6 +89,18 @@
             .carte-bldg-grp:hover .carte-bldg-rect { opacity: .75; }
             .carte-bldg-grp.is-dimmed { opacity: .2; }
             .carte-bldg-grp.is-lit .carte-bldg-rect { stroke-width: 2.5 !important; }
+            /* Teintes calculées depuis --pole (couleur du pôle en base) : elles remplacent les fill/stroke écrits en dur */
+            .carte-bldg-rect, .carte-legend-sq {
+              fill: color-mix(in srgb, var(--pole) 50%, white);
+              stroke: color-mix(in srgb, var(--pole) 35%, black);
+            }
+            .carte-bldg-grp > rect:not(.carte-bldg-rect):not([width="22"]) {
+              fill: color-mix(in srgb, var(--pole) 15%, white);
+              stroke: color-mix(in srgb, var(--pole) 35%, black);
+            }
+            .carte-bldg-grp > rect[width="22"],
+            .carte-bldg-grp > text.carte-bldg,
+            .carte-bldg-grp > text.carte-bldg-lg { fill: color-mix(in srgb, var(--pole) 35%, black); }
           </style>
 
           <rect x="0" y="0" width="1000" height="1000" fill="#eef0ea"/>
@@ -124,25 +142,25 @@
 
           <%# ── Pôle Polaris haut (1–4) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-longue-duree">
+            <g class="carte-bldg-grp" data-svg-id="zone-longue-duree" style="--pole: <%= @zone_colors.fetch("zone-longue-duree", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="55" width="220" height="50" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="63" width="196" height="34" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="78" y="53" width="22" height="10" fill="#085041"/><text x="89" y="61" text-anchor="middle" class="carte-num">1</text>
               <text x="190" y="86" text-anchor="middle" class="carte-bldg-lg" fill="#04342c">Polaris Longue Durée</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-empp-lumiere">
+            <g class="carte-bldg-grp" data-svg-id="zone-empp-lumiere" style="--pole: <%= @zone_colors.fetch("zone-empp-lumiere", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="320" y="55" width="140" height="50" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="332" y="63" width="116" height="34" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="318" y="53" width="22" height="10" fill="#085041"/><text x="329" y="61" text-anchor="middle" class="carte-num">2</text>
               <text x="390" y="86" text-anchor="middle" class="carte-bldg" fill="#04342c">EMPP Lumière</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-empp-aurore">
+            <g class="carte-bldg-grp" data-svg-id="zone-empp-aurore" style="--pole: <%= @zone_colors.fetch("zone-empp-aurore", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="500" y="55" width="140" height="50" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="512" y="63" width="116" height="34" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="498" y="53" width="22" height="10" fill="#085041"/><text x="509" y="61" text-anchor="middle" class="carte-num">3</text>
               <text x="570" y="86" text-anchor="middle" class="carte-bldg" fill="#04342c">EMPP Aurore</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-utep">
+            <g class="carte-bldg-grp" data-svg-id="zone-utep" style="--pole: <%= @zone_colors.fetch("zone-utep", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="660" y="55" width="200" height="50" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="672" y="63" width="176" height="34" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="658" y="53" width="22" height="10" fill="#085041"/><text x="669" y="61" text-anchor="middle" class="carte-num">4</text>
@@ -152,25 +170,25 @@
 
           <%# ── Pôle Cassiopée (5, 6, 9, 10) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-andromede">
+            <g class="carte-bldg-grp" data-svg-id="zone-andromede" style="--pole: <%= @zone_colors.fetch("zone-andromede", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="150" width="160" height="80" fill="#a8c5e8" stroke="#0c447c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="160" width="136" height="60" fill="#dbeafe" stroke="#0c447c" stroke-width="0.4"/>
               <rect x="78" y="148" width="22" height="10" fill="#0c447c"/><text x="89" y="156" text-anchor="middle" class="carte-num">5</text>
               <text x="160" y="195" text-anchor="middle" class="carte-bldg-lg" fill="#0c447c">Andromède</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-persee">
+            <g class="carte-bldg-grp" data-svg-id="zone-persee" style="--pole: <%= @zone_colors.fetch("zone-persee", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="260" y="150" width="160" height="80" fill="#a8c5e8" stroke="#0c447c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="272" y="160" width="136" height="60" fill="#dbeafe" stroke="#0c447c" stroke-width="0.4"/>
               <rect x="258" y="148" width="22" height="10" fill="#0c447c"/><text x="269" y="156" text-anchor="middle" class="carte-num">6</text>
               <text x="340" y="195" text-anchor="middle" class="carte-bldg-lg" fill="#0c447c">Persée</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-shedar">
+            <g class="carte-bldg-grp" data-svg-id="zone-shedar" style="--pole: <%= @zone_colors.fetch("zone-shedar", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="265" width="160" height="90" fill="#a8c5e8" stroke="#0c447c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="277" width="136" height="66" fill="#dbeafe" stroke="#0c447c" stroke-width="0.4"/>
               <rect x="78" y="263" width="22" height="10" fill="#0c447c"/><text x="89" y="271" text-anchor="middle" class="carte-num">9</text>
               <text x="160" y="315" text-anchor="middle" class="carte-bldg-lg" fill="#0c447c">Shédar</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-hdj-cephee">
+            <g class="carte-bldg-grp" data-svg-id="zone-hdj-cephee" style="--pole: <%= @zone_colors.fetch("zone-hdj-cephee", PagesController::CARTE_SERVICES_COLOR) %>">
               <path d="M 260 265 L 420 265 L 420 355 L 350 355 L 350 340 L 260 340 Z" fill="#a8c5e8" stroke="#0c447c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="272" y="277" width="136" height="50" fill="#dbeafe" stroke="#0c447c" stroke-width="0.4"/>
               <rect x="360" y="346" width="50" height="5" fill="#dbeafe" stroke="#0c447c" stroke-width="0.4"/>
@@ -181,25 +199,25 @@
 
           <%# ── Pôle Orion (7, 8, 11, 12) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-betelgeuse">
+            <g class="carte-bldg-grp" data-svg-id="zone-betelgeuse" style="--pole: <%= @zone_colors.fetch("zone-betelgeuse", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="520" y="150" width="160" height="80" fill="#e8c87a" stroke="#412402" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="532" y="160" width="136" height="60" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
               <rect x="518" y="148" width="22" height="10" fill="#412402"/><text x="529" y="156" text-anchor="middle" class="carte-num">7</text>
               <text x="600" y="195" text-anchor="middle" class="carte-bldg-lg" fill="#412402">Bételgeuse</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-rigel">
+            <g class="carte-bldg-grp" data-svg-id="zone-rigel" style="--pole: <%= @zone_colors.fetch("zone-rigel", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="700" y="150" width="160" height="80" fill="#e8c87a" stroke="#412402" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="712" y="160" width="136" height="60" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
               <rect x="698" y="148" width="22" height="10" fill="#412402"/><text x="709" y="156" text-anchor="middle" class="carte-num">8</text>
               <text x="780" y="195" text-anchor="middle" class="carte-bldg-lg" fill="#412402">Rigel</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-saiph">
+            <g class="carte-bldg-grp" data-svg-id="zone-saiph" style="--pole: <%= @zone_colors.fetch("zone-saiph", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="520" y="265" width="160" height="90" fill="#e8c87a" stroke="#412402" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="532" y="277" width="136" height="66" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
               <rect x="518" y="263" width="22" height="10" fill="#412402"/><text x="529" y="271" text-anchor="middle" class="carte-num">11</text>
               <text x="600" y="315" text-anchor="middle" class="carte-bldg-lg" fill="#412402">Saiph</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-hdj-bellatrix">
+            <g class="carte-bldg-grp" data-svg-id="zone-hdj-bellatrix" style="--pole: <%= @zone_colors.fetch("zone-hdj-bellatrix", PagesController::CARTE_SERVICES_COLOR) %>">
               <path d="M 700 265 L 860 265 L 860 355 L 790 355 L 790 340 L 700 340 Z" fill="#e8c87a" stroke="#412402" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="712" y="277" width="136" height="50" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
               <rect x="800" y="346" width="50" height="5" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
@@ -210,14 +228,14 @@
 
           <%# ── Services généraux (13, 14) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-restauration">
+            <g class="carte-bldg-grp" data-svg-id="zone-restauration" style="--pole: <%= @zone_colors.fetch("zone-restauration", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="150" width="80" height="80" fill="#c8c3b8" stroke="#2c2c2a" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="160" width="64" height="60" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.4"/>
               <rect x="878" y="148" width="22" height="10" fill="#5f5e5a"/><text x="889" y="156" text-anchor="middle" class="carte-num">13</text>
               <text x="920" y="187" text-anchor="middle" class="carte-bldg-lg" fill="#2c2c2a">Restau-</text>
               <text x="920" y="203" text-anchor="middle" class="carte-bldg-lg" fill="#2c2c2a">ration</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-pharmacie">
+            <g class="carte-bldg-grp" data-svg-id="zone-pharmacie" style="--pole: <%= @zone_colors.fetch("zone-pharmacie", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="265" width="80" height="90" fill="#c8c3b8" stroke="#2c2c2a" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="275" width="64" height="70" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.4"/>
               <rect x="878" y="263" width="22" height="10" fill="#5f5e5a"/><text x="889" y="271" text-anchor="middle" class="carte-num">14</text>
@@ -228,19 +246,19 @@
 
           <%# ── Pôle Lyra (15, 16, 19) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-vega">
+            <g class="carte-bldg-grp" data-svg-id="zone-vega" style="--pole: <%= @zone_colors.fetch("zone-vega", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="420" width="160" height="80" fill="#c4bbe8" stroke="#26215c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="432" width="136" height="56" fill="#ede9fe" stroke="#26215c" stroke-width="0.4"/>
               <rect x="78" y="418" width="22" height="10" fill="#26215c"/><text x="89" y="426" text-anchor="middle" class="carte-num">15</text>
               <text x="160" y="467" text-anchor="middle" class="carte-bldg-lg" fill="#26215c">Véga</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-altair">
+            <g class="carte-bldg-grp" data-svg-id="zone-altair" style="--pole: <%= @zone_colors.fetch("zone-altair", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="260" y="420" width="160" height="80" fill="#c4bbe8" stroke="#26215c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="272" y="432" width="136" height="56" fill="#ede9fe" stroke="#26215c" stroke-width="0.4"/>
               <rect x="258" y="418" width="22" height="10" fill="#26215c"/><text x="269" y="426" text-anchor="middle" class="carte-num">16</text>
               <text x="340" y="467" text-anchor="middle" class="carte-bldg-lg" fill="#26215c">Altaïr</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-hdj-deneb">
+            <g class="carte-bldg-grp" data-svg-id="zone-hdj-deneb" style="--pole: <%= @zone_colors.fetch("zone-hdj-deneb", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="560" width="340" height="80" fill="#c4bbe8" stroke="#26215c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="572" width="316" height="56" fill="#ede9fe" stroke="#26215c" stroke-width="0.4"/>
               <rect x="78" y="558" width="22" height="10" fill="#26215c"/><text x="89" y="566" text-anchor="middle" class="carte-num">19</text>
@@ -250,25 +268,25 @@
 
           <%# ── Pôle Pléiades (17, 18, 20, 21) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-maia">
+            <g class="carte-bldg-grp" data-svg-id="zone-maia" style="--pole: <%= @zone_colors.fetch("zone-maia", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="520" y="420" width="160" height="80" fill="#86d2b3" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="532" y="432" width="136" height="56" fill="#d1fae5" stroke="#04342c" stroke-width="0.4"/>
               <rect x="518" y="418" width="22" height="10" fill="#04342c"/><text x="529" y="426" text-anchor="middle" class="carte-num">17</text>
               <text x="600" y="467" text-anchor="middle" class="carte-bldg-lg" fill="#04342c">Maia</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-alcyone">
+            <g class="carte-bldg-grp" data-svg-id="zone-alcyone" style="--pole: <%= @zone_colors.fetch("zone-alcyone", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="700" y="420" width="160" height="80" fill="#86d2b3" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="712" y="432" width="136" height="56" fill="#d1fae5" stroke="#04342c" stroke-width="0.4"/>
               <rect x="698" y="418" width="22" height="10" fill="#04342c"/><text x="709" y="426" text-anchor="middle" class="carte-num">18</text>
               <text x="780" y="467" text-anchor="middle" class="carte-bldg-lg" fill="#04342c">Alcyone</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-hdj-merope">
+            <g class="carte-bldg-grp" data-svg-id="zone-hdj-merope" style="--pole: <%= @zone_colors.fetch("zone-hdj-merope", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="520" y="560" width="160" height="80" fill="#86d2b3" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="532" y="572" width="136" height="56" fill="#d1fae5" stroke="#04342c" stroke-width="0.4"/>
               <rect x="518" y="558" width="22" height="10" fill="#04342c"/><text x="529" y="566" text-anchor="middle" class="carte-num">20</text>
               <text x="600" y="607" text-anchor="middle" class="carte-bldg-lg" fill="#04342c">HDJ Méropé</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-hdj-taygete">
+            <g class="carte-bldg-grp" data-svg-id="zone-hdj-taygete" style="--pole: <%= @zone_colors.fetch("zone-hdj-taygete", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="700" y="560" width="160" height="80" fill="#86d2b3" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="712" y="572" width="136" height="56" fill="#d1fae5" stroke="#04342c" stroke-width="0.4"/>
               <rect x="698" y="558" width="22" height="10" fill="#04342c"/><text x="709" y="566" text-anchor="middle" class="carte-num">21</text>
@@ -278,25 +296,25 @@
 
           <%# ── Pôle Polaris — Centres Experts (25–28) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-sirius">
+            <g class="carte-bldg-grp" data-svg-id="zone-sirius" style="--pole: <%= @zone_colors.fetch("zone-sirius", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="420" width="80" height="45" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="428" width="64" height="29" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="878" y="418" width="22" height="10" fill="#085041"/><text x="889" y="426" text-anchor="middle" class="carte-num">25</text>
               <text x="920" y="447" text-anchor="middle" class="carte-bldg" fill="#04342c">C.E. Sirius</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-arcturus">
+            <g class="carte-bldg-grp" data-svg-id="zone-arcturus" style="--pole: <%= @zone_colors.fetch("zone-arcturus", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="470" width="80" height="45" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="478" width="64" height="29" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="878" y="468" width="22" height="10" fill="#085041"/><text x="889" y="476" text-anchor="middle" class="carte-num">26</text>
               <text x="920" y="497" text-anchor="middle" class="carte-bldg" fill="#04342c">C.E. Arcturus</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-capella">
+            <g class="carte-bldg-grp" data-svg-id="zone-capella" style="--pole: <%= @zone_colors.fetch("zone-capella", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="560" width="80" height="45" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="568" width="64" height="29" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="878" y="558" width="22" height="10" fill="#085041"/><text x="889" y="566" text-anchor="middle" class="carte-num">27</text>
               <text x="920" y="587" text-anchor="middle" class="carte-bldg" fill="#04342c">C.E. Capella</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-cra">
+            <g class="carte-bldg-grp" data-svg-id="zone-cra" style="--pole: <%= @zone_colors.fetch("zone-cra", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="880" y="610" width="80" height="45" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="888" y="618" width="64" height="29" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="878" y="608" width="22" height="10" fill="#085041"/><text x="889" y="616" text-anchor="middle" class="carte-num">28</text>
@@ -306,41 +324,41 @@
 
           <%# ── Pôle Polaris — Urgences / bas (22–24, 29–31) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-urgences-psy">
+            <g class="carte-bldg-grp" data-svg-id="zone-urgences-psy" style="--pole: <%= @zone_colors.fetch("zone-urgences-psy", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="80" y="700" width="100" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="92" y="710" width="76" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="78" y="698" width="22" height="10" fill="#085041"/><text x="89" y="706" text-anchor="middle" class="carte-num">22</text>
               <text x="130" y="730" text-anchor="middle" class="carte-bldg" fill="#04342c">URG. PSY</text>
               <text x="130" y="744" text-anchor="middle" class="carte-bldg" fill="#04342c">Polaris</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-epic">
+            <g class="carte-bldg-grp" data-svg-id="zone-epic" style="--pole: <%= @zone_colors.fetch("zone-epic", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="200" y="700" width="100" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="212" y="710" width="76" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="198" y="698" width="22" height="10" fill="#085041"/><text x="209" y="706" text-anchor="middle" class="carte-num">23</text>
               <text x="250" y="730" text-anchor="middle" class="carte-bldg" fill="#04342c">EPIC</text>
               <text x="250" y="744" text-anchor="middle" class="carte-bldg" fill="#04342c">Aurèle</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-cump">
+            <g class="carte-bldg-grp" data-svg-id="zone-cump" style="--pole: <%= @zone_colors.fetch("zone-cump", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="510" y="700" width="100" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="522" y="710" width="76" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="508" y="698" width="22" height="10" fill="#085041"/><text x="519" y="706" text-anchor="middle" class="carte-num">24</text>
               <text x="560" y="730" text-anchor="middle" class="carte-bldg" fill="#04342c">CUMP</text>
               <text x="560" y="744" text-anchor="middle" class="carte-bldg" fill="#04342c">Polaris</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-eclipse">
+            <g class="carte-bldg-grp" data-svg-id="zone-eclipse" style="--pole: <%= @zone_colors.fetch("zone-eclipse", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="630" y="700" width="100" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="642" y="710" width="76" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="628" y="698" width="22" height="10" fill="#085041"/><text x="639" y="706" text-anchor="middle" class="carte-num">29</text>
               <text x="680" y="735" text-anchor="middle" class="carte-bldg" fill="#04342c">Éclipse</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-ulpsy">
+            <g class="carte-bldg-grp" data-svg-id="zone-ulpsy" style="--pole: <%= @zone_colors.fetch("zone-ulpsy", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="750" y="700" width="100" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="762" y="710" width="76" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="748" y="698" width="22" height="10" fill="#085041"/><text x="759" y="706" text-anchor="middle" class="carte-num">30</text>
               <text x="800" y="730" text-anchor="middle" class="carte-bldg" fill="#04342c">ULPSY</text>
               <text x="800" y="744" text-anchor="middle" class="carte-bldg" fill="#04342c">Polaris</text>
             </g>
-            <g class="carte-bldg-grp" data-svg-id="zone-aube">
+            <g class="carte-bldg-grp" data-svg-id="zone-aube" style="--pole: <%= @zone_colors.fetch("zone-aube", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="870" y="700" width="80" height="60" fill="#7fd9c5" stroke="#04342c" stroke-width="1" class="carte-bldg-rect"/>
               <rect x="880" y="710" width="60" height="40" fill="#ccfbf1" stroke="#04342c" stroke-width="0.4"/>
               <rect x="868" y="698" width="22" height="10" fill="#085041"/><text x="879" y="706" text-anchor="middle" class="carte-num">31</text>
@@ -351,7 +369,7 @@
 
           <%# ── Administration (32) ── %>
           <g filter="url(#carte-shadow)">
-            <g class="carte-bldg-grp" data-svg-id="zone-administration">
+            <g class="carte-bldg-grp" data-svg-id="zone-administration" style="--pole: <%= @zone_colors.fetch("zone-administration", PagesController::CARTE_SERVICES_COLOR) %>">
               <rect x="305" y="700" width="145" height="60" fill="#e8c87a" stroke="#412402" stroke-width="1.2" class="carte-bldg-rect"/>
               <rect x="318" y="710" width="118" height="40" fill="#fef3c7" stroke="#412402" stroke-width="0.4"/>
               <rect x="303" y="698" width="22" height="10" fill="#412402"/><text x="314" y="706" text-anchor="middle" class="carte-num">32</text>
@@ -381,17 +399,17 @@
           <%# ── Légende bas ── %>
           <g transform="translate(50, 952)">
             <rect x="0" y="0" width="900" height="42" rx="5" fill="#ffffff" stroke="#c8c3b8" stroke-width="0.6"/>
-            <rect x="20" y="14" width="14" height="14" fill="#a8c5e8" stroke="#0c447c" stroke-width="0.8"/>
+            <rect x="20" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= @pole_colors.fetch("cassiopee", PagesController::CARTE_SERVICES_COLOR) %>"/>
             <text x="42" y="25" class="carte-legend">Cassiopée</text>
-            <rect x="140" y="14" width="14" height="14" fill="#e8c87a" stroke="#412402" stroke-width="0.8"/>
+            <rect x="140" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= @pole_colors.fetch("orion", PagesController::CARTE_SERVICES_COLOR) %>"/>
             <text x="162" y="25" class="carte-legend">Orion</text>
-            <rect x="220" y="14" width="14" height="14" fill="#c4bbe8" stroke="#26215c" stroke-width="0.8"/>
+            <rect x="220" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= @pole_colors.fetch("lyra", PagesController::CARTE_SERVICES_COLOR) %>"/>
             <text x="242" y="25" class="carte-legend">Lyra</text>
-            <rect x="290" y="14" width="14" height="14" fill="#86d2b3" stroke="#04342c" stroke-width="0.8"/>
+            <rect x="290" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= @pole_colors.fetch("pleiades", PagesController::CARTE_SERVICES_COLOR) %>"/>
             <text x="312" y="25" class="carte-legend">Pléiades</text>
-            <rect x="390" y="14" width="14" height="14" fill="#7fd9c5" stroke="#04342c" stroke-width="0.8"/>
+            <rect x="390" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= @pole_colors.fetch("polaris-transversal", PagesController::CARTE_SERVICES_COLOR) %>"/>
             <text x="412" y="25" class="carte-legend">Polaris</text>
-            <rect x="475" y="14" width="14" height="14" fill="#c8c3b8" stroke="#2c2c2a" stroke-width="0.8"/>
+            <rect x="475" y="14" width="14" height="14" stroke-width="0.8" class="carte-legend-sq" style="--pole: <%= PagesController::CARTE_SERVICES_COLOR %>"/>
             <text x="497" y="25" class="carte-legend">Services</text>
             <rect x="565" y="14" width="16" height="12" fill="url(#carte-park)" stroke="#5f5e5a" stroke-width="0.4"/>
             <text x="587" y="25" class="carte-legend">Parking</text>
@@ -413,6 +431,12 @@
       </div>
 
     </div><%# fin carte-main-wrap %>
+
+    <%# Petit écran : liste des bâtiments par pôle, remplie par le script (même données que le plan) %>
+    <section class="carte-list" aria-labelledby="carte-list-title">
+      <h2 class="carte-list-title" id="carte-list-title">Liste des bâtiments</h2>
+      <div id="carte-list-body"></div>
+    </section>
 
   </section>
 </div>
@@ -580,6 +604,45 @@
     padding: 0;
   }
 
+  /* ── Petit écran (B1) ── */
+  .carte-mobile-hint,
+  .carte-list { display: none; }
+
+  @media (max-width: 900px) {
+    .carte-mobile-hint { display: block; font-size: 0.875rem; color: #5f5e5a; margin: 0 0 8px; }
+    .carte-main-wrap { flex-direction: column; }
+    /* Largeur minimale : libellés lisibles (~8 px au lieu de ~4 px), défilement horizontal dans le cadre */
+    .carte-svg-col { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .carte-svg-col svg { min-width: 700px; }
+    .carte-side-panel {
+      width: auto;
+      max-height: none;
+      min-height: 0;
+      border-left: none;
+      border-top: 1px solid #e8e5dc;
+      scroll-margin-top: 80px; /* sous la barre de navigation fixe */
+    }
+    .carte-panel-empty { padding-top: 0; }
+
+    .carte-list { display: block; margin-top: 24px; }
+    .carte-list-title { font-size: 1.1rem; margin: 0 0 12px; }
+    .carte-list-pole { margin: 0 0 16px; }
+    .carte-list-pole-name {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; font-weight: 600; margin: 0 0 6px;
+    }
+    .carte-list-pole-name span { width: 10px; height: 10px; border-radius: 2px; }
+    .carte-list-items { list-style: none; margin: 0; padding: 0; }
+    .carte-list-btn {
+      display: flex; justify-content: space-between; gap: 12px;
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      font: inherit; font-size: 0.9375rem; text-align: left; color: #2c2c2a;
+      background: #fff; border: 1px solid #e8e5dc; border-radius: 8px; margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .carte-list-btn small { color: #5f5e5a; font-size: 0.8125rem; }
+  }
+
   /* États SVG */
   .carte-bldg-grp { cursor: pointer; }
   .carte-bldg-grp.is-dimmed { opacity: .18; transition: opacity .15s; }
@@ -611,7 +674,7 @@
     }
   });
   // Services généraux (pas de pôle dans la seed)
-  polesIndex['services'] = { name: 'Services généraux', color: '#c8c3b8' };
+  polesIndex['services'] = { name: 'Services généraux', color: wrapper.dataset.servicesColor };
 
   // Couleur de texte contrastée (très simple : fond clair = texte foncé)
   function darkened(hex) {
@@ -624,6 +687,15 @@
   function lightened(hex) {
     // Version très claire du fond pour badge
     return hex + '33'; // ~20% opacity — on utilisera inline rgba
+  }
+
+  // Même normalisation que l'annuaire : minuscules, sans accents (« persee » trouve « Persée »)
+  function normalize(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
   }
 
   let activeSvgId = null;
@@ -660,6 +732,17 @@
       }
     });
     showPanel(svgId);
+    scrollToPanelOnSmallScreen();
+  }
+
+  // Petit écran : la fiche est sous le plan, on l'amène à l'écran après un choix
+  const smallScreen   = window.matchMedia('(max-width: 900px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function scrollToPanelOnSmallScreen() {
+    if (!smallScreen.matches) return;
+    document.getElementById('carte-panel').scrollIntoView({
+      behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start'
+    });
   }
 
   function filterPole(poleSlug, legEl) {
@@ -762,11 +845,48 @@
     legbar.appendChild(d);
   });
 
+  // Liste des bâtiments par pôle (petit écran) : seulement ceux dessinés sur le plan
+  const listBody = document.getElementById('carte-list-body');
+  const drawn = Array.from(allBldgs())
+    .map(el => el.dataset.svgId)
+    .filter(id => unitsData[id]);
+  Object.entries(polesIndex).forEach(([slug, p]) => {
+    const ids = drawn.filter(id => unitsData[id].pole === slug);
+    if (!ids.length) return;
+    const block = document.createElement('div');
+    block.className = 'carte-list-pole';
+    const title = document.createElement('h3');
+    title.className = 'carte-list-pole-name';
+    const dot = document.createElement('span');
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.background = p.color;
+    title.append(dot, p.name);
+    const ul = document.createElement('ul');
+    ul.className = 'carte-list-items';
+    ids.forEach(id => {
+      const u = unitsData[id];
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'carte-list-btn';
+      const name = document.createElement('span');
+      name.textContent = u.name;
+      const type = document.createElement('small');
+      type.textContent = TYPE_FR[u.type] || '';
+      btn.append(name, type);
+      btn.addEventListener('click', () => highlightBldg(id));
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    block.append(title, ul);
+    listBody.appendChild(block);
+  });
+
   // Recherche
   const searchEl = document.getElementById('carte-search');
   const clearBtn = document.getElementById('carte-clear');
   searchEl.addEventListener('input', function() {
-    const q = this.value.trim().toLowerCase();
+    const q = normalize(this.value);
     clearBtn.style.display = q ? 'inline' : 'none';
     if (!q) {
       allBldgs().forEach(el => el.classList.remove('is-dimmed', 'is-lit'));
@@ -779,9 +899,9 @@
       const u = unitsData[el.dataset.svgId];
       const p = u ? (polesIndex[u.pole] || {}) : {};
       const hit = u && (
-        u.name.toLowerCase().includes(q) ||
-        (TYPE_FR[u.type] || '').toLowerCase().includes(q) ||
-        (p.name || '').toLowerCase().includes(q)
+        normalize(u.name).includes(q) ||
+        normalize(TYPE_FR[u.type]).includes(q) ||
+        normalize(p.name).includes(q)
       );
       el.classList.toggle('is-dimmed', !hit);
       el.classList.remove('is-lit');

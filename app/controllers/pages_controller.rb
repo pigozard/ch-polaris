@@ -20,8 +20,14 @@ class PagesController < ApplicationController
     @etp_programs_count = EtpProgram.count
   end
 
+  # Bâtiments sans unité (restauration, pharmacie, administration)
+  CARTE_SERVICES_COLOR = "#c8c3b8".freeze
+
   def carte
     @poles = Pole.includes(:units).order(:position)
+    # Couleur de chaque bâtiment = couleur de son pôle en base (comme la légende et l'annuaire)
+    @zone_colors = @poles.flat_map { |pole| pole.units.map { |u| [u.svg_zone_id, pole.color] } }.to_h
+    @pole_colors = @poles.to_h { |pole| [pole.slug, pole.color] }
   end
 
   def annuaire
