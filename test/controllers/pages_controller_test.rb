@@ -72,6 +72,24 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "adulte, pédopsychiatrique"
   end
 
+  # C9 : le bloc de droite des onglets ne contenait qu'une icône et deux mots (« image manquante ») :
+  # il porte maintenant un chiffre clé, tiré de la base quand c'est possible
+  test "GET /hopital donne un chiffre clé dans chaque onglet de l'offre de soins" do
+    Unit.create!(pole: @pole, name: "CMP Elbeuf", unit_type: "cmp")
+    Unit.create!(pole: @pole, name: "HDJ Test", unit_type: "hdj")
+    EtpProgram.create!(unit: @unit, name: "Programme Test", pathology: "bipolar", modality: "group")
+    get hopital_path
+    assert_select ".tab-panel", 5
+    assert_select ".tab-panel .tab-figure", 5
+    assert_select ".tab-visual", 0
+    assert_select "#h-tab-soins .tab-figure-number", "2"   # les CMP, pas toutes les unités
+    assert_select "#h-tab-etp .tab-figure-number", EtpProgram.count.to_s
+    assert_select "#h-tab-urgences .tab-figure-number", "24 h/24"
+    assert_select "#h-tab-patients .tab-figure-number", Orientation.needs.size.to_s
+    # Une information, pas une décoration : lue par les lecteurs d'écran
+    assert_select ".tab-figure[aria-hidden]", 0
+  end
+
   # Un seul intitulé pour l'espace patients, partout sur le site
   test "l'espace patients s'appelle partout « Patients & proches »" do
     [root_path, hopital_path, patients_path].each do |path|

@@ -86,9 +86,9 @@
             <li>Consultations spécialisées et centres experts</li>
           </ul>
         </div>
-        <div class="tab-visual" aria-hidden="true">
-          <div class="tab-visual-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div>
-          <div class="tab-visual-label">Soins & Parcours</div>
+        <div class="tab-figure">
+          <p class="tab-figure-number"><%= @cmp_count %></p>
+          <p class="tab-figure-label">centres médico-psychologiques, au plus près des lieux de vie</p>
         </div>
       </div>
 
@@ -106,9 +106,9 @@
             <li>Évaluation continue des programmes</li>
           </ul>
         </div>
-        <div class="tab-visual" aria-hidden="true">
-          <div class="tab-visual-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
-          <div class="tab-visual-label">Éducation Thérapeutique</div>
+        <div class="tab-figure">
+          <p class="tab-figure-number"><%= @etp_programs_count %></p>
+          <p class="tab-figure-label">programmes d'éducation thérapeutique</p>
         </div>
       </div>
 
@@ -126,9 +126,10 @@
             <li>Plateforme e-santé pour les professionnels</li>
           </ul>
         </div>
-        <div class="tab-visual" aria-hidden="true">
-          <div class="tab-visual-icon"><i class="fa-solid fa-laptop-medical" aria-hidden="true"></i></div>
-          <div class="tab-visual-label">e-Santé & Digital</div>
+        <%# Cohérence cardiaque, CIWA-Ar, bilan éducatif partagé : à mettre à jour avec les outils %>
+        <div class="tab-figure">
+          <p class="tab-figure-number">3</p>
+          <p class="tab-figure-label">outils en ligne pour patients et soignants, sans compte ni donnée enregistrée</p>
         </div>
       </div>
 
@@ -146,9 +147,9 @@
             <li>Coordination SAMU — 15 et 3114</li>
           </ul>
         </div>
-        <div class="tab-visual" aria-hidden="true">
-          <div class="tab-visual-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
-          <div class="tab-visual-label">Crise & Urgences</div>
+        <div class="tab-figure">
+          <p class="tab-figure-number">24 h/24</p>
+          <p class="tab-figure-label">accueil des urgences psychiatriques, en lien avec le SAMU</p>
         </div>
       </div>
 
@@ -166,9 +167,9 @@
             <li>Maison des Usagers — La Maison Boussole</li>
           </ul>
         </div>
-        <div class="tab-visual" aria-hidden="true">
-          <div class="tab-visual-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
-          <div class="tab-visual-label">Patients & proches</div>
+        <div class="tab-figure">
+          <p class="tab-figure-number"><%= @needs_count %></p>
+          <p class="tab-figure-label">situations décrites dans l'annuaire pour trouver à qui s'adresser</p>
         </div>
       </div>
 

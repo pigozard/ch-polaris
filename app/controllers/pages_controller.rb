@@ -18,6 +18,8 @@ class PagesController < ApplicationController
     @news  = News.recent.includes(:pole)
     @units_count = Unit.count
     @etp_programs_count = EtpProgram.count
+    @cmp_count   = Unit.by_type("cmp").count
+    @needs_count = Orientation.needs.size
   end
 
   # Bâtiments sans unité (restauration, pharmacie, administration)
