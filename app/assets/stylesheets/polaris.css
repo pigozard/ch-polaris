@@ -1448,6 +1448,8 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   font-family: var(--font-body);
   transition: box-shadow 0.15s, transform 0.15s;
 }
+/* Les cartes sont des liens (fiche /annuaire/:slug) */
+a.annuaire-card { text-decoration: none; color: inherit; }
 .annuaire-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(17,24,39,0.08);
@@ -1558,63 +1560,6 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   color: var(--muted);
   z-index: 1;
   font-family: var(--font-body);
-}
-.annuaire-panel__header {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-.annuaire-panel__pole-badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-}
-.annuaire-panel__title {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 400;
-  color: var(--ink);
-  margin: 0 0 4px;
-}
-.annuaire-panel__type { font-size: 0.85rem; color: var(--muted); margin: 0; }
-.annuaire-panel__section {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-.annuaire-panel__section:last-child { border-bottom: none; }
-.annuaire-panel__section p { margin: 0 0 8px; font-size: 0.88rem; color: var(--body); }
-.annuaire-panel__section-title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 12px;
-}
-.annuaire-panel__contact { font-size: 0.9rem; color: var(--body); margin-bottom: 6px; }
-.annuaire-panel__contact a { color: var(--teal-dark); text-decoration: none; }
-.annuaire-panel__contact a:hover { text-decoration: underline; }
-.annuaire-panel__pmr { color: var(--teal-dark); font-weight: 500; }
-.annuaire-panel__desc { font-size: 0.9rem; color: var(--body); margin: 0; }
-.annuaire-panel__schedule {
-  display: flex;
-  gap: 12px;
-  font-size: 0.88rem;
-  margin-bottom: 6px;
-  color: var(--body);
-}
-.annuaire-panel__schedule-type { font-weight: 500; min-width: 100px; color: var(--ink); }
-.annuaire-panel__sectors { display: flex; flex-wrap: wrap; gap: 6px; }
-.annuaire-panel__sector-tag {
-  font-size: 0.78rem;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 2px 8px;
-  color: var(--body);
 }
 
 /* ═══════════════════════════════════════
@@ -1733,43 +1678,6 @@ a.hopital-contact-value:hover { color: var(--teal-dark); }
   .annuaire-search-input { width: 100%; }
 }
 
-/* ── Panneau latéral — améliorations horaires et listes ── */
-.annuaire-panel__schedule {
-  flex-direction: column;
-  gap: 3px;
-}
-.annuaire-panel__schedule-hours {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.annuaire-panel__schedule-note {
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-style: italic;
-}
-.annuaire-panel__reg-note {
-  font-size: 0.88rem;
-  color: var(--body);
-  background: var(--bg-alt);
-  border-left: 3px solid var(--teal);
-  padding: 8px 12px;
-  border-radius: 0 6px 6px 0;
-  margin: 8px 0;
-}
-.annuaire-panel__list-label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin: 10px 0 4px;
-  color: var(--ink);
-}
-.annuaire-panel__list {
-  margin: 0 0 8px;
-  padding-left: 18px;
-  font-size: 0.85rem;
-  color: var(--body);
-}
-.annuaire-panel__list li { margin-bottom: 2px; }
 
 /* ═══════════════════════════════════════
    CATALOGUE ETP  (/etp)

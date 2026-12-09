@@ -79,41 +79,15 @@ class Unit < ApplicationRecord
     AUDIENCE_LABELS[audience]
   end
 
+  # Données de recherche envoyées à l'annuaire (le reste est rendu par le serveur, voir units/_details)
   def to_annuaire_json(pole)
     {
-      id:          id,
-      name:        name,
-      slug:        slug,
-      type:        unit_type,
-      type_label:  Unit.type_label(unit_type),
-      phone:       phone,
-      email:       email,
-      pmr:         pmr_accessible,
-      address:     address,
-      parking:     parking_info,
-      description: description,
-      needs:       Orientation.needs_for(self),
-      pole_slug:   pole.slug,
-      pole_name:   pole.name,
-      pole_color:  pole.color,
-      schedules:   schedules.map do |s|
-        {
-          type:      s.schedule_type,
-          opens_at:  s.opens_at&.strftime("%H:%M"),
-          closes_at: s.closes_at&.strftime("%H:%M"),
-          note:      s.note
-        }
-      end,
-      sectors:     sectors.map { |s| { postal_code: s.postal_code, city: s.city } },
-      regulation:  if unit_regulation
-                     {
-                       max_visitors: unit_regulation.max_visitors,
-                       allowed_items: unit_regulation.allowed_items,
-                       forbidden_items: unit_regulation.forbidden_items,
-                       visiting_notes: unit_regulation.visiting_notes,
-                       access_info: unit_regulation.access_info
-                     }
-                   end
+      id:         id,
+      name:       name,
+      type:       unit_type,
+      type_label: Unit.type_label(unit_type),
+      pole_slug:  pole.slug,
+      needs:      Orientation.needs_for(self)
     }
   end
 

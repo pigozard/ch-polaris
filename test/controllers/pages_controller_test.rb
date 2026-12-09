@@ -229,6 +229,24 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "data-annuaire-units-value"
   end
 
+  # C1 : la liste est rendue par le serveur ; chaque carte est un vrai lien vers la fiche,
+  # chargée dans le panneau (Turbo Frame) quand le JavaScript est là, en page entière sinon
+  test "GET /annuaire rend chaque unité comme un lien vers sa fiche" do
+    get annuaire_path
+    assert_select "a.annuaire-card[href=?][data-turbo-frame=unit-panel][data-unit-id=?]",
+                  unit_path(@unit), @unit.id.to_s do
+      assert_select ".annuaire-card__name", "CMP Rouen"
+      assert_select ".annuaire-card__type", "Centre Médico-Psychologique"
+    end
+  end
+
+  test "GET /annuaire prépare le panneau : un cadre Turbo qui met à jour l'adresse" do
+    get annuaire_path
+    assert_select "[data-annuaire-target=panel][role=dialog][hidden]" do
+      assert_select "turbo-frame#unit-panel[data-turbo-action=advance]"
+    end
+  end
+
   test "GET /annuaire embarque les mots-clés de besoin de chaque unité" do
     Unit.create!(pole: @pole, name: "Unité Aube", slug: "unite-aube", unit_type: "perinatal")
     get annuaire_path

@@ -31,10 +31,10 @@ class PagesController < ApplicationController
   end
 
   def annuaire
-    @poles = Pole.ordered.includes(units: %i[schedules sectors unit_regulation])
-    @units_json = @poles.flat_map do |pole|
-      pole.units.sort_by { |u| u.position.to_i }.map { |u| u.to_annuaire_json(pole) }
-    end.to_json
+    @poles = Pole.ordered.includes(:units)
+    # [[unité, pôle], …] dans l'ordre d'affichage : cartes rendues par le serveur
+    @units = @poles.flat_map { |pole| pole.units.sort_by { |u| u.position.to_i }.map { |u| [u, pole] } }
+    @units_json = @units.map { |unit, pole| unit.to_annuaire_json(pole) }.to_json
     @emergency_unit = Unit.find_by(slug: "urgences-psy-polaris")
     @needs = Orientation.needs
   end

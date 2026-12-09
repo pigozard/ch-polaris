@@ -17,7 +17,7 @@
      data-controller="annuaire"
      data-annuaire-units-value="<%= json_escape(@units_json) %>">
 
-  <section class="section section--no-border">
+  <section class="section section--no-border" data-annuaire-target="main">
 
     <%# ── Urgence : ligne sobre, toujours visible (pas d'alerte) ── %>
     <p class="annuaire-urgence-line">
@@ -106,10 +106,22 @@
       </ul>
     </div>
 
-    <%# ── Grille (peuplée par Stimulus) ── %>
-    <div class="annuaire-grid"
-         data-annuaire-target="grid"
-         aria-label="Liste des unités">
+    <%# ── Grille rendue par le serveur : chaque carte est un lien vers la fiche.
+        Avec JavaScript, la fiche s'ouvre dans le panneau (cadre Turbo « unit-panel »). %>
+    <div class="annuaire-grid" aria-label="Liste des unités">
+      <% @units.each do |unit, pole| %>
+        <%= link_to unit_path(unit), class: "annuaire-card",
+                    style: "--pole-color: #{pole.color}",
+                    data: { turbo_frame: "unit-panel", unit_id: unit.id,
+                            annuaire_target: "card", action: "click->annuaire#rememberCard" } do %>
+          <span class="annuaire-card__name"><%= unit.name %></span>
+          <span class="annuaire-card__type"><%= Unit.type_label(unit.unit_type) %></span>
+          <span class="annuaire-card__reason" hidden></span>
+          <% if unit.phone.present? %>
+            <span class="annuaire-card__phone"><%= unit.phone %></span>
+          <% end %>
+        <% end %>
+      <% end %>
     </div>
 
     <p class="annuaire-count" data-annuaire-target="count" aria-live="polite"></p>
@@ -121,7 +133,7 @@
        data-annuaire-target="panel"
        role="dialog"
        aria-modal="true"
-       aria-labelledby="annuaire-panel-title"
+       aria-labelledby="unit-details-title"
        tabindex="-1"
        hidden>
     <div class="annuaire-panel-inner">
@@ -129,7 +141,9 @@
               data-action="click->annuaire#closePanel"
               aria-label="Fermer le panneau"
               type="button">✕</button>
-      <div data-annuaire-target="panelContent"></div>
+      <%# Rempli par Turbo avec la fiche (/annuaire/:slug) ; « advance » met l'adresse à jour %>
+      <%= turbo_frame_tag "unit-panel", data: { turbo_action: "advance",
+                                                action: "turbo:frame-load->annuaire#openPanel" } %>
     </div>
   </div>
 
