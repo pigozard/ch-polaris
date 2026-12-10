@@ -3,9 +3,20 @@
 @import "config/colors";
 @import "config/bootstrap_variables";
 
-// External libraries
-@import "bootstrap";
+// Bootstrap, seulement ce dont le site se sert (T8).
+// L'interface est faite sur mesure (polaris.css) : sur les ~2 000 classes de Bootstrap, le site n'en utilise
+// qu'une (visually-hidden). On garde sa remise à zéro (reboot), qui harmonise titres, listes, boutons et champs
+// entre navigateurs, et ses variables CSS (--bs-…) dont le reboot a besoin.
+// Pour réutiliser un composant (bouton, formulaire…), ajouter son import ici, ex. @import "bootstrap/buttons";
+@import "bootstrap/functions";
+@import "bootstrap/variables";
+@import "bootstrap/variables-dark";
+@import "bootstrap/maps";
+@import "bootstrap/mixins";
+@import "bootstrap/utilities";
+@import "bootstrap/root";
+@import "bootstrap/reboot";
+@import "bootstrap/helpers/visually-hidden";
 
 // Your CSS partials
-@import "components/index";
 @import "pages/index";
