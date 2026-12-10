@@ -203,7 +203,8 @@ button:focus-visible {
   transition: background 0.2s;
 }
 .nav-phone:hover { background: #991b1b; color: white; }
-.nav-phone { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* U1 : 44 px de haut à toutes les largeurs (38 px avant, au-dessus de 420 px) */
+.nav-phone { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 44px; }
 
 /* Bouton « Menu » : visible seulement sur petit écran, quand le JavaScript l'a activé */
 .nav-toggle {
@@ -265,7 +266,7 @@ button:focus-visible {
 /* Très petit écran : le bouton téléphone garde seulement l'icône (le numéro reste lu par aria-label) */
 @media (max-width: 420px) {
   /* Le numéro reste affiché : « 3114 » est court, et c'est ce qu'on doit voir */
-  .nav-phone { padding: 0 12px; min-height: 44px; }
+  .nav-phone { padding: 0 12px; }
 }
 
 /* ── HERO ── */
@@ -1473,7 +1474,11 @@ a.annuaire-card { text-decoration: none; color: inherit; }
 }
 .annuaire-urgence-line i { color: #b91c1c; }
 .annuaire-urgence-line a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; /* cible tactile */
+  /* U1 : cible tactile de 44 × 44 px, même pour « 15 » (23 px de large avant).
+     La marge négative rend l'espace pris par la largeur minimale : le texte garde son espacement naturel,
+     la zone de toucher déborde sur les blancs voisins. */
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 4px;
+  margin-inline: -10px;
   color: #b91c1c; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
 }
 .annuaire-emergency {
