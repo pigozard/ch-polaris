@@ -1663,8 +1663,9 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.cmp-detail a { color: var(--teal-dark); text-decoration: none; }
-.cmp-detail a:hover { text-decoration: underline; }
+/* Liens du résultat CMP et de la fiche du plan : vert foncé du site (sinon le bleu de Bootstrap) */
+.cmp-result-card a, .cmp-not-found a, .cp-row a { color: var(--teal-dark); text-decoration: none; }
+.cmp-result-card a:hover, .cmp-not-found a:hover, .cp-row a:hover { color: var(--teal-dark); text-decoration: underline; }
 .cmp-error {
   font-size: 0.875rem;
   margin-top: 10px;

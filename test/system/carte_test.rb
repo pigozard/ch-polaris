@@ -2,6 +2,8 @@ require "application_system_test_case"
 
 # T6 : le plan de l'établissement, piloté par le contrôleur Stimulus carte, dans un vrai navigateur.
 class CarteSystemTest < ApplicationSystemTestCase
+  TEAL_DARK = "rgba(31, 94, 92, 1)"   # --teal-dark (#1f5e5c)
+
   setup do
     @orion = Pole.create!(name: "Pôle Orion", slug: "orion", color: "#8B5CF6", position: 1)
     @lyra  = Pole.create!(name: "Pôle Lyra", slug: "lyra", color: "#F97316", position: 2)
@@ -27,6 +29,10 @@ class CarteSystemTest < ApplicationSystemTestCase
       assert_link "05 36 49 20 20", href: "tel:0536492020"
       assert_link "betelgeuse@ch-polaris.fictif", href: "mailto:betelgeuse@ch-polaris.fictif"
       assert_text "Accès PMR disponible"
+      # Liens aux couleurs du site (plus le bleu par défaut) ; fauteuil pour l'accès PMR (plus une horloge)
+      assert_equal TEAL_DARK, find_link("05 36 49 20 20").style("color")["color"]
+      pmr_icon = find("[data-field=pmr]").find(:xpath, "..").find("path", visible: :all)
+      assert_equal IconHelper.svg(:solid, "wheelchair")[/ d="([^"]+)"/, 1], pmr_icon["d"]
       # Le texte venu de la base est affiché tel quel, jamais interprété comme du HTML
       assert_text "Hospitalisation <b>adulte</b>."
       assert_no_selector ".cp-desc b"
