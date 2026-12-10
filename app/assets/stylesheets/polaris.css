@@ -2424,3 +2424,217 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   .poles-grid,
   .poles-mini-grid { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════
+   PLAN DE L'ÉTABLISSEMENT  (/carte)
+   T6 : auparavant dans une balise <style> de la page. Les styles du dessin lui-même
+   (textes, teintes des bâtiments) restent dans le SVG : ils sont mis à l'échelle avec lui.
+   ═══════════════════════════════════════ */
+.carte-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0 8px;
+}
+.carte-search-label { font-weight: 600; color: var(--ink); }
+/* Le champ n'a pas de contour : le focus clavier s'affiche sur son cadre */
+.carte-search-wrap:focus-within { outline: 3px solid var(--teal); outline-offset: 2px; }
+.carte-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f4f0;
+  border: 1px solid #d8d5cc;
+  border-radius: 8px;
+  padding: 6px 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.carte-search-wrap svg { color: #888; flex-shrink: 0; }
+#carte-search {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #2c2c2a;
+}
+.carte-clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+.carte-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0;
+  margin-bottom: 4px;
+}
+/* A7 : vrais boutons ; on retire l'apparence par défaut du navigateur */
+.carte-leg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  background: transparent;
+  font-size: 14px;
+  color: #5f5e5a;
+  cursor: pointer;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: background .1s, border-color .1s;
+}
+.carte-leg:hover, .carte-leg.is-on {
+  background: #fff;
+  border-color: #d8d5cc;
+}
+.carte-leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; background: var(--pole); }
+
+.carte-main-wrap {
+  display: flex;
+  gap: 0;
+  border: 1px solid #d8d5cc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.carte-svg-col { flex: 1; min-width: 0; }
+.carte-svg-col svg { display: block; width: 100%; }
+
+.carte-side-panel {
+  width: 280px;
+  flex-shrink: 0;
+  background: #fff;
+  border-left: 1px solid #e8e5dc;
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 780px;
+  min-height: 200px;
+}
+.carte-panel-empty {
+  color: #a0a098;
+  font-size: 14px;
+  text-align: center;
+  padding-top: 40px;
+  line-height: 1.7;
+}
+
+/* Éléments du panneau */
+.cp-badge {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.cp-name { display: block; font-size: 15px; font-weight: 600; color: var(--teal-dark); margin-bottom: 3px; }
+.cp-type { font-size: 14px; color: #888; margin-bottom: 10px; }
+.cp-desc {
+  font-size: 14px;
+  color: #5f5e5a;
+  line-height: 1.6;
+  border-top: 1px solid #e8e5dc;
+  padding-top: 10px;
+  margin-bottom: 12px;
+}
+.cp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 14px;
+  color: #5f5e5a;
+  margin-bottom: 5px;
+}
+.cp-icon { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+.cp-sec {
+  margin-top: 12px;
+  border-top: 1px solid #e8e5dc;
+  padding-top: 10px;
+}
+.cp-sec-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0a098;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 7px;
+}
+.cp-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f4f4f0;
+  margin-bottom: 3px;
+  font-size: 14px;
+  color: #2c2c2a;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+.cp-chip:hover { background: #e8e5dc; }
+.cp-chip-type { font-size: 14px; color: #a0a098; margin-left: auto; }
+.cp-close {
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+
+/* ── Petit écran (B1) ── */
+.carte-mobile-hint,
+.carte-list { display: none; }
+
+@media (max-width: 900px) {
+  .carte-mobile-hint { display: block; font-size: 0.875rem; color: #5f5e5a; margin: 0 0 8px; }
+  .carte-main-wrap { flex-direction: column; }
+  /* Largeur minimale : libellés lisibles (~8 px au lieu de ~4 px), défilement horizontal dans le cadre */
+  .carte-svg-col { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .carte-svg-col svg { min-width: 700px; }
+  .carte-side-panel {
+    width: auto;
+    max-height: none;
+    min-height: 0;
+    border-left: none;
+    border-top: 1px solid #e8e5dc;
+    scroll-margin-top: 80px; /* sous la barre de navigation fixe */
+  }
+  .carte-panel-empty { padding-top: 0; }
+
+  .carte-list { display: block; margin-top: 24px; }
+  .carte-list-title { font-size: 1.1rem; margin: 0 0 12px; }
+  .carte-list-pole { margin: 0 0 16px; }
+  .carte-list-pole-name {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.875rem; font-weight: 600; margin: 0 0 6px;
+  }
+  .carte-list-pole-name span { width: 10px; height: 10px; border-radius: 2px; background: var(--pole); }
+  .carte-list-items { list-style: none; margin: 0; padding: 0; }
+  .carte-list-btn {
+    display: flex; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 44px; padding: 10px 12px;
+    font: inherit; font-size: 0.9375rem; text-align: left; color: #2c2c2a;
+    background: #fff; border: 1px solid #e8e5dc; border-radius: 8px; margin-bottom: 6px;
+    cursor: pointer; text-decoration: none;
+  }
+  .carte-list-btn small { color: #5f5e5a; font-size: 0.875rem; }
+}
+
+/* États SVG */
+.carte-bldg-grp[role=button] { cursor: pointer; }
+.carte-bldg-grp.is-dimmed { opacity: .18; transition: opacity .15s; }
+.carte-bldg-grp.is-lit .carte-bldg-rect { stroke-width: 2.5 !important; }
+.carte-bldg-grp:hover:not(.is-dimmed) { filter: brightness(1.06); }

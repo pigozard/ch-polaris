@@ -89,4 +89,41 @@ class CarteTest < ActionDispatch::IntegrationTest
     drawn = Rails.root.join("app/views/pages/carte.html.erb").read.scan(/data-svg-id="([^"]+)"/).flatten
     assert_equal drawn.sort, PagesController::CARTE_BUILDINGS.sort
   end
+
+  # ── T6, étape 2 : un dessin sans couleurs écrites en dur, des styles dans la feuille du site ──
+
+  def buildings_markup
+    Rails.root.join("app/views/pages/carte.html.erb").read.scan(/<g class="carte-bldg-grp".*?<\/g>/m)
+  end
+
+  test "les bâtiments ne portent plus de couleur écrite en dur : tout vient de --pole" do
+    assert_equal PagesController::CARTE_BUILDINGS.size, buildings_markup.size
+    buildings_markup.each do |building|
+      id = building[/data-svg-id="([^"]+)"/, 1]
+      assert_no_match(/(fill|stroke)="#/, building, "couleur en dur dans #{id}")
+      assert_equal 1, building.scan('class="carte-bldg-rect"').size, "#{id} : contour"
+      assert_operator building.scan('class="carte-bldg-inner"').size, :>=, 1, "#{id} : cadre intérieur"
+      assert_equal 1, building.scan('class="carte-bldg-tag"').size, "#{id} : étiquette du numéro"
+    end
+  end
+
+  test "les teintes du plan sont choisies par classe, plus par la taille d'un rectangle" do
+    svg_style = Rails.root.join("app/views/pages/carte.html.erb").read[%r{<svg.*?<style>(.*?)</style>}m, 1]
+    assert_no_match(/width="22"|:not\(\.carte-bldg-rect\)/, svg_style)
+    assert_match(/\.carte-bldg-inner/, svg_style)
+    assert_match(/\.carte-bldg-tag/, svg_style)
+  end
+
+  test "les styles de la page du plan sont dans la feuille du site" do
+    view = Rails.root.join("app/views/pages/carte.html.erb").read
+    assert_equal 1, view.scan("<style>").size, "seul le dessin SVG garde ses styles (texte mis à l'échelle avec lui)"
+    css = Rails.root.join("app/assets/stylesheets/polaris.css").read
+    %w[.carte-main-wrap .carte-leg .cp-name .carte-list-btn].each { |rule| assert_includes css, rule }
+  end
+
+  test "les états éclairé et estompé ne sont définis qu'une fois, dans la feuille du site" do
+    svg_style = Rails.root.join("app/views/pages/carte.html.erb").read[%r{<svg.*?<style>(.*?)</style>}m, 1]
+    assert_no_match(/is-dimmed|is-lit/, svg_style, "un doublon dans le SVG gagnerait sur la feuille du site")
+    assert_includes Rails.root.join("app/assets/stylesheets/polaris.css").read, ".carte-bldg-grp.is-dimmed { opacity: .18"
+  end
 end

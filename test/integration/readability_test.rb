@@ -18,11 +18,9 @@ class ReadabilityTest < ActiveSupport::TestCase
 
   def sources
     {
-      "polaris.css" => Rails.root.join("app/assets/stylesheets/polaris.css").read,
-      # Le plan : seulement les styles de la page (après le commentaire « CSS »),
-      # pas ceux du SVG, dont le texte est mis à l'échelle avec le dessin
-      "carte.html.erb" => Rails.root.join("app/views/pages/carte.html.erb").read
-                              .split("═══════════ CSS ═══════════", 2).last[%r{<style>(.*?)</style>}m, 1].to_s
+      # Les styles de la page du plan y sont aussi (T6). Ceux du dessin SVG restent dans le SVG :
+      # leur texte est mis à l'échelle avec le dessin, la règle des 14 px ne s'y applique pas.
+      "polaris.css" => Rails.root.join("app/assets/stylesheets/polaris.css").read
     }
   end
 
