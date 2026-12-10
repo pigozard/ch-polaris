@@ -8,6 +8,8 @@ class PagesController < ApplicationController
   end
 
   def patients
+    # C2 : la plage de codes postaux desservis, pour qu'un testeur voie la sectorisation
+    @postal_range = Sector.pick(Arel.sql("MIN(postal_code)"), Arel.sql("MAX(postal_code)"))&.compact.presence
   end
 
   def professionnels

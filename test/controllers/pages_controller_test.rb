@@ -127,6 +127,21 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "05 36 49 05 20"
   end
 
+  # C2 : seul « 99999 » était suggéré ; la démonstration dessert toute une plage de codes postaux
+  test "GET /patients indique les codes postaux desservis par la démonstration" do
+    Sector.create!(unit: @unit, postal_code: "76500", city: "Elbeuf")
+    get patients_path
+    assert_select "#cmp-postal-hint", "Codes desservis dans cette démonstration : de 76100 à 76500."
+    assert_select "input#postal_code[aria-describedby=cmp-postal-hint][placeholder=?]", "Ex : 76100"
+  end
+
+  test "GET /patients sans secteur en base n'affiche pas d'indication vide" do
+    Sector.delete_all
+    get patients_path
+    assert_select "#cmp-postal-hint", 0
+    assert_select "input#postal_code:not([aria-describedby])"
+  end
+
   test "GET /patients n'a plus de carte Outil d'orientation, intégrée à l'annuaire" do
     get patients_path
     assert_not_includes response.body, "Outil d&#39;orientation"

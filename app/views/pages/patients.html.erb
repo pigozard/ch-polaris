@@ -39,11 +39,16 @@
             <% end %>
           </fieldset>
           <div class="cmp-search-row">
-            <%= f.text_field :postal_code, placeholder: "Ex : 99999",
+            <%= f.text_field :postal_code, placeholder: "Ex : #{@postal_range&.first || '99999'}",
                              pattern: "[0-9]{5}", maxlength: 5, class: "cmp-input",
-                             required: true, "aria-label": "Code postal" %>
+                             required: true, "aria-label": "Code postal",
+                             "aria-describedby": ("cmp-postal-hint" if @postal_range) %>
             <%= f.submit "Rechercher", class: "cmp-btn" %>
           </div>
+          <%# C2 : site fictif, on dit quels codes essayer (calculé depuis les secteurs en base) %>
+          <% if @postal_range %>
+            <p class="cmp-hint" id="cmp-postal-hint">Codes desservis dans cette démonstration : de <%= @postal_range.first %> à <%= @postal_range.last %>.</p>
+          <% end %>
         <% end %>
 
         <%# A5 : le résultat inséré est annoncé par les lecteurs d'écran %>

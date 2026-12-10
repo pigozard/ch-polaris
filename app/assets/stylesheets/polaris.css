@@ -1587,6 +1587,8 @@ a.annuaire-card { text-decoration: none; color: inherit; }
   text-align: center;
   letter-spacing: 0.08em;
 }
+/* C2 : codes postaux desservis par la démonstration */
+.cmp-hint { margin: 10px 0 0; font-size: 0.875rem; color: var(--muted); }
 .cmp-input:focus { outline: none; border-color: var(--teal); }
 .cmp-btn {
   padding: 8px 16px;
