@@ -27,11 +27,32 @@ class PagesController < ApplicationController
   # Bâtiments sans unité (restauration, pharmacie, administration)
   CARTE_SERVICES_COLOR = "#c8c3b8".freeze
 
+  # Les 32 bâtiments dessinés sur le plan (data-svg-id du SVG de carte.html.erb ; un test vérifie qu'ils
+  # correspondent). Les unités dont la zone n'y figure pas sont en ville (CMP, CATTP…) : pas de bâtiment.
+  CARTE_BUILDINGS = %w[
+    zone-longue-duree zone-empp-lumiere zone-empp-aurore zone-utep zone-andromede zone-persee zone-shedar
+    zone-hdj-cephee zone-betelgeuse zone-rigel zone-saiph zone-hdj-bellatrix zone-restauration zone-pharmacie
+    zone-vega zone-altair zone-hdj-deneb zone-maia zone-alcyone zone-hdj-merope zone-hdj-taygete zone-sirius
+    zone-arcturus zone-capella zone-cra zone-urgences-psy zone-epic zone-cump zone-eclipse zone-ulpsy
+    zone-aube zone-administration
+  ].freeze
+
   def carte
     @poles = Pole.includes(:units).order(:position)
     # Couleur de chaque bâtiment = couleur de son pôle en base (comme la légende et l'annuaire)
     @zone_colors = @poles.flat_map { |pole| pole.units.map { |u| [u.svg_zone_id, pole.color] } }.to_h
     @pole_colors = @poles.to_h { |pole| [pole.slug, pole.color] }
+    # T6 : unités dessinées sur le plan, par pôle (légende, liste des bâtiments, données du contrôleur)
+    @carte_units = @poles.to_h { |pole| [pole, pole.units.select { |u| CARTE_BUILDINGS.include?(u.svg_zone_id) }.sort_by(&:name)] }
+                         .reject { |_, units| units.empty? }
+    @carte_unit_names = @carte_units.values.flatten.to_h { |u| [u.svg_zone_id, u.name] }
+    @carte_units_json = @carte_units.flat_map { |pole, units|
+      units.map { |u|
+        [u.svg_zone_id, { name: u.name, url: unit_path(u), type_label: Unit.type_label(u.unit_type), cap: u.capacity,
+                          phone: u.phone, email: u.email, pmr: u.pmr_accessible, desc: u.description,
+                          pole: pole.slug, pole_name: pole.name, pole_color: pole.color }]
+      }
+    }.to_h.to_json
   end
 
   def annuaire

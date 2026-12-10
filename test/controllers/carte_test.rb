@@ -29,25 +29,64 @@ class CarteTest < ActionDispatch::IntegrationTest
     assert_select "rect.carte-legend-sq[style=?]", "--pole: #8B5CF6"
   end
 
-  test "le script reçoit la couleur des services généraux depuis le serveur" do
-    get carte_path
-    assert_select ".carte-main-wrap[data-services-color=?]", PagesController::CARTE_SERVICES_COLOR
-  end
 
   # Sur téléphone, le plan défile dans son cadre : une liste des bâtiments, en dessous,
-  # permet de choisir sans chercher sur le plan (remplie par le script, groupée par pôle).
-  test "le plan propose une liste des bâtiments et une consigne pour petit écran" do
+  # permet de choisir sans chercher sur le plan. T6 : écrite par le serveur, groupée par pôle ;
+  # chaque bâtiment est un lien vers la fiche (sans JavaScript), que le contrôleur montre sur le plan.
+  test "le plan propose une liste des bâtiments dessinés, avec un lien vers chaque fiche" do
+    Unit.create!(pole: @orion, name: "CMP en ville", unit_type: "cmp", svg_zone_id: "zone-cmp-electre")
     get carte_path
     assert_select "section.carte-list[aria-labelledby=carte-list-title]" do
       assert_select "h2#carte-list-title", "Liste des bâtiments"
-      assert_select "#carte-list-body"
+      assert_select "h3.carte-list-pole-name", "Pôle Orion"
+      assert_select "a.carte-list-btn[href=?][data-svg-id=zone-betelgeuse][data-action=?]",
+                    "/annuaire/betelgeuse", "carte#showFromList", text: /Bételgeuse/
+      assert_select "a.carte-list-btn", { text: /CMP en ville/, count: 0 }, "unité hors du site : pas de bâtiment sur le plan"
     end
     assert_select ".carte-mobile-hint", /faites glisser le plan/i
   end
 
-  # C7 : depuis le panneau du plan, on rejoint la fiche de l'unité
-  test "le plan transmet au script l'adresse de la fiche de chaque unité" do
+  # ── T6 : le plan est un contrôleur Stimulus, comme le reste du site ──
+
+  test "plus de script écrit dans la page du plan" do
+    assert_no_match(/<script/, Rails.root.join("app/views/pages/carte.html.erb").read)
+  end
+
+  test "le contrôleur reçoit les unités dessinées, avec l'adresse de leur fiche (C7)" do
     get carte_path
-    assert_includes response.body, "&quot;url&quot;:&quot;/annuaire/"
+    root = css_select("[data-controller=carte]").first
+    assert root, "élément du contrôleur carte"
+    units = JSON.parse(root["data-carte-units-value"])
+    assert_equal "Bételgeuse", units.dig("zone-betelgeuse", "name")
+    assert_equal "/annuaire/betelgeuse", units.dig("zone-betelgeuse", "url")
+    assert_equal "orion", units.dig("zone-betelgeuse", "pole")
+  end
+
+  # A7 : la légende filtre par pôle ; c'était une rangée de div cliquables, inatteignables au clavier
+  test "la légende est une rangée de boutons qui annoncent leur état" do
+    get carte_path
+    assert_select ".carte-legend-bar[role=group][aria-label=?]", "Filtrer le plan par pôle" do
+      assert_select "button.carte-leg[type=button][aria-pressed=false][data-pole=orion][data-action=?]", "carte#filterPole", text: "Pôle Orion" do
+        assert_select ".carte-leg-sq[style=?]", "--pole: #8B5CF6"
+      end
+      assert_select "button.carte-leg[data-pole=services]", text: "Services généraux"
+    end
+  end
+
+  test "les bâtiments sont des boutons atteignables au clavier, nommés par leur unité" do
+    get carte_path
+    assert_select "g.carte-bldg-grp[data-svg-id=zone-betelgeuse][role=button][tabindex='0'][aria-label=?]", "Bételgeuse"
+    assert_select "g.carte-bldg-grp[data-carte-target=building]", PagesController::CARTE_BUILDINGS.size
+  end
+
+  test "la fiche du panneau est un gabarit HTML, rempli sans assembler de HTML" do
+    get carte_path
+    assert_select "template[data-carte-target=panelTemplate]"
+    assert_no_match(/innerHTML/, Rails.root.join("app/javascript/controllers/carte_controller.js").read)
+  end
+
+  test "la liste des bâtiments déclarée correspond au dessin du plan" do
+    drawn = Rails.root.join("app/views/pages/carte.html.erb").read.scan(/data-svg-id="([^"]+)"/).flatten
+    assert_equal drawn.sort, PagesController::CARTE_BUILDINGS.sort
   end
 end

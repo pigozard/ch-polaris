@@ -11,3 +11,5 @@ import ScaleController from "controllers/scale_controller"
 application.register("scale", ScaleController)
 import NavController from "controllers/nav_controller"
 application.register("nav", NavController)
+import CarteController from "controllers/carte_controller"
+application.register("carte", CarteController)
