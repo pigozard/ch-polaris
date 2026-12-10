@@ -31,10 +31,17 @@ export default class extends Controller {
     window.removeEventListener("pageshow", this._handlePageShow)
   }
 
-  // Repartir de ce que la page affiche réellement (champ, pastille active, type choisi) :
-  // après un retour arrière, Turbo ou le navigateur restaurent les filtres à l'écran,
-  // mais le contrôleur, lui, redémarre à zéro.
+  // L'adresse fait foi (R8) : /annuaire?q=ado&pole=pleiades&type=cmp.
+  // Après un retour arrière, Turbo ou le navigateur restaurent un écran qui ne correspond pas
+  // toujours à l'adresse (champ parfois vide alors que l'adresse garde ?q=) : on remet le champ,
+  // la pastille et le type d'après l'adresse, puis on affiche la liste.
   syncFromPage() {
+    if (window.location.pathname === this.listPath) {
+      const params = new URLSearchParams(window.location.search)
+      this.searchInputTarget.value = params.get("q") ?? ""
+      this.typeSelectTarget.value  = params.get("type") ?? ""
+      this.markActiveChip(params.get("pole") ?? "")
+    }
     const activeChip = this.element.querySelector(".annuaire-chip--active")
     this.activePole  = activeChip?.dataset.pole ?? ""
     this.activeType  = this.typeSelectTarget.value
@@ -42,16 +49,22 @@ export default class extends Controller {
     this.render()
   }
 
+  // Une seule pastille active (celle du pôle, ou « Tous » pour ""), avec son état annoncé (A7)
+  markActiveChip(pole) {
+    const chips = [...this.element.querySelectorAll(".annuaire-chip")]
+    const target = chips.find(c => c.dataset.pole === pole) ?? chips.find(c => c.dataset.pole === "")
+    chips.forEach(c => {
+      const active = c === target
+      c.classList.toggle("annuaire-chip--active", active)
+      c.setAttribute("aria-pressed", String(active))
+    })
+  }
+
   // ── Filtres ─────────────────────────────────────────
 
   filterPole(event) {
-    this.element.querySelectorAll(".annuaire-chip").forEach(c => {
-      c.classList.remove("annuaire-chip--active")
-      c.setAttribute("aria-pressed", "false")   // A7 : l'état de la pastille est annoncé
-    })
-    event.currentTarget.classList.add("annuaire-chip--active")
-    event.currentTarget.setAttribute("aria-pressed", "true")
     this.activePole = event.currentTarget.dataset.pole
+    this.markActiveChip(this.activePole)
     this.render()
   }
 

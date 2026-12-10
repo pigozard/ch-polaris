@@ -57,4 +57,26 @@ class AnnuaireTest < ApplicationSystemTestCase
     visit "/annuaire?q=alcoolique"
     assert_selector ".annuaire-card", count: 1, text: "CSAPA Lyra"
   end
+
+  # Test R8 instable (~1 fois sur 10) : après Précédent, la page restaurée pouvait avoir un champ vide
+  # alors que l'adresse gardait ?q=. L'adresse fait foi : à la connexion et au retour (pageshow),
+  # le contrôleur remet la recherche et les filtres d'après elle.
+  test "R8 : au retour sur la page, la recherche et les filtres sont repris de l'adresse" do
+    visit "/annuaire?q=alcoolique&pole=lyra&type=csapa"
+    assert_selector ".annuaire-card", count: 1, text: "CSAPA Lyra"
+
+    # Ce que fait parfois la restauration : un écran qui ne correspond plus à l'adresse
+    execute_script(<<~JS)
+      document.querySelector("[data-annuaire-target=searchInput]").value = ""
+      document.querySelector("[data-annuaire-target=typeSelect]").value = ""
+      document.querySelectorAll(".annuaire-chip").forEach(c => { c.classList.remove("annuaire-chip--active"); c.setAttribute("aria-pressed", "false") })
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))
+    JS
+
+    assert_field "Rechercher une unité", with: "alcoolique"
+    assert_equal "csapa", find("select[aria-label='Filtrer par type']").value
+    assert_selector ".annuaire-chip--active[aria-pressed=true][data-pole=lyra]"
+    assert_selector ".annuaire-card", count: 1, text: "CSAPA Lyra"
+    assert_current_path "/annuaire?q=alcoolique&pole=lyra&type=csapa"
+  end
 end
