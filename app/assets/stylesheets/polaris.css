@@ -31,6 +31,12 @@ body {
   margin: 0;
 }
 
+/* Pages courtes : le footer reste collé en bas de l'écran */
+@media screen {
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; }
+}
+
 /* ── ACCESSIBILITÉ ── */
 a:focus-visible,
 button:focus-visible {
